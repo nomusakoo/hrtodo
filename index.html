@@ -2926,7 +2926,7 @@
       <div id="memberSettingList"></div>
       <div style="display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
         <input type="text" id="newMemberInput" class="form-input" placeholder="새 팀원 이름" style="flex:1"
-          onkeydown="if(event.key==='Enter') addTempMember()">
+          onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key==='Enter') addTempMember()">
         <button class="btn btn-green" onclick="addTempMember()">+ 추가</button>
       </div>
     </div>
@@ -9000,13 +9000,15 @@ function toggleRoutineStepsExpanded(routineId) {
   renderRoutinePanel();
 }
 
+const routineStepAdding = new Set();
 function addRoutineStepFromInput(routineId) {
   const input = document.getElementById(`routineStepInput-${routineId}`);
   if (!input) return;
   const title = input.value.trim();
-  if (!title) return;
+  if (!title || routineStepAdding.has(routineId)) return;
+  routineStepAdding.add(routineId);
   input.value = '';
-  routineStepInsertRow(routineId, title).then(() => {
+  routineStepInsertRow(routineId, title).finally(() => routineStepAdding.delete(routineId)).then(() => {
     renderRoutinePanel();
     // 다음 단계를 바로 이어서 입력할 수 있도록 같은 자리의 입력란에 포커스
     const nextInput = document.getElementById(`routineStepInput-${routineId}`);
@@ -9242,9 +9244,9 @@ function renderRoutinePanel(justFilledId) {
       const editing = routineEditingStepId === s.id;
       const titleHtml = editing
         ? `<input type="text" class="routine-step-edit-input" id="routineStepEditInput-${s.id}" value="${escHtml(s.title)}" maxlength="40"
-             onkeydown="if(event.key==='Enter'){event.preventDefault();saveEditRoutineStep(${s.id});}else if(event.key==='Escape'){cancelEditRoutineStep();}"
+             onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key==='Enter'){event.preventDefault();saveEditRoutineStep(${s.id});}else if(event.key==='Escape'){cancelEditRoutineStep();}"
              onblur="saveEditRoutineStep(${s.id})">`
-        : `<span class="routine-step-title" onclick="startEditRoutineStep(${s.id})" title="클릭해서 수정"><span class="routine-step-text">${i+1}. ${escHtml(s.title)}</span></span>`;
+        : `<span class="routine-step-title" onclick="startEditRoutineStep(${s.id})" title="클릭해서 수정"><span class="routine-step-text">${escHtml(s.title)}</span></span>`;
       return `<div class="routine-step-row ${sChecked?'checked':''} ${s.important?'important':''} ${routineStepReturningId===s.id?'returning':''}" data-step-id="${s.id}">
         <button class="routine-step-check ${sChecked?'checked':''}" onclick="${sChecked ? `uncompleteRoutineStep(${s.id})` : `completeRoutineStepAnimated(${s.id})`}" title="${sChecked?'클릭해서 취소(목록으로 되돌리기)':'완료 체크'}">${sChecked?'✓':''}</button>
         <button class="routine-step-star ${s.important?'on':''}" onclick="toggleRoutineStepImportant(${s.id})" title="${s.important?'중요 표시 해제':'중요 표시'}">${s.important?'★':'☆'}</button>
@@ -9266,7 +9268,7 @@ function renderRoutinePanel(justFilledId) {
       ${doneListHtml}
       <div class="routine-step-add-row">
         <input type="text" class="routine-step-input" id="routineStepInput-${r.id}" placeholder="+ 단계 추가" maxlength="40"
-          onkeydown="if(event.key==='Enter'){event.preventDefault();addRoutineStepFromInput(${r.id});}">
+          onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key==='Enter'){event.preventDefault();addRoutineStepFromInput(${r.id});}">
         <button class="routine-step-add-btn" onclick="addRoutineStepFromInput(${r.id})">추가</button>
       </div>
       <div class="routine-group-assign-row">
@@ -9298,7 +9300,7 @@ function renderRoutinePanel(justFilledId) {
           ${editingRoutine
             ? `<input type="text" class="routine-item-title-edit-input" id="routineEditInput-${r.id}" value="${escHtml(r.title)}" maxlength="60"
                  onclick="event.stopPropagation()"
-                 onkeydown="if(event.key==='Enter'){event.preventDefault();saveEditRoutine(${r.id});}else if(event.key==='Escape'){cancelEditRoutine();}"
+                 onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key==='Enter'){event.preventDefault();saveEditRoutine(${r.id});}else if(event.key==='Escape'){cancelEditRoutine();}"
                  onblur="saveEditRoutine(${r.id})">`
             : `<div class="routine-item-title" onclick="event.stopPropagation();startEditRoutine(${r.id})" title="클릭해서 수정">${escHtml(r.title)}</div>`}
           <div class="routine-item-meta">
@@ -9341,6 +9343,8 @@ function closeRoutineAddModal() {
   scheduleCollapseRoutinePanel();
 }
 async function saveRoutineNew() {
+  // 이미 저장을 시작해 창이 닫힌 뒤 들어온 두 번째 Enter/클릭은 무시(중복 등록 방지)
+  if (!document.getElementById('routineAddModal').classList.contains('open')) return;
   const title = document.getElementById('routineTitleInput').value.trim();
   if (!title) { showToast('업무명을 입력해주세요.', 'error'); return; }
   if (!myMember) { showToast('먼저 팀원을 선택해주세요.', 'error'); return; }
@@ -12217,7 +12221,7 @@ window.addEventListener('focus', remoteRefresh);
     <div class="form-row">
       <label class="form-label">업무명</label>
       <input type="text" class="form-input" id="routineTitleInput" placeholder="예: 급여대장 마감" maxlength="60"
-        onkeydown="if(event.key==='Enter')saveRoutineNew()">
+        onkeydown="if(event.isComposing||event.keyCode===229)return;if(event.key==='Enter')saveRoutineNew()">
     </div>
     <div class="form-row">
       <label class="form-label">주기</label>
