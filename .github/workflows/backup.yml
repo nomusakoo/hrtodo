@@ -1,4 +1,4 @@
-name: Weekly Supabase Backup
+name: Weekly Supabase Backup (encrypted)
 
 on:
   schedule:
@@ -16,43 +16,91 @@ jobs:
       - name: 레포지토리 체크아웃
         uses: actions/checkout@v4.2.2
 
-      - name: 데이터 백업
+      - name: 암호화 비밀번호 확인
+        id: check
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          # 공개 저장소이므로 비밀번호가 없으면 평문으로 절대 올리지 않고 건너뜀
+          if [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::warning::BACKUP_PASSPHRASE 시크릿이 없어 백업을 건너뜁니다. (Settings → Secrets and variables → Actions 에 등록하세요)"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 전체 테이블 내려받기 (저장소 밖 임시 폴더)
+        if: steps.check.outputs.skip == 'false'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
+          set -euo pipefail
+          TABLES="hr_tasks hr_exec_events hr_master_events hr_master_titles hr_notes hr_note_comments hr_policies hr_leaves hr_interactions hr_routines hr_routine_checks hr_routine_steps hr_routine_step_checks hr_routine_groups hr_duty_categories hr_duties hr_duty_assignees hr_duty_history hr_handovers hr_handover_items hr_handover_checks hr_team_settings hr_users"
+          OUT="$RUNNER_TEMP/backup"
+          mkdir -p "$OUT"
+          for T in $TABLES; do
+            # Supabase는 한 번에 최대 1000행만 돌려주므로 1000행씩 나눠 받아 합침
+            OFFSET=0
+            echo "[]" > "$OUT/$T.json"
+            while true; do
+              CODE=$(curl -s -o "$OUT/page.json" -w "%{http_code}" \
+                "$SUPABASE_URL/rest/v1/$T?select=*&order=id.asc&limit=1000&offset=$OFFSET" \
+                -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY")
+              if [ "$CODE" != "200" ]; then
+                # id 컬럼이 없는 테이블 등은 정렬 없이 한 번 더 시도
+                CODE=$(curl -s -o "$OUT/page.json" -w "%{http_code}" \
+                  "$SUPABASE_URL/rest/v1/$T?select=*&limit=1000&offset=$OFFSET" \
+                  -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY")
+              fi
+              if [ "$CODE" != "200" ]; then
+                echo "::warning::$T 테이블을 받지 못했습니다 (HTTP $CODE) — 건너뜀"
+                cp "$OUT/page.json" "$OUT/$T.error.json" || true
+                break
+              fi
+              jq -s '.[0] + .[1]' "$OUT/$T.json" "$OUT/page.json" > "$OUT/merged.json"
+              mv "$OUT/merged.json" "$OUT/$T.json"
+              N=$(jq 'length' "$OUT/page.json")
+              if [ "$N" -lt 1000 ]; then break; fi
+              OFFSET=$((OFFSET + 1000))
+            done
+            echo "$T: $(jq 'length' "$OUT/$T.json")행"
+          done
+          rm -f "$OUT/page.json"
+
+      - name: 암호화해서 저장 (AES-256)
+        if: steps.check.outputs.skip == 'false'
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
           DATE=$(date +'%Y-%m-%d')
           mkdir -p backups
+          tar -czf "$RUNNER_TEMP/backup.tar.gz" -C "$RUNNER_TEMP" backup
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt \
+            -in "$RUNNER_TEMP/backup.tar.gz" -out "backups/hr_backup_${DATE}.tar.gz.enc" \
+            -pass env:BACKUP_PASSPHRASE
+          # 복호화가 되는지 바로 확인(실패하면 커밋하지 않음)
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
+            -in "backups/hr_backup_${DATE}.tar.gz.enc" -pass env:BACKUP_PASSPHRASE | tar -tzf - > /dev/null
+          rm -f "$RUNNER_TEMP/backup.tar.gz"
+          rm -rf "$RUNNER_TEMP/backup"
 
-          curl -s "$SUPABASE_URL/rest/v1/hr_tasks?select=*" \
-            -H "apikey: $SUPABASE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_KEY" \
-            > backups/hr_tasks_$DATE.json
-
-          curl -s "$SUPABASE_URL/rest/v1/hr_exec_events?select=*" \
-            -H "apikey: $SUPABASE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_KEY" \
-            > backups/hr_exec_events_$DATE.json
-
-          curl -s "$SUPABASE_URL/rest/v1/hr_master_events?select=*" \
-            -H "apikey: $SUPABASE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_KEY" \
-            > backups/hr_master_events_$DATE.json
-
-      - name: 오래된 백업 정리
+      - name: 오래된 백업 정리 (최근 12개 유지) + 평문 파일 제거
+        if: steps.check.outputs.skip == 'false'
         run: |
-          for TABLE in hr_tasks hr_exec_events hr_master_events; do
-            FILES=$(ls -t backups/${TABLE}_*.json 2>/dev/null)
-            COUNT=$(echo "$FILES" | wc -l)
-            if [ "$COUNT" -gt 10 ]; then
-              echo "$FILES" | tail -n +11 | xargs rm -f
-            fi
-          done
+          rm -f backups/*.json
+          FILES=$(ls -t backups/hr_backup_*.tar.gz.enc 2>/dev/null || true)
+          COUNT=$(echo "$FILES" | grep -c . || true)
+          if [ "$COUNT" -gt 12 ]; then
+            echo "$FILES" | tail -n +13 | xargs rm -f
+          fi
 
       - name: GitHub에 커밋 & 푸시
+        if: steps.check.outputs.skip == 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add backups/
-          git diff --staged --quiet || git commit -m "backup: $(date +'%Y-%m-%d') 주간 백업"
+          git add -A backups/
+          git diff --staged --quiet || git commit -m "backup: $(date +'%Y-%m-%d') 주간 백업 (암호화)"
           git push
