@@ -8956,60 +8956,50 @@ function routineHistToggleMany(ids, on) {
   ids.forEach(id => on ? routineHistSelected.add(id) : routineHistSelected.delete(id));
   renderRoutineDashboard();
 }
+// 완료 기록 삭제 = 그 기록의 단계까지 루틴에서 삭제(다시 할 일로 돌아오지 않도록)
 async function routineHistDeleteSelected() {
   const ids = [...routineHistSelected];
   if (!ids.length) return;
   const picked = routineStepChecks.filter(c => routineHistSelected.has(c.id));
-  // 이번 주기에 완료한 기록을 지우면 단계가 다시 미완료로 돌아가므로, 완료 상태는 유지하고 기록에서만 숨김
-  const isCurrent = c => {
-    const st = routineSteps.find(x => x.id === c.step_id);
-    const r = st && routines.find(x => x.id === st.routine_id);
-    return !!(r && c.period_key === routinePeriodKey(r));
-  };
-  const toHide = picked.filter(isCurrent);
-  const toDelete = picked.filter(c => !isCurrent(c));
-  if (!confirm(`선택한 완료 기록 ${ids.length}개를 삭제할까요? 삭제하면 되돌릴 수 없습니다.`)) return;
+  const stepIds = [...new Set(picked.map(c => c.step_id))];
+  const titles = stepIds.map(id => (routineSteps.find(st => st.id === id) || {}).title).filter(Boolean);
+  const preview = titles.slice(0, 5).join(', ') + (titles.length > 5 ? ` 외 ${titles.length - 5}개` : '');
+  if (!confirm(`선택한 완료 기록 ${ids.length}개를 삭제할까요?\n\n해당 단계 ${stepIds.length}개(${preview})도 루틴에서 함께 삭제되어 다시 할 일로 나타나지 않습니다.\n삭제하면 되돌릴 수 없습니다.`)) return;
 
-  if (toDelete.length) {
-    const delIds = new Set(toDelete.map(c => c.id));
-    const prev = routineStepChecks;
-    routineStepChecks = routineStepChecks.filter(c => !delIds.has(c.id));
-    if (!useLocal && sbClient && !routineTableDown('hr_routine_step_checks')) {
-      const remoteIds = [...delIds].filter(id => typeof id !== 'string');
-      if (remoteIds.length) {
-        const { error } = await sbClient.from('hr_routine_step_checks').delete().in('id', remoteIds);
+  const stepSet = new Set(stepIds);
+  const prevSteps = routineSteps, prevChecks = routineStepChecks;
+  routineSteps = routineSteps.filter(st => !stepSet.has(st.id));
+  routineStepChecks = routineStepChecks.filter(c => !stepSet.has(c.step_id));
+  renderRoutinePanel();
+
+  if (!useLocal && sbClient) {
+    const remoteStepIds = stepIds.filter(id => typeof id !== 'string');
+    if (remoteStepIds.length) {
+      // 외래키가 걸려 있어도 막히지 않도록 체크 기록을 먼저 지우고 단계를 지움
+      if (!routineTableDown('hr_routine_step_checks')) {
+        const { error } = await sbClient.from('hr_routine_step_checks').delete().in('step_id', remoteStepIds);
         if (error && !isMissingTableErr(error)) {
-          routineStepChecks = prev;
+          routineSteps = prevSteps; routineStepChecks = prevChecks; renderRoutinePanel();
           showToast('완료 기록 삭제 오류: ' + (error.message || ''), 'error');
-          renderRoutinePanel();
+          return;
+        }
+      }
+      if (!routineTableDown('hr_routine_steps')) {
+        const { error } = await sbClient.from('hr_routine_steps').delete().in('id', remoteStepIds);
+        if (error && !isMissingTableErr(error)) {
+          routineSteps = prevSteps; renderRoutinePanel();
+          showToast('단계 삭제 오류: ' + (error.message || ''), 'error');
           return;
         }
       }
     }
   }
-  if (toHide.length) await routineStepChecksHide(toHide);
+  routineStepsLocalSave();
   routineStepChecksLocalSave();
   routineHistSelected = new Set();
   routineHistSelectMode = false;
-  showToast(`완료 기록 ${ids.length}개를 삭제했습니다.`);
+  showToast(`완료 기록 ${ids.length}개와 단계 ${stepIds.length}개를 삭제했습니다.`);
   renderRoutinePanel();
-}
-let routineStepHiddenColMissing = false;
-async function routineStepChecksHide(checks) {
-  checks.forEach(c => { c.hidden = true; });
-  if (useLocal || !sbClient || routineTableDown('hr_routine_step_checks')) return;
-  const remoteIds = checks.map(c => c.id).filter(id => typeof id !== 'string');
-  const keepLocal = () => checks.forEach(c => rtOverlaySave(RT_STEPCHECK_HIDDEN_KEY, c.id, true));
-  if (routineStepHiddenColMissing) { keepLocal(); return; }
-  if (!remoteIds.length) return;
-  const { error } = await sbClient.from('hr_routine_step_checks').update({ hidden: true }).in('id', remoteIds);
-  if (error && isMissingColumnErr(error, 'hidden')) {
-    routineStepHiddenColMissing = true;
-    keepLocal();
-    showToast("'기록 숨김' 칸이 아직 Supabase에 없어 이번 주기 기록 삭제는 이 기기에만 반영됩니다.", 'error');
-  } else if (error && !isMissingTableErr(error)) {
-    showToast('완료 기록 삭제 오류: ' + (error.message || ''), 'error');
-  }
 }
 function routineHistMove(delta) {
   routineHistSelected = new Set();
