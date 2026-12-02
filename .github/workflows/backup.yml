@@ -39,6 +39,13 @@ jobs:
           TABLES="hr_tasks hr_exec_events hr_master_events hr_master_titles hr_notes hr_note_comments hr_policies hr_leaves hr_interactions hr_routines hr_routine_checks hr_routine_steps hr_routine_step_checks hr_routine_groups hr_duty_categories hr_duties hr_duty_assignees hr_duty_history hr_handovers hr_handover_items hr_handover_checks hr_team_settings hr_users"
           OUT="$RUNNER_TEMP/backup"
           mkdir -p "$OUT"
+          # 새 형식 키(sb_secret_… / sb_publishable_…)는 JWT가 아니므로 apikey 헤더로만 보냄
+          # (Authorization: Bearer 에 넣으면 거부됨). 예전 형식(eyJ… JWT) 키는 두 헤더 모두 사용
+          AUTH=(-H "apikey: $SUPABASE_KEY")
+          case "$SUPABASE_KEY" in
+            sb_*) ;;
+            *) AUTH+=(-H "Authorization: Bearer $SUPABASE_KEY") ;;
+          esac
           for T in $TABLES; do
             # Supabase는 한 번에 최대 1000행만 돌려주므로 1000행씩 나눠 받아 합침
             OFFSET=0
@@ -46,12 +53,12 @@ jobs:
             while true; do
               CODE=$(curl -s -o "$OUT/page.json" -w "%{http_code}" \
                 "$SUPABASE_URL/rest/v1/$T?select=*&order=id.asc&limit=1000&offset=$OFFSET" \
-                -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY")
+                "${AUTH[@]}")
               if [ "$CODE" != "200" ]; then
                 # id 컬럼이 없는 테이블 등은 정렬 없이 한 번 더 시도
                 CODE=$(curl -s -o "$OUT/page.json" -w "%{http_code}" \
                   "$SUPABASE_URL/rest/v1/$T?select=*&limit=1000&offset=$OFFSET" \
-                  -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY")
+                  "${AUTH[@]}")
               fi
               if [ "$CODE" != "200" ]; then
                 echo "::warning::$T 테이블을 받지 못했습니다 (HTTP $CODE) — 건너뜀"
