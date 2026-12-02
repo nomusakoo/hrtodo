@@ -1363,9 +1363,14 @@
   .routine-item.colored{background:var(--rc-bg);border-color:var(--rc-border);box-shadow:inset 4px 0 0 var(--rc-accent);}
   .routine-item.colored .routine-steps-section{border-top-color:var(--rc-border);}
   .routine-item.colored .routine-period-badge{background:#fff;}
-  .routine-color-row{display:flex;align-items:center;gap:8px;margin-top:2px;}
-  .routine-color-row label{font-size:11px;color:var(--gray-500);}
-  .routine-color-swatches{display:flex;gap:6px;flex-wrap:wrap;}
+  .routine-color-row{display:flex;align-items:center;gap:8px;margin-top:2px;min-height:26px;}
+  .routine-color-trigger{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;background:none;border:1px solid transparent;border-radius:999px;padding:2px 8px 2px 4px;font-size:11px;font-family:var(--font);color:var(--gray-400);cursor:pointer;transition:color .15s,border-color .15s,background .15s;}
+  .routine-color-current{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.18);}
+  .routine-color-row:hover .routine-color-trigger,.routine-color-row:focus-within .routine-color-trigger{color:var(--gray-600);border-color:var(--border);background:#fff;}
+  /* 평소엔 숨겨두고 색상 버튼 쪽에 마우스를 올리면(모바일은 누르면) 옆으로 펼쳐짐 */
+  .routine-color-swatches{display:flex;gap:6px;flex-wrap:nowrap;max-width:0;opacity:0;overflow:hidden;padding:3px 0;transform:translateX(-6px);pointer-events:none;
+    transition:max-width .35s cubic-bezier(.22,1,.36,1),opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1);}
+  .routine-color-row:hover .routine-color-swatches,.routine-color-row:focus-within .routine-color-swatches{max-width:280px;opacity:1;transform:none;pointer-events:auto;padding:3px 3px;}
   .routine-color-swatch{width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:var(--sw);box-shadow:0 0 0 1px rgba(0,0,0,.12);cursor:pointer;padding:0;transition:transform .12s;}
   .routine-color-swatch:hover{transform:scale(1.15);}
   .routine-color-swatch.active{box-shadow:0 0 0 2px var(--sw, var(--gray-500));}
@@ -9271,7 +9276,9 @@ function renderRoutinePanel(justFilledId) {
         </select>
       </div>
       <div class="routine-color-row" onclick="event.stopPropagation()">
-        <label>색상</label>
+        <button type="button" class="routine-color-trigger" title="카드 색상 바꾸기">
+          <span class="routine-color-current" style="${routineColorOf(r) ? `background:${routineColorOf(r).accent}` : ''}"></span>🎨 색상
+        </button>
         <div class="routine-color-swatches">${ROUTINE_COLORS.map(c => `<button class="routine-color-swatch ${(r.color || '') === c.key ? 'active' : ''} ${c.key ? '' : 'none'}" style="${c.key ? `--sw:${c.accent};--sw-bg:${c.bg}` : ''}" title="${c.label}" onclick="routineSetColor(${r.id}, '${c.key}')">${c.key ? '' : '✕'}</button>`).join('')}</div>
       </div>
     </div>`;
