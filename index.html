@@ -1354,7 +1354,7 @@
   .routine-reset-mode-row{margin-top:-6px;}
   .routine-reset-mode-label{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--gray-600);cursor:pointer;line-height:1.4;}
   .routine-reset-mode-label input{margin-top:2px;}
-  .routine-step-del{background:none;border:none;color:var(--gray-300);cursor:pointer;font-size:11px;padding:2px;}
+  .routine-step-del{background:none;border:none;color:var(--gray-300);cursor:pointer;font-size:11px;padding:2px;margin-left:4px;}
   .routine-step-del:hover{color:var(--danger);}
   .routine-step-add-row{display:flex;gap:6px;margin-top:2px;}
   .routine-step-input{flex:1;min-width:0;padding:5px 9px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;font-family:var(--font);outline:none;}
@@ -1411,6 +1411,22 @@
   .rdh-routine{color:var(--gray-500);}
   .rdh-imp{color:#dc2626;font-weight:700;}
   .rdh-badge{flex:0 0 auto;font-size:10.5px;color:#7a4a1f;background:#f3e3cf;border-radius:4px;padding:1px 6px;}
+  .rdh-select-btn{width:auto !important;padding:0 9px;font-size:11.5px !important;font-family:var(--font);margin-left:2px;}
+  .rdh-selbar{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:12px;position:sticky;top:0;z-index:2;}
+  .rdh-selbar label{display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--gray-700);}
+  .rdh-selcount{flex:1;color:var(--gray-500);}
+  .rdh-del-btn{border:1px solid #fca5a5;background:#fff;color:var(--danger);border-radius:6px;padding:3px 10px;font-size:11.5px;font-family:var(--font);cursor:pointer;}
+  .rdh-del-btn:hover:not(:disabled){background:var(--danger-bg);}
+  .rdh-del-btn:disabled{opacity:.4;cursor:default;}
+  .rdh-cancel-btn{border:1px solid var(--border);background:#fff;color:var(--gray-600);border-radius:6px;padding:3px 10px;font-size:11.5px;font-family:var(--font);cursor:pointer;}
+  .rdh-cb{width:14px;height:14px;accent-color:var(--danger);cursor:pointer;flex:0 0 auto;margin:0;}
+  .rdh-day-head .rdh-cb{margin-right:6px;}
+  .rdh-day-head{align-items:center;}
+  .rdh-day-head span{flex:1;}
+  .rdh-day.selecting .rdh-item{cursor:pointer;border-radius:6px;padding-left:2px;}
+  .rdh-day.selecting .rdh-item:hover{background:#fafafa;}
+  .rdh-item.selected{background:#fef2f2 !important;}
+  .rdh-badge.now{color:#1d4ed8;background:#eff6ff;}
   .rdh-undo{flex:0 0 auto;border:1px solid var(--border);background:#fff;border-radius:6px;font-size:10.5px;font-family:var(--font);color:var(--gray-500);padding:1px 7px;cursor:pointer;opacity:0;transition:opacity .15s;}
   .rdh-item:hover .rdh-undo{opacity:1;}
   .rdh-undo:hover{color:var(--accent);border-color:var(--accent);}
@@ -8149,6 +8165,8 @@ let routineSteps = [];
 let routineStepChecks = [];
 let routineStepsExpanded = new Set(); // 세부 단계를 펼쳐둔 루틴 id
 let routineHistMonth = null;          // 대시보드 완료 기록에서 보고 있는 달(YYYY-MM)
+let routineHistSelectMode = false;    // 완료 기록 선택(삭제) 모드
+let routineHistSelected = new Set();  // 선택한 단계 체크 id
 let routineStepReturningId = null;    // 완료 목록에서 되돌아온 단계(등장 애니메이션용)
 let routineDonePulseId = null;        // 완료 개수가 늘어난 루틴(완료 목록 요약 강조용)
 let routineEditingStepId = null; // 제목을 수정 중인 세부 단계 id
@@ -8402,7 +8420,7 @@ async function routineInsertRow(title, period, groupId, resetMode) {
     }
     if (!error) {
       const nr = data && data[0];
-      if (nr) routines.push(nr);
+      if (nr && !routines.some(x => x.id === nr.id)) routines.push(nr);
       return nr;
     }
     if (isMissingTableErr(error)) { warnRoutineTableMissing('hr_routines', error); }
@@ -8569,7 +8587,7 @@ async function routineGroupInsertRow(name) {
     const { data, error } = await sbClient.from('hr_routine_groups').insert(row).select();
     if (!error) {
       const nr = data && data[0];
-      if (nr) routineGroups.push(nr);
+      if (nr && !routineGroups.some(x => x.id === nr.id)) routineGroups.push(nr);
       return nr;
     }
     if (isMissingTableErr(error)) { warnRoutineTableMissing('hr_routine_groups', error); }
@@ -8675,7 +8693,7 @@ async function routineCheckInsertRow(routineId, periodKey) {
     const { data, error } = await sbClient.from('hr_routine_checks').insert(row).select();
     if (!error) {
       const nr = data && data[0];
-      if (nr) routineChecks.push(nr);
+      if (nr && !routineChecks.some(x => x.id === nr.id)) routineChecks.push(nr);
       return nr;
     }
     if (isMissingTableErr(error)) { warnRoutineTableMissing('hr_routine_checks', error); }
@@ -8755,7 +8773,7 @@ async function routineStepInsertRow(routineId, title) {
     const { data, error } = await sbClient.from('hr_routine_steps').insert(row).select();
     if (!error) {
       const nr = data && data[0];
-      if (nr) routineSteps.push(nr);
+      if (nr && !routineSteps.some(x => x.id === nr.id)) routineSteps.push(nr);
       return nr;
     }
     if (isMissingTableErr(error)) { warnRoutineTableMissing('hr_routine_steps', error); }
@@ -8822,7 +8840,7 @@ async function routineStepCheckInsertRow(stepId, periodKey) {
     }
     if (!error) {
       const nr = data && data[0];
-      if (nr) routineStepChecks.push(nr);
+      if (nr && !routineStepChecks.some(x => x.id === nr.id)) routineStepChecks.push(nr);
       return nr;
     }
     if (isMissingTableErr(error)) { warnRoutineTableMissing('hr_routine_step_checks', error); }
@@ -8920,7 +8938,54 @@ function openRoutineDoneHistory() {
   selectRoutineView('dashboard');
   setTimeout(() => document.getElementById('routineDoneHistory')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
+function routineHistToggleSelectMode(on) {
+  routineHistSelectMode = on;
+  routineHistSelected = new Set();
+  renderRoutineDashboard();
+}
+function routineHistToggle(id, on) {
+  if (on) routineHistSelected.add(id); else routineHistSelected.delete(id);
+  renderRoutineDashboard();
+}
+function routineHistToggleMany(ids, on) {
+  ids.forEach(id => on ? routineHistSelected.add(id) : routineHistSelected.delete(id));
+  renderRoutineDashboard();
+}
+async function routineHistDeleteSelected() {
+  const ids = [...routineHistSelected];
+  if (!ids.length) return;
+  const checks = routineStepChecks.filter(c => routineHistSelected.has(c.id));
+  // 이번 주기 완료 기록을 지우면 그 단계는 다시 미완료가 되어 카드에 나타남
+  const currentCnt = checks.filter(c => {
+    const st = routineSteps.find(x => x.id === c.step_id);
+    const r = st && routines.find(x => x.id === st.routine_id);
+    return r && c.period_key === routinePeriodKey(r);
+  }).length;
+  const msg = `선택한 완료 기록 ${ids.length}개를 삭제할까요? 삭제하면 되돌릴 수 없습니다.`
+    + (currentCnt ? `\n\n※ 이 중 ${currentCnt}개는 이번 주기에 완료한 단계라, 삭제하면 다시 미완료로 돌아가 카드에 나타납니다.` : '');
+  if (!confirm(msg)) return;
+  const prev = routineStepChecks;
+  routineStepChecks = routineStepChecks.filter(c => !routineHistSelected.has(c.id));
+  if (!useLocal && sbClient && !routineTableDown('hr_routine_step_checks')) {
+    const remoteIds = ids.filter(id => typeof id !== 'string');
+    if (remoteIds.length) {
+      const { error } = await sbClient.from('hr_routine_step_checks').delete().in('id', remoteIds);
+      if (error && !isMissingTableErr(error)) {
+        routineStepChecks = prev;
+        showToast('완료 기록 삭제 오류: ' + (error.message || ''), 'error');
+        renderRoutinePanel();
+        return;
+      }
+    }
+  }
+  routineStepChecksLocalSave();
+  routineHistSelected = new Set();
+  routineHistSelectMode = false;
+  showToast(`완료 기록 ${ids.length}개를 삭제했습니다.`);
+  renderRoutinePanel();
+}
 function routineHistMove(delta) {
+  routineHistSelected = new Set();
   const base = routineHistMonth || new Date().toISOString().slice(0, 7);
   const [y, m] = base.split('-').map(Number);
   const d = new Date(y, m - 1 + delta, 1);
@@ -8942,10 +9007,14 @@ function routineDoneHistoryHtml(mine) {
   const [yy, mm] = ym.split('-').map(Number);
   const nowYM = (() => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}`; })();
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
+  const sel = routineHistSelectMode;
+  const cb = (checked, onchange, title) => `<input type="checkbox" class="rdh-cb" ${checked ? 'checked' : ''} onclick="event.stopPropagation()" onchange="${onchange}" title="${title}">`;
   const daysHtml = [...byDay.entries()].map(([day, list]) => {
     const d = new Date(day + 'T00:00:00');
-    return `<div class="rdh-day">
-      <div class="rdh-day-head"><span>${d.getMonth() + 1}월 ${d.getDate()}일 (${WD[d.getDay()]})</span><b>${list.length}개</b></div>
+    const dayIds = list.map(c => c.id);
+    const dayAll = dayIds.every(id => routineHistSelected.has(id));
+    return `<div class="rdh-day ${sel ? 'selecting' : ''}">
+      <div class="rdh-day-head">${sel ? cb(dayAll, `routineHistToggleMany(${JSON.stringify(dayIds).replace(/"/g, '&quot;')}, this.checked)`, '이 날짜 전체 선택') : ''}<span>${d.getMonth() + 1}월 ${d.getDate()}일 (${WD[d.getDay()]})</span><b>${list.length}개</b></div>
       ${list.map(c => {
         const st = stepMap.get(c.step_id);
         const r = mine.find(x => x.id === st.routine_id);
@@ -8953,11 +9022,12 @@ function routineDoneHistoryHtml(mine) {
         const t = new Date(routineStepCheckTime(c));
         const sold = String(c.period_key || '').includes('~sold~');
         const current = r && c.period_key === routinePeriodKey(r);
-        return `<div class="rdh-item">
+        return `<div class="rdh-item ${sel && routineHistSelected.has(c.id) ? 'selected' : ''}" ${sel ? `onclick="routineHistToggle(${JSON.stringify(c.id).replace(/"/g, '&quot;')}, ${!routineHistSelected.has(c.id)})"` : ''}>
+          ${sel ? cb(routineHistSelected.has(c.id), `routineHistToggle(${JSON.stringify(c.id).replace(/"/g, '&quot;')}, this.checked)`, '선택') : ''}
           <span class="rdh-dot" style="background:${rc ? rc.accent : 'var(--gray-300)'}"></span>
           <span class="rdh-time">${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}</span>
           <span class="rdh-text"><span class="rdh-routine">${escHtml(r ? r.title : '')}</span> › <span class="${st.important ? 'rdh-imp' : ''}">${st.important ? '★ ' : ''}${escHtml(st.title)}</span></span>
-          ${sold ? '<span class="rdh-badge">🚚 판매됨</span>' : current ? `<button class="rdh-undo" onclick="uncompleteRoutineStep(${st.id})" title="완료 취소 — 카드의 진행 목록으로 되돌리기">되돌리기</button>` : ''}
+          ${sold ? '<span class="rdh-badge">🚚 판매됨</span>' : current ? (sel ? '<span class="rdh-badge now">이번 주기</span>' : `<button class="rdh-undo" onclick="uncompleteRoutineStep(${st.id})" title="완료 취소 — 카드의 진행 목록으로 되돌리기">되돌리기</button>`) : ''}
         </div>`;
       }).join('')}
     </div>`;
@@ -8969,8 +9039,19 @@ function routineDoneHistoryHtml(mine) {
         <button onclick="routineHistMove(-1)" title="이전 달">‹</button>
         <span>${yy}년 ${mm}월 · <b>${items.length}</b>개</span>
         <button onclick="routineHistMove(1)" title="다음 달" ${ym >= nowYM ? 'disabled' : ''}>›</button>
+        ${items.length && !sel ? `<button class="rdh-select-btn" onclick="routineHistToggleSelectMode(true)" title="골라서 삭제">선택</button>` : ''}
       </div>
     </div>
+    ${sel ? (() => {
+      const allIds = items.map(c => c.id);
+      const allOn = allIds.length && allIds.every(id => routineHistSelected.has(id));
+      return `<div class="rdh-selbar">
+        <label>${cb(allOn, `routineHistToggleMany(${JSON.stringify(allIds).replace(/"/g, '&quot;')}, this.checked)`, '이 달 전체 선택')} 전체 선택</label>
+        <span class="rdh-selcount">${routineHistSelected.size}개 선택</span>
+        <button class="rdh-del-btn" onclick="routineHistDeleteSelected()" ${routineHistSelected.size ? '' : 'disabled'}>선택 삭제</button>
+        <button class="rdh-cancel-btn" onclick="routineHistToggleSelectMode(false)">취소</button>
+      </div>`;
+    })() : ''}
     ${daysHtml || '<div class="routine-empty">이 달에 완료한 단계가 없어요.</div>'}
   </div>`;
 }
@@ -9001,11 +9082,17 @@ function toggleRoutineStepsExpanded(routineId) {
 }
 
 const routineStepAdding = new Set();
+const routineStepLastAdd = {};
 function addRoutineStepFromInput(routineId) {
   const input = document.getElementById(`routineStepInput-${routineId}`);
   if (!input) return;
   const title = input.value.trim();
   if (!title || routineStepAdding.has(routineId)) return;
+  // 한글 입력기·브라우저에 따라 Enter가 두 번 오거나, 입력칸을 비운 직후 마지막 글자가 다시 들어오는 경우가 있어
+  // 0.8초 안에 같은 내용이나 방금 추가한 단계의 끝부분이 또 들어오면 무시하고 입력칸만 비움
+  const last = routineStepLastAdd[routineId];
+  if (last && Date.now() - last.t < 800 && (title === last.title || last.title.endsWith(title))) { input.value = ''; return; }
+  routineStepLastAdd[routineId] = { title, t: Date.now() };
   routineStepAdding.add(routineId);
   input.value = '';
   routineStepInsertRow(routineId, title).finally(() => routineStepAdding.delete(routineId)).then(() => {
@@ -9248,10 +9335,10 @@ function renderRoutinePanel(justFilledId) {
              onblur="saveEditRoutineStep(${s.id})">`
         : `<span class="routine-step-title" onclick="startEditRoutineStep(${s.id})" title="클릭해서 수정"><span class="routine-step-text">${escHtml(s.title)}</span></span>`;
       return `<div class="routine-step-row ${sChecked?'checked':''} ${s.important?'important':''} ${routineStepReturningId===s.id?'returning':''}" data-step-id="${s.id}">
-        <button class="routine-step-check ${sChecked?'checked':''}" onclick="${sChecked ? `uncompleteRoutineStep(${s.id})` : `completeRoutineStepAnimated(${s.id})`}" title="${sChecked?'클릭해서 취소(목록으로 되돌리기)':'완료 체크'}">${sChecked?'✓':''}</button>
         <button class="routine-step-star ${s.important?'on':''}" onclick="toggleRoutineStepImportant(${s.id})" title="${s.important?'중요 표시 해제':'중요 표시'}">${s.important?'★':'☆'}</button>
         ${titleHtml}
-        <button class="routine-step-del" onclick="deleteRoutineStepItem(${s.id})" title="삭제">✕</button>
+        <button class="routine-step-check ${sChecked?'checked':''}" onclick="${sChecked ? `uncompleteRoutineStep(${s.id})` : `completeRoutineStepAnimated(${s.id})`}" title="${sChecked?'클릭해서 취소(목록으로 되돌리기)':'완료 체크'}">${sChecked?'✓':''}</button>
+        <button class="routine-step-del" onclick="deleteRoutineStepItem(${s.id})" title="단계 삭제">✕</button>
       </div>`;
     };
     // 번호는 원래 순서를 그대로 유지(완료된 단계가 빠져도 몇 번째 단계였는지 알 수 있도록)
@@ -10341,7 +10428,9 @@ async function dutyInsertRows(t, rows, label = '업무분장 저장') {
           dutyMissingCols.forEach(c => { if (c in src) { d[c] = src[c] || ''; dutyOverlaySave(c, d.id, d[c]); } });
         });
       }
-      dutySet(t, dutyGet(t).concat(data));
+      // 실시간 새로고침이 먼저 끝나 같은 행이 이미 들어와 있으면 목록에는 다시 넣지 않음(반환값은 그대로)
+      const have = new Set(dutyGet(t).map(x => x.id));
+      dutySet(t, dutyGet(t).concat(data.filter(x => !have.has(x.id))));
       return data;
     }
     if (!isMissingTableErr(error)) { showToast(`${label} 오류: ` + ((error && error.message) || ''), 'error'); return null; }
