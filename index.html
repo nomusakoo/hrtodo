@@ -1695,6 +1695,7 @@
   .ho-tpl-item button:hover:not(:disabled){background:var(--gray-100);color:var(--gray-700);}
   .ho-tpl-item button.del:hover{color:var(--danger);}
   .ho-tpl-item button:disabled{opacity:.3;cursor:default;}
+  .team-share-note{font-size:11.5px;color:#2f5ea8;background:#eef4ff;border-radius:6px;padding:6px 10px;margin-bottom:12px;}
   .duty-paste-modal{width:760px;}
   .duty-paste-help{font-size:12px;color:var(--gray-600);background:var(--gray-50);border-radius:var(--radius);padding:10px 12px;margin-bottom:10px;line-height:1.7;}
   .duty-paste-summary{font-size:12.5px;color:var(--gray-700);margin:10px 0 6px;}
@@ -2863,7 +2864,8 @@
     </div>
     <!-- 팀원 섹션 -->
     <div class="setting-section active" id="setting-member">
-      <p style="font-size:12px;color:var(--gray-500);margin-bottom:12px">이름 수정, ↑↓ 순서 변경, <strong style="color:var(--accent)">나</strong> 선택 시 '내 업무만 보기' 사용 가능합니다.</p>
+      <p style="font-size:12px;color:var(--gray-500);margin-bottom:6px">이름 수정, ↑↓ 순서 변경, <strong style="color:var(--accent)">나</strong> 선택 시 '내 업무만 보기' 사용 가능합니다.</p>
+      <p class="team-share-note" id="teamShareNote">👥 팀원 목록과 팀장은 저장하면 모든 팀원 화면에 함께 반영됩니다. ('나' 선택과 탭 설정은 이 기기에만 적용)</p>
       <div id="memberSettingList"></div>
       <div style="display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
         <input type="text" id="newMemberInput" class="form-input" placeholder="새 팀원 이름" style="flex:1"
@@ -3158,6 +3160,70 @@ function loadLeader() {
 }
 function saveMembers(arr) { localStorage.setItem(MEMBERS_KEY, JSON.stringify(arr)); }
 function saveLeader(name) { localStorage.setItem(LEADER_KEY, name); }
+
+// ── 팀원 목록·팀장: Supabase(hr_team_settings)에 저장해 모든 기기에 공유 (localStorage는 오프라인용 캐시) ──
+const TEAM_SETTINGS_TABLE = 'hr_team_settings';
+let teamSettingsDown = false;
+async function loadTeamSettings() {
+  if (useLocal || !sbClient) return;
+  try {
+    const { data, error } = await sbClient.from(TEAM_SETTINGS_TABLE).select('key, value');
+    if (error) {
+      if (isMissingTableErr(error)) { teamSettingsDown = true; console.warn('[team] hr_team_settings 테이블 없음 — 팀원 목록은 이 기기에만 저장'); }
+      else console.warn('[team] 팀원 목록 불러오기 실패:', error.message);
+      return;
+    }
+    teamSettingsDown = false;
+    const map = Object.fromEntries((data || []).map(r => [r.key, r.value]));
+    let members = null;
+    try { members = map.members ? JSON.parse(map.members) : null; } catch {}
+    if (!Array.isArray(members) || !members.length) {
+      // 공용 목록이 아직 없으면(처음 한 번) 이 기기의 팀원 목록을 공용 목록으로 올림
+      await saveTeamSettingsRemote(MEMBERS, LEADER, true);
+      return;
+    }
+    applyTeamSettings(members.map(String).filter(Boolean), typeof map.leader === 'string' ? map.leader : '');
+  } catch (e) { console.warn('[team] 팀원 목록 로드 예외:', e); }
+}
+function applyTeamSettings(members, leader) {
+  const nextLeader = members.includes(leader) ? leader : '';
+  const changed = JSON.stringify(members) !== JSON.stringify(MEMBERS) || nextLeader !== LEADER;
+  MEMBERS = members;
+  LEADER = nextLeader;
+  saveMembers(MEMBERS);
+  saveLeader(LEADER);
+  if (myMember && !MEMBERS.includes(myMember)) {
+    myMember = '';
+    localStorage.setItem('hr_my_member', '');
+    if (myTaskOnly) { myTaskOnly = false; localStorage.setItem('hr_my_task_only', '0'); }
+  }
+  // 다른 기기에서 새로 추가된 팀원이 로그인한 경우에도 '나'가 자동으로 잡히도록
+  if (!myMember && currentUserName && MEMBERS.includes(currentUserName)) {
+    myMember = currentUserName;
+    localStorage.setItem('hr_my_member', myMember);
+  }
+  if (changed && document.querySelector('.tab-bar .tab-btn')) {
+    try { renderSidebar(); updateMyTaskBtn(); } catch (e) { console.warn('[team] 다시 그리기 실패:', e); }
+  }
+  return changed;
+}
+async function saveTeamSettingsRemote(members, leader, silent) {
+  if (useLocal || !sbClient) return true;
+  const now = new Date().toISOString();
+  const by = currentUserName || myMember || '';
+  const { error } = await sbClient.from(TEAM_SETTINGS_TABLE).upsert([
+    { key: 'members', value: JSON.stringify(members), updated_by: by, updated_at: now },
+    { key: 'leader', value: leader || '', updated_by: by, updated_at: now },
+  ], { onConflict: 'key' });
+  if (!error) { teamSettingsDown = false; return true; }
+  if (isMissingTableErr(error)) {
+    teamSettingsDown = true;
+    if (!silent) showToast("'hr_team_settings' 테이블이 아직 Supabase에 없어 팀원 목록이 이 기기에만 저장됐습니다.", 'error');
+  } else if (!silent) {
+    showToast('팀원 목록 공유 저장 오류(이 기기에는 저장됨): ' + (error.message || ''), 'error');
+  }
+  return false;
+}
 let MEMBERS = loadMembers();
 let LEADER  = loadLeader();
 
@@ -3347,6 +3413,7 @@ async function startApp() {
             routineSteps      = await loadRoutineStepsSafe();
             routineStepChecks = await loadRoutineStepChecksSafe();
             routineGroups     = await loadRoutineGroupsSafe();
+            await loadTeamSettings();
             await loadDutyData();
             await migrateLegacyExecEvents();
             showLoading(false);
@@ -3383,6 +3450,7 @@ async function startApp() {
     routineSteps      = await loadRoutineStepsSafe();
     routineStepChecks = await loadRoutineStepChecksSafe();
     routineGroups     = await loadRoutineGroupsSafe();
+    await loadTeamSettings();
     await loadDutyData();
     await migrateLegacyExecEvents();
     if (useLocal || !sbClient) setDbStatus(false, '로컬 저장소');
@@ -4469,6 +4537,7 @@ function saveMemberSettings() {
   if (!myMember && myTaskOnly) { myTaskOnly = false; localStorage.setItem('hr_my_task_only','0'); }
   saveMembers(MEMBERS);
   saveLeader(LEADER);
+  const shareP = saveTeamSettingsRemote(MEMBERS, LEADER, false);
   // 탭 설정 저장
   tabConfig = tempTabConfig.map(t => ({...t}));
   saveTabConfig();
@@ -4481,7 +4550,7 @@ function saveMemberSettings() {
   renderDash();
   renderWeekly();
   renderRoutinePanel();
-  showToast('설정을 저장했습니다.');
+  shareP.then(ok => { if (ok) showToast(useLocal || !sbClient ? '설정을 저장했습니다.' : '설정을 저장했습니다. 팀원 목록은 모든 팀원에게 반영됩니다.'); });
 }
 
 function closeTableErrModal() { document.getElementById('tableErrModal').classList.remove('open'); }
@@ -11753,6 +11822,7 @@ function subscribeRealtime() {
       .on('postgres_changes', { event:'*', schema:'public', table:'hr_handovers' },           scheduleRemoteRefresh)
       .on('postgres_changes', { event:'*', schema:'public', table:'hr_handover_items' },      scheduleRemoteRefresh)
       .on('postgres_changes', { event:'*', schema:'public', table:'hr_handover_checks' },     scheduleRemoteRefresh)
+      .on('postgres_changes', { event:'*', schema:'public', table:'hr_team_settings' },       scheduleRemoteRefresh)
       .subscribe();
   } catch (err) { console.warn('[realtime] 구독 실패:', err); }
 }
@@ -11766,7 +11836,7 @@ async function remoteRefresh() {
   if (useLocal || !sbClient) return;
   try {
     const [t, ex, me, nt, pl, lv, cm, ix, rt, rc, rs, rsc, rg] = await Promise.all([
-      dbLoad(), loadExecEvents(), loadMasterEvents(), loadNotes(), loadPolicies(), loadLeaves(), loadComments(), loadInteractionsSafe(), loadRoutinesSafe(), loadRoutineChecksSafe(), loadRoutineStepsSafe(), loadRoutineStepChecksSafe(), loadRoutineGroupsSafe(), loadDutyData()
+      dbLoad(), loadExecEvents(), loadMasterEvents(), loadNotes(), loadPolicies(), loadLeaves(), loadComments(), loadInteractionsSafe(), loadRoutinesSafe(), loadRoutineChecksSafe(), loadRoutineStepsSafe(), loadRoutineStepChecksSafe(), loadRoutineGroupsSafe(), loadDutyData(), loadTeamSettings()
     ]);
     tasks = t; execEvents = ex; masterEvents = me; notes = nt; policies = pl; leaves = lv; noteComments = cm; interactions = ix; routines = rt; routineChecks = rc; routineSteps = rs; routineStepChecks = rsc; routineGroups = rg;
     rerenderCurrentView();
