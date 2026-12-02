@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var _t=localStorage.getItem('hr_theme');if(_t&&_t!=='default')document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -25,6 +26,13 @@
     --shadow-sm:0 1px 3px rgba(0,0,0,0.07); --shadow-md:0 4px 12px rgba(0,0,0,0.08);
     --font:'Noto Sans KR',sans-serif; --font-mono:'JetBrains Mono',monospace;
   }
+  /* 색 테마: 기본(네이비)은 위 :root 그대로. 다른 테마를 고르면 강조색 변수만 덮어씀(데이터·레이아웃 영향 없음) */
+  html[data-theme="forest"]   { --primary:#1f3a2e; --primary-mid:#2f5143; --accent:#2f7d5b; --accent-light:#4f9c7a; --accent-bg:#eaf5ef; }
+  html[data-theme="wine"]     { --primary:#3b1a25; --primary-mid:#562a38; --accent:#a3384f; --accent-light:#c25b71; --accent-bg:#f9eef1; }
+  html[data-theme="charcoal"] { --primary:#222428; --primary-mid:#3a3d43; --accent:#4b5563; --accent-light:#6b7280; --accent-bg:#f1f2f4; }
+  html[data-theme="lavender"] { --primary:#2b2450; --primary-mid:#41386e; --accent:#6d5bd0; --accent-light:#8f80e0; --accent-bg:#f2effc; }
+  html[data-theme="ocean"]    { --primary:#0f2f3d; --primary-mid:#1d4a5c; --accent:#1f7a99; --accent-light:#4196b3; --accent-bg:#e8f4f8; }
+  html[data-theme] .btn.btn-primary:hover{background:var(--accent);filter:brightness(.9);}
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:var(--font);background:var(--gray-50);color:var(--gray-800);min-height:100vh;font-size:14px;line-height:1.6;}
 
@@ -1768,6 +1776,17 @@
   .ho-tpl-item button:hover:not(:disabled){background:var(--gray-100);color:var(--gray-700);}
   .ho-tpl-item button.del:hover{color:var(--danger);}
   .ho-tpl-item button:disabled{opacity:.3;cursor:default;}
+  .theme-picker-title{font-size:12.5px;font-weight:600;color:var(--gray-700);margin-bottom:8px;}
+  .theme-picker-title span{font-weight:400;color:var(--gray-400);font-size:11.5px;}
+  .theme-picker{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+  .theme-swatch{display:flex;flex-direction:column;align-items:center;gap:5px;background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:8px 4px 6px;cursor:pointer;font-family:var(--font);transition:border-color .15s,transform .15s;}
+  .theme-swatch:hover{transform:translateY(-1px);border-color:var(--gray-300);}
+  .theme-swatch.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-bg);}
+  .theme-swatch-preview{display:flex;width:36px;height:22px;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);}
+  .theme-swatch-preview span{flex:1;}
+  .theme-swatch-label{font-size:11px;color:var(--gray-600);white-space:nowrap;}
+  .theme-swatch.active .theme-swatch-label{color:var(--accent);font-weight:600;}
+  @media (max-width:600px){ .theme-picker{grid-template-columns:repeat(3,1fr);} }
   .team-share-note{font-size:11.5px;color:#2f5ea8;background:#eef4ff;border-radius:6px;padding:6px 10px;margin-bottom:12px;}
   .duty-paste-modal{width:760px;}
   .duty-paste-help{font-size:12px;color:var(--gray-600);background:var(--gray-50);border-radius:var(--radius);padding:10px 12px;margin-bottom:10px;line-height:1.7;}
@@ -2948,6 +2967,8 @@
     </div>
     <!-- 환경 섹션 -->
     <div class="setting-section" id="setting-env">
+      <div class="theme-picker-title">🎨 화면 테마 <span>(누르면 바로 적용 · 이 기기에만 저장)</span></div>
+      <div class="theme-picker" id="themePicker"></div>
       <p style="font-size:12px;color:var(--gray-500);margin-bottom:12px">탭 순서를 변경하거나 사용하지 않는 탭을 숨길 수 있습니다. (최소 1개 표시)</p>
       <div id="tabOrderList"></div>
     </div>
@@ -4495,7 +4516,38 @@ async function uploadExcel() {
 let tempMembers = [];
 let tempLeader  = '';
 
+// ── 화면 테마 (이 기기에만 저장) ──
+const THEMES = [
+  { key: 'default',  label: '기본',     primary: '#1a1a2e', accent: '#4a6fa5' },
+  { key: 'forest',   label: '포레스트', primary: '#1f3a2e', accent: '#2f7d5b' },
+  { key: 'ocean',    label: '오션',     primary: '#0f2f3d', accent: '#1f7a99' },
+  { key: 'wine',     label: '와인',     primary: '#3b1a25', accent: '#a3384f' },
+  { key: 'lavender', label: '라벤더',   primary: '#2b2450', accent: '#6d5bd0' },
+  { key: 'charcoal', label: '차콜',     primary: '#222428', accent: '#4b5563' },
+];
+function currentTheme() {
+  try { const t = localStorage.getItem('hr_theme'); return THEMES.some(x => x.key === t) ? t : 'default'; } catch { return 'default'; }
+}
+function applyTheme(key) {
+  if (key && key !== 'default') document.documentElement.setAttribute('data-theme', key);
+  else document.documentElement.removeAttribute('data-theme');
+  try { localStorage.setItem('hr_theme', key || 'default'); } catch {}
+  renderThemePicker();
+  // 탭 알약 위치·크기는 그대로지만 색이 바뀌므로 다시 맞춤
+  try { positionTabIndicator(false); } catch {}
+}
+function renderThemePicker() {
+  const box = document.getElementById('themePicker');
+  if (!box) return;
+  const cur = currentTheme();
+  box.innerHTML = THEMES.map(t => `<button type="button" class="theme-swatch ${t.key === cur ? 'active' : ''}" onclick="applyTheme('${t.key}')" title="${t.label}">
+    <span class="theme-swatch-preview"><span style="background:${t.primary}"></span><span style="background:${t.accent}"></span></span>
+    <span class="theme-swatch-label">${t.label}${t.key === cur ? ' ✓' : ''}</span>
+  </button>`).join('');
+}
+
 function openMemberSettingModal() {
+  renderThemePicker();
   tempMembers  = [...MEMBERS];
   tempLeader   = LEADER;
   tempMyMember = myMember;
