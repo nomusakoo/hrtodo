@@ -1363,9 +1363,14 @@
   .routine-item.colored{background:var(--rc-bg);border-color:var(--rc-border);box-shadow:inset 4px 0 0 var(--rc-accent);}
   .routine-item.colored .routine-steps-section{border-top-color:var(--rc-border);}
   .routine-item.colored .routine-period-badge{background:#fff;}
-  .routine-color-row{display:flex;align-items:center;gap:8px;margin-top:2px;}
-  .routine-color-row label{font-size:11px;color:var(--gray-500);}
-  .routine-color-swatches{display:flex;gap:6px;flex-wrap:wrap;}
+  .routine-color-row{display:flex;align-items:center;gap:8px;margin-top:2px;min-height:26px;}
+  .routine-color-trigger{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;background:none;border:1px solid transparent;border-radius:999px;padding:2px 8px 2px 4px;font-size:11px;font-family:var(--font);color:var(--gray-400);cursor:pointer;transition:color .15s,border-color .15s,background .15s;}
+  .routine-color-current{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.18);}
+  .routine-color-row:hover .routine-color-trigger,.routine-color-row:focus-within .routine-color-trigger{color:var(--gray-600);border-color:var(--border);background:#fff;}
+  /* 평소엔 숨겨두고 색상 버튼 쪽에 마우스를 올리면(모바일은 누르면) 옆으로 펼쳐짐 */
+  .routine-color-swatches{display:flex;gap:6px;flex-wrap:nowrap;max-width:0;opacity:0;overflow:hidden;padding:3px 0;transform:translateX(-6px);pointer-events:none;
+    transition:max-width .35s cubic-bezier(.22,1,.36,1),opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1);}
+  .routine-color-row:hover .routine-color-swatches,.routine-color-row:focus-within .routine-color-swatches{max-width:280px;opacity:1;transform:none;pointer-events:auto;padding:3px 3px;}
   .routine-color-swatch{width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:var(--sw);box-shadow:0 0 0 1px rgba(0,0,0,.12);cursor:pointer;padding:0;transition:transform .12s;}
   .routine-color-swatch:hover{transform:scale(1.15);}
   .routine-color-swatch.active{box-shadow:0 0 0 2px var(--sw, var(--gray-500));}
@@ -1374,6 +1379,41 @@
   .routine-step-star{flex:0 0 auto;background:none;border:none;cursor:pointer;font-size:14px;line-height:1;padding:0 1px;color:var(--gray-300);transition:color .12s, transform .12s;}
   .routine-step-star:hover{color:#f59e0b;transform:scale(1.15);}
   .routine-step-star.on{color:#f59e0b;}
+  .routine-step-row{transition:max-height .42s cubic-bezier(.4,0,.2,1), opacity .38s ease, transform .42s cubic-bezier(.4,0,.2,1), margin .42s ease, padding .42s ease;}
+  .routine-step-row.completing .routine-step-check{background:#22c55e;border-color:#22c55e;color:#fff;animation:routineStepPop .32s cubic-bezier(.34,1.56,.64,1);}
+  .routine-step-row.completing .routine-step-title,.routine-step-row.important.completing .routine-step-title{color:var(--gray-400);transition:color .3s ease;}
+  .routine-step-text{position:relative;}
+  .routine-step-row.completing .routine-step-text::after{content:'';position:absolute;left:0;top:50%;height:1.5px;width:100%;background:currentColor;transform-origin:left center;animation:routineStrike .34s ease-out .06s both;}
+  .routine-step-row.leaving{opacity:0;transform:translateX(18px);max-height:0 !important;margin-top:-5px;overflow:hidden;}
+  .routine-step-row.returning{animation:routineStepReturn .5s cubic-bezier(.22,1,.36,1);}
+  @keyframes routineStepPop{0%{transform:scale(.6);}60%{transform:scale(1.18);}100%{transform:scale(1);}}
+  @keyframes routineStrike{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+  @keyframes routineStepReturn{from{opacity:0;transform:translateY(-6px);background:#ecfdf3;}to{opacity:1;transform:none;background:transparent;}}
+  .routine-steps-alldone{font-size:12px;color:#15803d;background:#f0fdf4;border-radius:8px;padding:7px 10px;text-align:center;}
+  .routine-steps-donehint{align-self:flex-start;background:none;border:none;padding:3px 6px;margin-top:1px;border-radius:6px;font-size:11px;font-family:var(--font);color:var(--gray-400);cursor:pointer;}
+  .routine-steps-donehint:hover{color:#15803d;background:#f0fdf4;}
+  .routine-steps-donehint.pulse{animation:routineDonePulse .9s ease;}
+  @keyframes routineDonePulse{0%{background:transparent;color:var(--gray-400);}30%{background:#dcfce7;color:#15803d;}100%{background:transparent;}}
+  .rdh{margin-top:18px;}
+  .rdh-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+  .rdh-head .routine-dash-section-title{margin:0;}
+  .rdh-nav{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray-600);}
+  .rdh-nav b{color:#15803d;}
+  .rdh-nav button{width:24px;height:24px;border:1px solid var(--border);background:#fff;border-radius:6px;cursor:pointer;font-size:14px;line-height:1;color:var(--gray-600);}
+  .rdh-nav button:disabled{opacity:.35;cursor:default;}
+  .rdh-day{border:1px solid var(--gray-100);border-radius:10px;padding:6px 10px 4px;margin-bottom:8px;background:#fff;}
+  .rdh-day-head{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--gray-600);padding:2px 0 4px;border-bottom:1px dashed var(--gray-100);margin-bottom:2px;}
+  .rdh-day-head b{color:#15803d;font-weight:600;}
+  .rdh-item{display:flex;align-items:center;gap:7px;padding:4px 0;font-size:12px;}
+  .rdh-dot{flex:0 0 7px;height:7px;border-radius:50%;}
+  .rdh-time{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;color:var(--gray-400);}
+  .rdh-text{flex:1;min-width:0;color:var(--gray-700);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .rdh-routine{color:var(--gray-500);}
+  .rdh-imp{color:#dc2626;font-weight:700;}
+  .rdh-badge{flex:0 0 auto;font-size:10.5px;color:#7a4a1f;background:#f3e3cf;border-radius:4px;padding:1px 6px;}
+  .rdh-undo{flex:0 0 auto;border:1px solid var(--border);background:#fff;border-radius:6px;font-size:10.5px;font-family:var(--font);color:var(--gray-500);padding:1px 7px;cursor:pointer;opacity:0;transition:opacity .15s;}
+  .rdh-item:hover .rdh-undo{opacity:1;}
+  .rdh-undo:hover{color:var(--accent);border-color:var(--accent);}
   .routine-step-row.important .routine-step-title{color:#dc2626;font-weight:700;}
   .routine-step-row.important.checked .routine-step-title{color:#f19999;}
   .routine-group-assign-row{display:flex;align-items:center;gap:8px;margin-top:4px;}
@@ -1419,6 +1459,7 @@
     .routine-panel{width:85vw;min-width:0;transform:translateX(100%);}
     .routine-panel.open{transform:translateX(0);}
     .routine-panel-handle{display:none;}
+    .rdh-undo{opacity:.8;}
   }
 
   /* DUTY (업무분장) */
@@ -8107,6 +8148,9 @@ let routineCollapseTimer = null;
 let routineSteps = [];
 let routineStepChecks = [];
 let routineStepsExpanded = new Set(); // 세부 단계를 펼쳐둔 루틴 id
+let routineHistMonth = null;          // 대시보드 완료 기록에서 보고 있는 달(YYYY-MM)
+let routineStepReturningId = null;    // 완료 목록에서 되돌아온 단계(등장 애니메이션용)
+let routineDonePulseId = null;        // 완료 개수가 늘어난 루틴(완료 목록 요약 강조용)
 let routineEditingStepId = null; // 제목을 수정 중인 세부 단계 id
 let routineEditingId = null; // 제목을 수정 중인 루틴 업무 id
 
@@ -8285,10 +8329,12 @@ function sellRoutinePlant(routineId, wrapEl) {
       // 판매할 때마다 매번 수확 횟수/대시보드 수익에 반영됨(이전엔 주기당 1회로 막혀있어
       // 같은 달에 두 번째로 판매해도 횟수가 늘지 않는 버그가 있었음)
       await routineCheckInsertRow(routineId, key);
-      // 트럭이 지나가면 하위 단계 체크가 해제되어 작물이 다시 자라나기 전 상태로 돌아감
+      // 트럭이 지나가면 작물이 다시 자라나기 전 상태로 돌아감 — 체크 기록은 지우지 않고
+      // 주기 키를 '판매됨'으로 바꿔 보관(대시보드 완료 기록에는 계속 남도록)
+      const soldKey = `${key}~sold~${Date.now()}`;
       for (const s of steps) {
         const existing = routineStepChecks.find(c => c.step_id === s.id && c.period_key === key);
-        if (existing) await routineStepCheckDeleteRow(existing);
+        if (existing) await routineStepCheckArchive(existing, soldKey);
       }
     } else {
       // 세부 단계가 없는 단순 체크형 루틴은 체크하는 순간 이미 수확이 집계되므로
@@ -8763,10 +8809,17 @@ async function routineStepDeleteRow(id) {
   return true;
 }
 
+let routineStepCheckedAtMissing = false;
 async function routineStepCheckInsertRow(stepId, periodKey) {
   const row = { step_id: stepId, period_key: periodKey };
   if (!useLocal && sbClient && !routineTableDown('hr_routine_step_checks')) {
-    const { data, error } = await sbClient.from('hr_routine_step_checks').insert(row).select();
+    // 완료 기록(대시보드)용으로 체크 시각을 함께 저장 — checked_at 컬럼이 없으면 빼고 다시 시도(서버 created_at 사용)
+    const send = routineStepCheckedAtMissing ? row : { ...row, checked_at: new Date().toISOString() };
+    let { data, error } = await sbClient.from('hr_routine_step_checks').insert(send).select();
+    if (error && !routineStepCheckedAtMissing && isMissingColumnErr(error, 'checked_at')) {
+      routineStepCheckedAtMissing = true;
+      ({ data, error } = await sbClient.from('hr_routine_step_checks').insert(row).select());
+    }
     if (!error) {
       const nr = data && data[0];
       if (nr) routineStepChecks.push(nr);
@@ -8778,6 +8831,21 @@ async function routineStepCheckInsertRow(stepId, periodKey) {
   const newId = routineStepChecks.length ? Math.max(...routineStepChecks.map(c=>c.id||0)) + 1 : 1;
   const nr = { id:newId, ...row, checked_at:new Date().toISOString() };
   routineStepChecks.push(nr); routineStepChecksLocalSave(); return nr;
+}
+
+async function routineStepCheckArchive(check, newKey) {
+  const prevKey = check.period_key;
+  check.period_key = newKey;
+  if (!useLocal && sbClient && !routineTableDown('hr_routine_step_checks') && typeof check.id !== 'string') {
+    const { error } = await sbClient.from('hr_routine_step_checks').update({ period_key: newKey }).eq('id', check.id);
+    if (error && !isMissingTableErr(error)) {
+      check.period_key = prevKey;
+      showToast('단계 기록 보관 오류: ' + (error.message || ''), 'error');
+      return false;
+    }
+  }
+  routineStepChecksLocalSave();
+  return true;
 }
 
 async function routineStepCheckDeleteRow(check) {
@@ -8819,6 +8887,92 @@ async function checkRoutineStepNow(stepId) {
   }
   // 수확 횟수 집계(hr_routine_checks 기록)는 여기서 하지 않고, 다 자란 작물을 '판매'할 때
   // sellRoutinePlant에서 기록함 — 다 자라기만 해서는 아직 수확한 것이 아님
+}
+
+// 완료 체크: 체크 표시 → 취소선 → 옆으로 밀리며 접혀 사라진 뒤 '완료된 단계'로 이동
+function completeRoutineStepAnimated(stepId) {
+  const row = document.querySelector(`.routine-step-row[data-step-id="${stepId}"]`);
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!row || reduce) { routineAfterComplete(stepId); return; }
+  if (row.classList.contains('completing')) return;
+  row.style.maxHeight = row.offsetHeight + 'px';
+  row.classList.add('completing');
+  const btn = row.querySelector('.routine-step-check');
+  if (btn) { btn.classList.add('checked'); btn.textContent = '✓'; }
+  setTimeout(() => row.classList.add('leaving'), 420);
+  setTimeout(() => routineAfterComplete(stepId), 420 + 460);
+}
+function routineAfterComplete(stepId) {
+  const step = routineSteps.find(s => s.id === stepId);
+  if (step) {
+    routineDonePulseId = step.routine_id;
+    setTimeout(() => { if (routineDonePulseId === step.routine_id) routineDonePulseId = null; }, 900);
+  }
+  toggleRoutineStepNow(stepId);
+}
+function uncompleteRoutineStep(stepId) {
+  routineStepReturningId = stepId;
+  setTimeout(() => { if (routineStepReturningId === stepId) routineStepReturningId = null; }, 700);
+  toggleRoutineStepNow(stepId);
+}
+function openRoutineDoneHistory() {
+  routineHistMonth = null;
+  selectRoutineView('dashboard');
+  setTimeout(() => document.getElementById('routineDoneHistory')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+}
+function routineHistMove(delta) {
+  const base = routineHistMonth || new Date().toISOString().slice(0, 7);
+  const [y, m] = base.split('-').map(Number);
+  const d = new Date(y, m - 1 + delta, 1);
+  routineHistMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  renderRoutineDashboard();
+}
+function routineStepCheckTime(c) { return c.checked_at || c.created_at || null; }
+function routineDoneHistoryHtml(mine) {
+  const mineIds = new Set(mine.map(r => r.id));
+  const stepMap = new Map(routineSteps.filter(st => mineIds.has(st.routine_id)).map(st => [st.id, st]));
+  const all = routineStepChecks.filter(c => stepMap.has(c.step_id) && routineStepCheckTime(c));
+  const ym = routineHistMonth || (() => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}`; })();
+  const localYM = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+  const localYMD = t => { const d = new Date(t); return `${localYM(t)}-${String(d.getDate()).padStart(2, '0')}`; };
+  const items = all.filter(c => localYM(routineStepCheckTime(c)) === ym)
+    .sort((a, b) => new Date(routineStepCheckTime(b)) - new Date(routineStepCheckTime(a)));
+  const byDay = new Map();
+  items.forEach(c => { const k = localYMD(routineStepCheckTime(c)); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(c); });
+  const [yy, mm] = ym.split('-').map(Number);
+  const nowYM = (() => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}`; })();
+  const WD = ['일', '월', '화', '수', '목', '금', '토'];
+  const daysHtml = [...byDay.entries()].map(([day, list]) => {
+    const d = new Date(day + 'T00:00:00');
+    return `<div class="rdh-day">
+      <div class="rdh-day-head"><span>${d.getMonth() + 1}월 ${d.getDate()}일 (${WD[d.getDay()]})</span><b>${list.length}개</b></div>
+      ${list.map(c => {
+        const st = stepMap.get(c.step_id);
+        const r = mine.find(x => x.id === st.routine_id);
+        const rc = r && routineColorOf(r);
+        const t = new Date(routineStepCheckTime(c));
+        const sold = String(c.period_key || '').includes('~sold~');
+        const current = r && c.period_key === routinePeriodKey(r);
+        return `<div class="rdh-item">
+          <span class="rdh-dot" style="background:${rc ? rc.accent : 'var(--gray-300)'}"></span>
+          <span class="rdh-time">${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}</span>
+          <span class="rdh-text"><span class="rdh-routine">${escHtml(r ? r.title : '')}</span> › <span class="${st.important ? 'rdh-imp' : ''}">${st.important ? '★ ' : ''}${escHtml(st.title)}</span></span>
+          ${sold ? '<span class="rdh-badge">🚚 판매됨</span>' : current ? `<button class="rdh-undo" onclick="uncompleteRoutineStep(${st.id})" title="완료 취소 — 카드의 진행 목록으로 되돌리기">되돌리기</button>` : ''}
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+  return `<div id="routineDoneHistory" class="rdh">
+    <div class="rdh-head">
+      <span class="routine-dash-section-title">✅ 완료 기록</span>
+      <div class="rdh-nav">
+        <button onclick="routineHistMove(-1)" title="이전 달">‹</button>
+        <span>${yy}년 ${mm}월 · <b>${items.length}</b>개</span>
+        <button onclick="routineHistMove(1)" title="다음 달" ${ym >= nowYM ? 'disabled' : ''}>›</button>
+      </div>
+    </div>
+    ${daysHtml || '<div class="routine-empty">이 달에 완료한 단계가 없어요.</div>'}
+  </div>`;
 }
 
 async function toggleRoutineStepNow(stepId) {
@@ -9032,6 +9186,7 @@ function renderRoutineDashboard() {
       <button class="routine-gallery-fold-btn" onclick="toggleRoutineGalleryFold()">${routineGalleryFolded?'펼치기':'접기'}</button>
     </div>
     <div class="routine-dash-gallery">${galleryBodyHtml || '<div class="routine-empty">아직 수확한 작물이 없어요.</div>'}</div>
+    ${routineDoneHistoryHtml(mine)}
   `;
 }
 
@@ -9082,24 +9237,33 @@ function renderRoutinePanel(justFilledId) {
     const expanded = routineStepsExpanded.has(r.id);
     const editingRoutine = routineEditingId === r.id;
 
-    const stepsListHtml = steps.map((s, i) => {
+    const stepRowHtml = (s, i) => {
       const sChecked = routineStepIsCheckedThisPeriod(s, r);
       const editing = routineEditingStepId === s.id;
       const titleHtml = editing
         ? `<input type="text" class="routine-step-edit-input" id="routineStepEditInput-${s.id}" value="${escHtml(s.title)}" maxlength="40"
              onkeydown="if(event.key==='Enter'){event.preventDefault();saveEditRoutineStep(${s.id});}else if(event.key==='Escape'){cancelEditRoutineStep();}"
              onblur="saveEditRoutineStep(${s.id})">`
-        : `<span class="routine-step-title" onclick="startEditRoutineStep(${s.id})" title="클릭해서 수정">${i+1}. ${escHtml(s.title)}</span>`;
-      return `<div class="routine-step-row ${sChecked?'checked':''} ${s.important?'important':''}">
-        <button class="routine-step-check ${sChecked?'checked':''}" onclick="toggleRoutineStepNow(${s.id})" title="${sChecked?'클릭해서 취소':'체크'}">${sChecked?'✓':''}</button>
+        : `<span class="routine-step-title" onclick="startEditRoutineStep(${s.id})" title="클릭해서 수정"><span class="routine-step-text">${i+1}. ${escHtml(s.title)}</span></span>`;
+      return `<div class="routine-step-row ${sChecked?'checked':''} ${s.important?'important':''} ${routineStepReturningId===s.id?'returning':''}" data-step-id="${s.id}">
+        <button class="routine-step-check ${sChecked?'checked':''}" onclick="${sChecked ? `uncompleteRoutineStep(${s.id})` : `completeRoutineStepAnimated(${s.id})`}" title="${sChecked?'클릭해서 취소(목록으로 되돌리기)':'완료 체크'}">${sChecked?'✓':''}</button>
         <button class="routine-step-star ${s.important?'on':''}" onclick="toggleRoutineStepImportant(${s.id})" title="${s.important?'중요 표시 해제':'중요 표시'}">${s.important?'★':'☆'}</button>
         ${titleHtml}
         <button class="routine-step-del" onclick="deleteRoutineStepItem(${s.id})" title="삭제">✕</button>
       </div>`;
-    }).join('');
+    };
+    // 번호는 원래 순서를 그대로 유지(완료된 단계가 빠져도 몇 번째 단계였는지 알 수 있도록)
+    const numbered = steps.map((s, i) => ({ s, i }));
+    const activeSteps = numbered.filter(x => !routineStepIsCheckedThisPeriod(x.s, r));
+    const doneSteps = numbered.filter(x => routineStepIsCheckedThisPeriod(x.s, r));
+    const stepsListHtml = activeSteps.map(x => stepRowHtml(x.s, x.i)).join('')
+      + (steps.length && !activeSteps.length ? `<div class="routine-steps-alldone">🎉 모든 단계를 완료했어요</div>` : '');
+    // 완료된 단계는 카드에서 빼고 대시보드의 '완료 기록'(월·일자별)에 모음
+    const doneListHtml = doneSteps.length ? `<button class="routine-steps-donehint ${routineDonePulseId===r.id?'pulse':''}" onclick="event.stopPropagation();openRoutineDoneHistory()" title="대시보드의 완료 기록에서 보기·되돌리기">✓ 완료 ${doneSteps.length}개 · 완료 기록 보기</button>` : '';
 
     const stepsSectionHtml = `<div class="routine-steps-section">
       ${stepsListHtml}
+      ${doneListHtml}
       <div class="routine-step-add-row">
         <input type="text" class="routine-step-input" id="routineStepInput-${r.id}" placeholder="+ 단계 추가" maxlength="40"
           onkeydown="if(event.key==='Enter'){event.preventDefault();addRoutineStepFromInput(${r.id});}">
@@ -9112,7 +9276,9 @@ function renderRoutinePanel(justFilledId) {
         </select>
       </div>
       <div class="routine-color-row" onclick="event.stopPropagation()">
-        <label>색상</label>
+        <button type="button" class="routine-color-trigger" title="카드 색상 바꾸기">
+          <span class="routine-color-current" style="${routineColorOf(r) ? `background:${routineColorOf(r).accent}` : ''}"></span>🎨 색상
+        </button>
         <div class="routine-color-swatches">${ROUTINE_COLORS.map(c => `<button class="routine-color-swatch ${(r.color || '') === c.key ? 'active' : ''} ${c.key ? '' : 'none'}" style="${c.key ? `--sw:${c.accent};--sw-bg:${c.bg}` : ''}" title="${c.label}" onclick="routineSetColor(${r.id}, '${c.key}')">${c.key ? '' : '✕'}</button>`).join('')}</div>
       </div>
     </div>`;
