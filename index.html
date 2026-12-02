@@ -1360,6 +1360,22 @@
   .routine-step-input{flex:1;min-width:0;padding:5px 9px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;font-family:var(--font);outline:none;}
   .routine-step-input:focus{border-color:var(--accent);}
   .routine-step-add-btn{padding:5px 10px;border-radius:var(--radius);border:1px solid var(--border);background:#fff;color:var(--gray-600);font-size:12px;cursor:pointer;white-space:nowrap;}
+  .routine-item.colored{background:var(--rc-bg);border-color:var(--rc-border);box-shadow:inset 4px 0 0 var(--rc-accent);}
+  .routine-item.colored .routine-steps-section{border-top-color:var(--rc-border);}
+  .routine-item.colored .routine-period-badge{background:#fff;}
+  .routine-color-row{display:flex;align-items:center;gap:8px;margin-top:2px;}
+  .routine-color-row label{font-size:11px;color:var(--gray-500);}
+  .routine-color-swatches{display:flex;gap:6px;flex-wrap:wrap;}
+  .routine-color-swatch{width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:var(--sw);box-shadow:0 0 0 1px rgba(0,0,0,.12);cursor:pointer;padding:0;transition:transform .12s;}
+  .routine-color-swatch:hover{transform:scale(1.15);}
+  .routine-color-swatch.active{box-shadow:0 0 0 2px var(--sw, var(--gray-500));}
+  .routine-color-swatch.none{background:#fff;color:var(--gray-400);font-size:10px;line-height:1;display:inline-flex;align-items:center;justify-content:center;}
+  .routine-color-swatch.none.active{box-shadow:0 0 0 2px var(--gray-500);}
+  .routine-step-star{flex:0 0 auto;background:none;border:none;cursor:pointer;font-size:14px;line-height:1;padding:0 1px;color:var(--gray-300);transition:color .12s, transform .12s;}
+  .routine-step-star:hover{color:#f59e0b;transform:scale(1.15);}
+  .routine-step-star.on{color:#f59e0b;}
+  .routine-step-row.important .routine-step-title{color:#dc2626;font-weight:700;}
+  .routine-step-row.important.checked .routine-step-title{color:#f19999;}
   .routine-group-assign-row{display:flex;align-items:center;gap:8px;margin-top:4px;}
   .routine-group-assign-row label{font-size:11px;color:var(--gray-500);}
   .routine-group-assign-row select{flex:1;min-width:0;padding:4px 8px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;font-family:var(--font);background:#fff;color:var(--gray-700);}
@@ -8129,7 +8145,7 @@ function routineGroupsLocalSave() { localStorage.setItem(ROUTINE_GROUPS_KEY, JSO
 async function loadRoutines() {
   if (!useLocal && sbClient) {
     const { data, error } = await sbClient.from('hr_routines').select('*').order('created_at', { ascending:true });
-    if (!error && Array.isArray(data)) return data;
+    if (!error && Array.isArray(data)) return rtApplyOverlay(data, 'color', RT_COLOR_KEY);
     if (error) throw error;
   }
   return routinesLocalLoad();
@@ -8145,7 +8161,7 @@ async function loadRoutineChecks() {
 async function loadRoutineSteps() {
   if (!useLocal && sbClient) {
     const { data, error } = await sbClient.from('hr_routine_steps').select('*').order('sort_order', { ascending:true });
-    if (!error && Array.isArray(data)) return data;
+    if (!error && Array.isArray(data)) return rtApplyOverlay(data, 'important', RT_IMPORTANT_KEY);
     if (error) throw error;
   }
   return routineStepsLocalLoad();
@@ -8366,6 +8382,62 @@ async function routineUpdateTitle(id, title) {
     }
   }
   routinesLocalSave();
+}
+
+// ── 카드 색상 / 단계 중요 표시 ──
+const ROUTINE_COLORS = [
+  { key: '',       label: '기본' },
+  { key: 'red',    label: '빨강', bg: '#fff1f1', border: '#f5b5b5', accent: '#e5484d' },
+  { key: 'orange', label: '주황', bg: '#fff5eb', border: '#f8cb9b', accent: '#f08c2e' },
+  { key: 'yellow', label: '노랑', bg: '#fffbe6', border: '#efd87a', accent: '#d4a800' },
+  { key: 'green',  label: '초록', bg: '#effaf2', border: '#a8dcb7', accent: '#2f9e57' },
+  { key: 'teal',   label: '청록', bg: '#ecf9f8', border: '#9fd9d3', accent: '#1f9a91' },
+  { key: 'blue',   label: '파랑', bg: '#eef4ff', border: '#b3cbf2', accent: '#3b6fd1' },
+  { key: 'purple', label: '보라', bg: '#f5f0ff', border: '#cdbcf2', accent: '#7c4dde' },
+  { key: 'pink',   label: '분홍', bg: '#fdf0f6', border: '#f2b5d0', accent: '#d94c8a' },
+];
+const RT_COLOR_KEY = 'hr_routine_color_local';
+const RT_IMPORTANT_KEY = 'hr_routine_step_important_local';
+let rtMissingCols = new Set();
+function rtOverlay(key) { try { const o = JSON.parse(localStorage.getItem(key)); return o && typeof o === 'object' ? o : {}; } catch { return {}; } }
+function rtOverlaySave(key, id, val) { const o = rtOverlay(key); o[id] = val; try { localStorage.setItem(key, JSON.stringify(o)); } catch {} }
+// Supabase에 아직 컬럼이 없어 이 기기에만 저장해 둔 값을 불러온 데이터에 덧씌움
+function rtApplyOverlay(rows, field, key) {
+  const o = rtOverlay(key);
+  rows.forEach(r => { if (r[field] === undefined && o[r.id] !== undefined) r[field] = o[r.id]; });
+  return rows;
+}
+function routineColorOf(r) { return ROUTINE_COLORS.find(c => c.key && c.key === r.color) || null; }
+async function routineUpdateField(table, list, id, field, value, overlayKey, label) {
+  const item = list.find(x => x.id === id);
+  if (!item) return;
+  const prev = item[field];
+  item[field] = value;
+  renderRoutinePanel();
+  if (!useLocal && sbClient && !routineTableDown(table)) {
+    const colKey = table + '.' + field;
+    if (rtMissingCols.has(colKey)) rtOverlaySave(overlayKey, id, value);
+    else {
+      const { error } = await sbClient.from(table).update({ [field]: value }).eq('id', id);
+      if (error && isMissingColumnErr(error, field)) {
+        rtMissingCols.add(colKey);
+        rtOverlaySave(overlayKey, id, value);
+        showToast(`'${label}' 칸이 아직 Supabase에 없어 이 기기에만 저장됩니다.`, 'error');
+      } else if (error && !isMissingTableErr(error)) {
+        item[field] = prev; renderRoutinePanel();
+        showToast(`${label} 저장 오류: ` + (error.message || ''), 'error');
+        return;
+      }
+    }
+  }
+  if (table === 'hr_routines') routinesLocalSave(); else routineStepsLocalSave();
+}
+function routineSetColor(id, color) {
+  routineUpdateField('hr_routines', routines, id, 'color', color || null, RT_COLOR_KEY, '카드 색상');
+}
+function toggleRoutineStepImportant(stepId) {
+  const step = routineSteps.find(s => s.id === stepId);
+  if (step) routineUpdateField('hr_routine_steps', routineSteps, stepId, 'important', !step.important, RT_IMPORTANT_KEY, '중요 표시');
 }
 
 async function routineUpdateGroup(id, groupId) {
@@ -9018,8 +9090,9 @@ function renderRoutinePanel(justFilledId) {
              onkeydown="if(event.key==='Enter'){event.preventDefault();saveEditRoutineStep(${s.id});}else if(event.key==='Escape'){cancelEditRoutineStep();}"
              onblur="saveEditRoutineStep(${s.id})">`
         : `<span class="routine-step-title" onclick="startEditRoutineStep(${s.id})" title="클릭해서 수정">${i+1}. ${escHtml(s.title)}</span>`;
-      return `<div class="routine-step-row ${sChecked?'checked':''}">
+      return `<div class="routine-step-row ${sChecked?'checked':''} ${s.important?'important':''}">
         <button class="routine-step-check ${sChecked?'checked':''}" onclick="toggleRoutineStepNow(${s.id})" title="${sChecked?'클릭해서 취소':'체크'}">${sChecked?'✓':''}</button>
+        <button class="routine-step-star ${s.important?'on':''}" onclick="toggleRoutineStepImportant(${s.id})" title="${s.important?'중요 표시 해제':'중요 표시'}">${s.important?'★':'☆'}</button>
         ${titleHtml}
         <button class="routine-step-del" onclick="deleteRoutineStepItem(${s.id})" title="삭제">✕</button>
       </div>`;
@@ -9038,9 +9111,14 @@ function renderRoutinePanel(justFilledId) {
           ${groupOptionsHtml}
         </select>
       </div>
+      <div class="routine-color-row" onclick="event.stopPropagation()">
+        <label>색상</label>
+        <div class="routine-color-swatches">${ROUTINE_COLORS.map(c => `<button class="routine-color-swatch ${(r.color || '') === c.key ? 'active' : ''} ${c.key ? '' : 'none'}" style="${c.key ? `--sw:${c.accent};--sw-bg:${c.bg}` : ''}" title="${c.label}" onclick="routineSetColor(${r.id}, '${c.key}')">${c.key ? '' : '✕'}</button>`).join('')}</div>
+      </div>
     </div>`;
 
-    return `<div class="routine-item" data-routine-id="${r.id}" ondragover="handleRoutineDragOver(event)" ondrop="handleRoutineDrop(event, ${r.id})">
+    const rc = routineColorOf(r);
+    return `<div class="routine-item ${rc ? 'colored' : ''}" ${rc ? `style="--rc-bg:${rc.bg};--rc-border:${rc.border};--rc-accent:${rc.accent}"` : ''} data-routine-id="${r.id}" ondragover="handleRoutineDragOver(event)" ondrop="handleRoutineDrop(event, ${r.id})">
       <div class="routine-main-row" onclick="toggleRoutineStepsExpanded(${r.id})" title="클릭해서 세부 단계 보기">
         <span class="routine-drag-handle" draggable="true"
           ondragstart="event.stopPropagation();handleRoutineDragStart(event, ${r.id})"
