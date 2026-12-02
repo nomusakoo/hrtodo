@@ -8402,7 +8402,7 @@ async function routineInsertRow(title, period, groupId, resetMode) {
     }
     if (!error) {
       const nr = data && data[0];
-      if (nr) routines.push(nr);
+      if (nr && !routines.some(x => x.id === nr.id)) routines.push(nr);
       return nr;
     }
     if (isMissingTableErr(error)) { warnRoutineTableMissing('hr_routines', error); }
@@ -8569,7 +8569,7 @@ async function routineGroupInsertRow(name) {
     const { data, error } = await sbClient.from('hr_routine_groups').insert(row).select();
     if (!error) {
       const nr = data && data[0];
-      if (nr) routineGroups.push(nr);
+      if (nr && !routineGroups.some(x => x.id === nr.id)) routineGroups.push(nr);
       return nr;
     }
     if (isMissingTableErr(error)) { warnRoutineTableMissing('hr_routine_groups', error); }
@@ -8675,7 +8675,7 @@ async function routineCheckInsertRow(routineId, periodKey) {
     const { data, error } = await sbClient.from('hr_routine_checks').insert(row).select();
     if (!error) {
       const nr = data && data[0];
-      if (nr) routineChecks.push(nr);
+      if (nr && !routineChecks.some(x => x.id === nr.id)) routineChecks.push(nr);
       return nr;
     }
     if (isMissingTableErr(error)) { warnRoutineTableMissing('hr_routine_checks', error); }
@@ -8755,7 +8755,7 @@ async function routineStepInsertRow(routineId, title) {
     const { data, error } = await sbClient.from('hr_routine_steps').insert(row).select();
     if (!error) {
       const nr = data && data[0];
-      if (nr) routineSteps.push(nr);
+      if (nr && !routineSteps.some(x => x.id === nr.id)) routineSteps.push(nr);
       return nr;
     }
     if (isMissingTableErr(error)) { warnRoutineTableMissing('hr_routine_steps', error); }
@@ -8822,7 +8822,7 @@ async function routineStepCheckInsertRow(stepId, periodKey) {
     }
     if (!error) {
       const nr = data && data[0];
-      if (nr) routineStepChecks.push(nr);
+      if (nr && !routineStepChecks.some(x => x.id === nr.id)) routineStepChecks.push(nr);
       return nr;
     }
     if (isMissingTableErr(error)) { warnRoutineTableMissing('hr_routine_step_checks', error); }
@@ -9001,11 +9001,17 @@ function toggleRoutineStepsExpanded(routineId) {
 }
 
 const routineStepAdding = new Set();
+const routineStepLastAdd = {};
 function addRoutineStepFromInput(routineId) {
   const input = document.getElementById(`routineStepInput-${routineId}`);
   if (!input) return;
   const title = input.value.trim();
   if (!title || routineStepAdding.has(routineId)) return;
+  // 한글 입력기·브라우저에 따라 Enter가 두 번 오거나, 입력칸을 비운 직후 마지막 글자가 다시 들어오는 경우가 있어
+  // 0.8초 안에 같은 내용이나 방금 추가한 단계의 끝부분이 또 들어오면 무시하고 입력칸만 비움
+  const last = routineStepLastAdd[routineId];
+  if (last && Date.now() - last.t < 800 && (title === last.title || last.title.endsWith(title))) { input.value = ''; return; }
+  routineStepLastAdd[routineId] = { title, t: Date.now() };
   routineStepAdding.add(routineId);
   input.value = '';
   routineStepInsertRow(routineId, title).finally(() => routineStepAdding.delete(routineId)).then(() => {
@@ -10341,7 +10347,9 @@ async function dutyInsertRows(t, rows, label = '업무분장 저장') {
           dutyMissingCols.forEach(c => { if (c in src) { d[c] = src[c] || ''; dutyOverlaySave(c, d.id, d[c]); } });
         });
       }
-      dutySet(t, dutyGet(t).concat(data));
+      // 실시간 새로고침이 먼저 끝나 같은 행이 이미 들어와 있으면 목록에는 다시 넣지 않음(반환값은 그대로)
+      const have = new Set(dutyGet(t).map(x => x.id));
+      dutySet(t, dutyGet(t).concat(data.filter(x => !have.has(x.id))));
       return data;
     }
     if (!isMissingTableErr(error)) { showToast(`${label} 오류: ` + ((error && error.message) || ''), 'error'); return null; }
