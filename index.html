@@ -12645,6 +12645,9 @@ async function loadHrNews() {
     const res = await fetch('data/hr-news.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     hnData = await res.json();
+    // 더 이상 다루지 않는 국가의 자료는 이 브라우저의 저장 목록(☆)에서도 지움
+    const kept = hnStore(HN_SAVED_KEY, {}), gone = Object.keys(kept).filter(k => !HN_COUNTRY[kept[k].country]);
+    if (gone.length) { gone.forEach(k => delete kept[k]); hnPut(HN_SAVED_KEY, kept); }
     hnLoadedAt = Date.now();
   } catch (e) {
     console.warn('[hrnews] 불러오기 실패:', e);
