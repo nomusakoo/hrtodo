@@ -1,0 +1,3768 @@
+{
+"updatedAt": "2026-12-28T14:49+09:00",
+"sources": [
+{
+"key": "revision",
+"cat": "law",
+"name": "고용노동부 제·개정 법령",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/list.do",
+"ok": true,
+"lastOk": "2026-12-28"
+},
+{
+"key": "lawmaking",
+"cat": "law",
+"name": "고용노동부 입법·행정예고",
+"url": "https://www.moel.go.kr/info/lawinfo/lawmaking/list.do",
+"ok": true,
+"lastOk": "2026-12-28"
+},
+{
+"key": "rule",
+"cat": "law",
+"name": "고용노동부 훈령·예규·고시",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/list.do",
+"ok": true,
+"lastOk": "2026-12-28"
+},
+{
+"key": "precedent",
+"cat": "case",
+"name": "국가법령정보센터 판례",
+"url": "https://www.law.go.kr/LSW/precSc.do?menuId=7&subMenuId=47&tabMenuId=213",
+"ok": true,
+"lastOk": "2026-12-28"
+},
+{
+"key": "nlrc",
+"cat": "nlrc",
+"name": "중앙노동위원회 주요판정",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/index.do",
+"ok": true,
+"lastOk": "2026-12-28"
+},
+{
+"key": "interpretation",
+"cat": "interp",
+"name": "국가법령정보센터 부처 해석",
+"url": "https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=11&subMenuId=817&tabMenuId=829",
+"ok": true,
+"lastOk": "2026-12-28"
+},
+{
+"key": "moelnews",
+"cat": "news",
+"name": "고용노동부 보도자료",
+"url": "https://www.moel.go.kr/news/enews/report/enewsList.do",
+"ok": true,
+"lastOk": "2026-12-28"
+},
+{
+"key": "us_eeoc",
+"cat": "world",
+"name": "미국 EEOC",
+"url": "https://www.eeoc.gov/newsroom",
+"ok": true,
+"lastOk": "2026-12-28"
+},
+{
+"key": "us_rules",
+"cat": "world",
+"name": "미국 연방관보(노동부)",
+"url": "https://www.federalregister.gov/agencies/labor-department",
+"ok": true,
+"lastOk": "2026-12-28"
+},
+{
+"key": "uk",
+"cat": "world",
+"name": "영국 기업통상부",
+"url": "https://www.gov.uk/search/news-and-communications",
+"ok": true,
+"lastOk": "2026-12-28"
+},
+{
+"key": "jp",
+"cat": "world",
+"name": "일본 후생노동성",
+"url": "https://www.mhlw.go.jp/stf/new-info/index.html",
+"ok": true,
+"lastOk": "2026-12-28"
+},
+{
+"key": "eu",
+"cat": "world",
+"name": "EU 고용총국",
+"url": "https://employment-social-affairs.ec.europa.eu/news_en",
+"ok": true,
+"lastOk": "2026-12-28"
+}
+],
+"items": [
+{
+"id": "news20480",
+"title": "‘25년 노동조합 조직률 13.1%, 조합원 수 282.5만명",
+"date": "2026-12-28",
+"url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20480",
+"summary": "",
+"ref": "",
+"badge": "보도자료",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "news",
+"src": "moelnews"
+},
+{
+"id": "jp:bunya/roudoukijun/anzeneisei11/rousai-hassei/index.html",
+"title": "労働災害発生状況",
+"date": "2026-12-25",
+"url": "https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei11/rousai-hassei/index.html",
+"summary": "",
+"ref": "",
+"badge": "후생노동성",
+"country": "JP",
+"topics": [
+"산재·안전"
+],
+"cat": "world",
+"src": "jp"
+},
+{
+"id": "mk20261201229",
+"title": "「산업안전보건기준에 관한 규칙」 일부개정령안 입법예고",
+"date": "2026-12-24",
+"url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201229",
+"summary": "",
+"ref": "",
+"badge": "입법예고",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "lawmaking"
+},
+{
+"id": "mk20261201227",
+"title": "「산업안전보건법 시행규칙」 일부개정령안 입법예고",
+"date": "2026-12-24",
+"url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201227",
+"summary": "",
+"ref": "",
+"badge": "입법예고",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "lawmaking"
+},
+{
+"id": "mk20261201226",
+"title": "「산업안전보건법 시행령」 일부개정령안 입법예고",
+"date": "2026-12-24",
+"url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201226",
+"summary": "",
+"ref": "",
+"badge": "입법예고",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "lawmaking"
+},
+{
+"id": "jp:toukei/itiran/roudou/roushi/kiso/26/index.html",
+"title": "令和８年労働組合基礎調査の概況",
+"date": "2026-12-24",
+"url": "https://www.mhlw.go.jp/toukei/itiran/roudou/roushi/kiso/26/index.html",
+"summary": "",
+"ref": "",
+"badge": "후생노동성",
+"country": "JP",
+"topics": [
+"노사관계"
+],
+"cat": "world",
+"src": "jp"
+},
+{
+"id": "jp:toukei/itiran/roudou/koyou/doukou/27-1/index.html",
+"title": "令和８年上半期雇用動向調査結果の概況",
+"date": "2026-12-24",
+"url": "https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/27-1/index.html",
+"summary": "",
+"ref": "",
+"badge": "후생노동성",
+"country": "JP",
+"topics": [
+"채용·고용형태"
+],
+"cat": "world",
+"src": "jp"
+},
+{
+"id": "news20465",
+"title": "상생의 노사문화, 일터를 넘어 모두의 성장으로 「’26년 노사문화 유공 등 정부포상 시상식」 개최",
+"date": "2026-12-23",
+"url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20465",
+"summary": "",
+"ref": "",
+"badge": "보도자료",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "news",
+"src": "moelnews"
+},
+{
+"id": "news20464",
+"title": "국민의 눈으로 중대재해를 예방합니다 “안전일터 포상금” 세부 기준 담은 고시 제정안 행정예고",
+"date": "2026-12-23",
+"url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20464",
+"summary": "",
+"ref": "",
+"badge": "보도자료",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "news",
+"src": "moelnews"
+},
+{
+"id": "news20462",
+"title": "15년만의 퇴직급여법 전부개정 추진적립은 든든하게, 노동자의 선택은 더 넓게",
+"date": "2026-12-23",
+"url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20462",
+"summary": "",
+"ref": "",
+"badge": "보도자료",
+"country": "KR",
+"topics": [
+"퇴직·연금"
+],
+"cat": "news",
+"src": "moelnews"
+},
+{
+"id": "mk20261201164",
+"title": "「중대재해 예방을 위한 안전일터 포상금 지급 및 운영에 관한 규정」 제정안 행정예고",
+"date": "2026-12-23",
+"url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201164",
+"summary": "",
+"ref": "",
+"badge": "행정예고",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "lawmaking"
+},
+{
+"id": "jp:stf/newpage_77913.html",
+"title": "労災保険料の算定に用いる労災保険率等の改定を行います",
+"date": "2026-12-23",
+"url": "https://www.mhlw.go.jp/stf/newpage_77913.html",
+"summary": "",
+"ref": "",
+"badge": "후생노동성",
+"country": "JP",
+"topics": [
+"산재·안전"
+],
+"cat": "world",
+"src": "jp"
+},
+{
+"id": "eeoc:newsroom/fresenius-medical-care-north-america-pay-190000-eeoc-religious-discrimination-lawsuit",
+"title": "Fresenius Medical Care North America to Pay $190,000 in EEOC Religious Discrimination Lawsuit",
+"date": "2026-12-23",
+"url": "https://www.eeoc.gov/newsroom/fresenius-medical-care-north-america-pay-190000-eeoc-religious-discrimination-lawsuit",
+"summary": "FORREST CITY, Ark. — Bio-Medical Applications of Arkansas, Inc., doing business as Fresenius Medical Care North America, will pay a former employee $190,000 and provide injunctive and other relief to resolve a religious discrimination lawsuit filed by the U.S. Equal Employment Opportunity Commission…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "nlrc15141",
+"title": "위법하게 수집한 CCTV 영상기록을 근거로 비위행위를 증명한 것은 부당하므로 징계사유가 존재하지 않는다고 판정한 사례",
+"date": "2026-12-22",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15141&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "징계해고",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "news20458",
+"title": "(참고) 고용노동부, ㈜녹십자MS 육아휴직 불이익 의혹 직권조사 착수",
+"date": "2026-12-22",
+"url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20458",
+"summary": "",
+"ref": "",
+"badge": "보도자료",
+"country": "KR",
+"topics": [
+"휴가·육아"
+],
+"cat": "news",
+"src": "moelnews"
+},
+{
+"id": "news20456",
+"title": "직장 내 성희롱 성차별 피해 지원 강화, 민간고용평등상담실 9개소에서 19개소로 확대",
+"date": "2026-12-22",
+"url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20456",
+"summary": "",
+"ref": "",
+"badge": "보도자료",
+"country": "KR",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "news",
+"src": "moelnews"
+},
+{
+"id": "news20454",
+"title": "「2026 중대재해 사고백서」 발간",
+"date": "2026-12-22",
+"url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20454",
+"summary": "",
+"ref": "",
+"badge": "보도자료",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "news",
+"src": "moelnews"
+},
+{
+"id": "mk20261201077",
+"title": "「산재보상 대리인 선임신청을 할 수 있는 사람의 기준이 되는 월평균보수」 고시 제정안 행정예고",
+"date": "2026-12-22",
+"url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201077",
+"summary": "",
+"ref": "",
+"badge": "행정예고",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "lawmaking"
+},
+{
+"id": "mk20261201076",
+"title": "산업재해보상보험법 시행규칙 일부개정령안 입법예고",
+"date": "2026-12-22",
+"url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201076",
+"summary": "",
+"ref": "",
+"badge": "입법예고",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "lawmaking"
+},
+{
+"id": "mk20261201075",
+"title": "산업재해보상보험법 시행령 일부개정령안 입법예고",
+"date": "2026-12-22",
+"url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201075",
+"summary": "",
+"ref": "",
+"badge": "입법예고",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "lawmaking"
+},
+{
+"id": "mk20261201074",
+"title": "산업재해보상보험법 시행령 일부개정령안 입법예고",
+"date": "2026-12-22",
+"url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201074",
+"summary": "",
+"ref": "",
+"badge": "입법예고",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "lawmaking"
+},
+{
+"id": "jp:stf/newpage_78274.html",
+"title": "第135回労働政策審議会労働条件分科会労災保険部会資料",
+"date": "2026-12-22",
+"url": "https://www.mhlw.go.jp/stf/newpage_78274.html",
+"summary": "",
+"ref": "",
+"badge": "후생노동성",
+"country": "JP",
+"topics": [
+"산재·안전"
+],
+"cat": "world",
+"src": "jp"
+},
+{
+"id": "jp:stf/newpage_78037.html",
+"title": "労働者派遣事業及び有料の職業紹介事業の許可を取り消しました",
+"date": "2026-12-22",
+"url": "https://www.mhlw.go.jp/stf/newpage_78037.html",
+"summary": "",
+"ref": "",
+"badge": "후생노동성",
+"country": "JP",
+"topics": [
+"채용·고용형태"
+],
+"cat": "world",
+"src": "jp"
+},
+{
+"id": "fr:documents/2026/12/22/2026-26032/association-health-plans-under-erisa",
+"title": "Association Health Plans Under ERISA",
+"date": "2026-12-22",
+"url": "https://www.federalregister.gov/documents/2026/12/22/2026-26032/association-health-plans-under-erisa",
+"summary": "This document contains a proposed regulation under Title I of the Employee Retirement Income Security Act (ERISA) that would clarify the criteria under ERISA section 3(5) for determining when employers who have joined together constitute a \"group or association of employers\" that is treated as the s…",
+"ref": "",
+"badge": "연방규정",
+"country": "US",
+"topics": [
+"퇴직·연금"
+],
+"cat": "world",
+"src": "us_rules"
+},
+{
+"id": "eeoc:newsroom/kenosha-nissan-pay-260000-eeoc-retaliation-lawsuit",
+"title": "Kenosha Nissan to Pay $260,000 in EEOC Retaliation Lawsuit",
+"date": "2026-12-22",
+"url": "https://www.eeoc.gov/newsroom/kenosha-nissan-pay-260000-eeoc-retaliation-lawsuit",
+"summary": "KENOSHA, Wis. — Car dealership Kenosha Nissan will pay $260,000 and provide other relief to settle a lawsuit for unlawful retaliation filed by the U.S. Equal Employment Opportunity Commission (EEOC), the federal agency announced today.",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "news20448",
+"title": "공공부문 비정규직 집중감독 결과 발표",
+"date": "2026-12-21",
+"url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20448",
+"summary": "",
+"ref": "",
+"badge": "보도자료",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "news",
+"src": "moelnews"
+},
+{
+"id": "eeoc:newsroom/eschbach-confirmed-eeoc-general-counsel",
+"title": "Eschbach Confirmed as EEOC General Counsel",
+"date": "2026-12-21",
+"url": "https://www.eeoc.gov/newsroom/eschbach-confirmed-eeoc-general-counsel",
+"summary": "WASHINGTON — Catherine Eschbach was confirmed by the U.S. Senate on Dec. 20 as general counsel of the U.S. Equal Employment Opportunity Commission (EEOC) for a four-year term.",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "mk20261200956",
+"title": "「특수형태근로종사자에 대한 산재보험료 및 보험급여 산정의 기초가 되는 보수액 및 평균임금」 고시폐지안 행정예고",
+"date": "2026-12-18",
+"url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200956",
+"summary": "",
+"ref": "",
+"badge": "행정예고",
+"country": "KR",
+"topics": [
+"임금",
+"산재·안전"
+],
+"cat": "law",
+"src": "lawmaking"
+},
+{
+"id": "jp:stf/newpage_78061.html",
+"title": "令和８年 障害者雇用状況の集計結果",
+"date": "2026-12-18",
+"url": "https://www.mhlw.go.jp/stf/newpage_78061.html",
+"summary": "",
+"ref": "",
+"badge": "후생노동성",
+"country": "JP",
+"topics": [
+"채용·고용형태"
+],
+"cat": "world",
+"src": "jp"
+},
+{
+"id": "jp:stf/newpage_78028.html",
+"title": "令和８年「高年齢者雇用状況等報告」の集計結果を公表します",
+"date": "2026-12-18",
+"url": "https://www.mhlw.go.jp/stf/newpage_78028.html",
+"summary": "",
+"ref": "",
+"badge": "후생노동성",
+"country": "JP",
+"topics": [
+"퇴직·연금",
+"채용·고용형태"
+],
+"cat": "world",
+"src": "jp"
+},
+{
+"id": "eeoc:newsroom/proper-21-pay-60000-eeoc-pregnancy-discrimination-suit",
+"title": "Proper 21 to Pay $60,000 in EEOC Pregnancy Discrimination Suit",
+"date": "2026-12-18",
+"url": "https://www.eeoc.gov/newsroom/proper-21-pay-60000-eeoc-pregnancy-discrimination-suit",
+"summary": "WASHINGTON — Proper Ventures, LLC and WSRZ Proper, LLC (Proper 21), a restaurant chain operating in Washington, will pay $60,000 to settle a pregnancy discrimination lawsuit filed by the U.S. Equal Employment Opportunity Commission (EEOC), the federal agency announced today.",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"휴가·육아",
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "news20434",
+"title": "일의 가치에 맞는 보상, 임금체계 개선에서 길을 찾다",
+"date": "2026-12-17",
+"url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20434",
+"summary": "",
+"ref": "",
+"badge": "보도자료",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "news",
+"src": "moelnews"
+},
+{
+"id": "news20433",
+"title": "울산 남구 고용위기 선제대응지역 1년 연장, 국민취업지원제도 구직촉진수당 인상",
+"date": "2026-12-17",
+"url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20433",
+"summary": "",
+"ref": "",
+"badge": "보도자료",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "news",
+"src": "moelnews"
+},
+{
+"id": "nlrc15140",
+"title": "근로기준법상 근로자로 인정되고, 해고의 정당성이 인정되지 않으므로 부당한 해고라고 판정한 사례",
+"date": "2026-12-16",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15140&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "당사자적격",
+"country": "KR",
+"topics": [
+"해고·징계",
+"채용·고용형태"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "news20426",
+"title": "(참고) ’26.11월 취업자수는 9.4만명 증가 청년 쉬었음 10개월 연속 감소, 다만 고용률은 지속 감소",
+"date": "2026-12-16",
+"url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20426",
+"summary": "",
+"ref": "",
+"badge": "보도자료",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "news",
+"src": "moelnews"
+},
+{
+"id": "jp:stf/newpage_78017.html",
+"title": "令和８年度「テレワーク推進企業等厚生労働大臣表彰（輝くテレワーク賞)」の受賞者を決定しました～令和９年１月８日（金）に総務大臣表彰と併せて表彰式を開催～",
+"date": "2026-12-16",
+"url": "https://www.mhlw.go.jp/stf/newpage_78017.html",
+"summary": "",
+"ref": "",
+"badge": "후생노동성",
+"country": "JP",
+"topics": [
+"근로시간"
+],
+"cat": "world",
+"src": "jp"
+},
+{
+"id": "jp:stf/newpage_77981.html",
+"title": "「令和７年度 石綿による疾病に関する労災保険給付などの請求・決定状況まとめ（確定値）」を公表します",
+"date": "2026-12-16",
+"url": "https://www.mhlw.go.jp/stf/newpage_77981.html",
+"summary": "",
+"ref": "",
+"badge": "후생노동성",
+"country": "JP",
+"topics": [
+"산재·안전"
+],
+"cat": "world",
+"src": "jp"
+},
+{
+"id": "jp:stf/newpage_77975.html",
+"title": "「令和７年度石綿ばく露作業による労災認定等事業場」を公表します",
+"date": "2026-12-16",
+"url": "https://www.mhlw.go.jp/stf/newpage_77975.html",
+"summary": "",
+"ref": "",
+"badge": "후생노동성",
+"country": "JP",
+"topics": [
+"산재·안전"
+],
+"cat": "world",
+"src": "jp"
+},
+{
+"id": "jp:stf/newpage_77884.html",
+"title": "第190回労働政策審議会安全衛生分科会（開催案内）",
+"date": "2026-12-16",
+"url": "https://www.mhlw.go.jp/stf/newpage_77884.html",
+"summary": "",
+"ref": "",
+"badge": "후생노동성",
+"country": "JP",
+"topics": [
+"산재·안전"
+],
+"cat": "world",
+"src": "jp"
+},
+{
+"id": "eeoc:newsroom/nalco-company-llc-and-ecolab-inc-pay-125000-eeoc-disability-and-age-discrimination-suit",
+"title": "Nalco Company, LLC and Ecolab, Inc. to Pay $125,000 in EEOC Disability and Age Discrimination Suit",
+"date": "2026-12-14",
+"url": "https://www.eeoc.gov/newsroom/nalco-company-llc-and-ecolab-inc-pay-125000-eeoc-disability-and-age-discrimination-suit",
+"summary": "NEW ORLEANS — Nalco Company, LLC and Ecolab, Inc. will pay $125,000 and provide other relief to settle a disability and age discrimination lawsuit brought by the U.S. Equal Employment Opportunity Commission (EEOC), the federal agency announced today.",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "rev20261200533",
+"title": "직업안정법 시행규칙 일부개정령",
+"date": "2026-12-11",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20261200533",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "fr:s/2026/12/11/2026-25257/exercise-of-time-limited-authority-to-increase-the-fiscal-year-2027-numerical-limitation-for-the",
+"title": "Exercise of Time-Limited Authority To Increase the Fiscal Year 2027 Numerical Limitation for the H-2B Temporary Nonagricultural Worker Program",
+"date": "2026-12-11",
+"url": "https://www.federalregister.gov/documents/2026/12/11/2026-25257/exercise-of-time-limited-authority-to-increase-the-fiscal-year-2027-numerical-limitation-for-the",
+"summary": "The Secretary of Homeland Security, after consultation with the Secretary of Labor, is exercising time-limited Fiscal Year 2027 authority to issue up to, but not more than, 64,716 additional visas for the fiscal year. All of these supplemental visas will be available only to American businesses that…",
+"ref": "",
+"badge": "연방규정",
+"country": "US",
+"topics": [
+"채용·고용형태"
+],
+"cat": "world",
+"src": "us_rules"
+},
+{
+"id": "fr:2026/12/11/2026-25225/improving-wage-protections-for-the-temporary-and-permanent-employment-of-certain-foreign-nationals",
+"title": "Improving Wage Protections for the Temporary and Permanent Employment of Certain Foreign Nationals in the United States",
+"date": "2026-12-11",
+"url": "https://www.federalregister.gov/documents/2026/12/11/2026-25225/improving-wage-protections-for-the-temporary-and-permanent-employment-of-certain-foreign-nationals",
+"summary": "The Department of Labor (Department or DOL) is issuing this final rule to adopt amendments proposed in a Notice of Proposed Rulemaking (NPRM) to revise Employment and Training Administration (ETA) regulations governing the prevailing wages for employment opportunities that United States (U.S.) emplo…",
+"ref": "",
+"badge": "연방규정",
+"country": "US",
+"topics": [
+"임금",
+"채용·고용형태"
+],
+"cat": "world",
+"src": "us_rules"
+},
+{
+"id": "nlrc15139",
+"title": "재단이 자회사 근로자의 근로시간, 복리후생 및 산업안전 관련 근로조건에 대하여 실질적이고 구체적으로 지배·결정할 수 있는 지위에 있는 자에 해당하므로, 노동조합의 교섭요구 사실을 공고할 의무가 있다고 결정한 사례",
+"date": "2026-12-10",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15139&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "교섭요구공고",
+"country": "KR",
+"topics": [
+"근로시간",
+"노사관계",
+"산재·안전"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "fr:documents/2026/12/10/2026-25049/fiduciary-duties-in-selecting-designated-investment-alternatives",
+"title": "Fiduciary Duties in Selecting Designated Investment Alternatives",
+"date": "2026-12-10",
+"url": "https://www.federalregister.gov/documents/2026/12/10/2026-25049/fiduciary-duties-in-selecting-designated-investment-alternatives",
+"summary": "This document contains a final rule that clarifies, and provides a safe harbor for, a fiduciary's duty of prudence under the Employee Retirement Income Security Act of 1974 (ERISA) in connection with selecting designated investment alternatives for a participant- directed individual account plan, in…",
+"ref": "",
+"badge": "연방규정",
+"country": "US",
+"topics": [
+"퇴직·연금"
+],
+"cat": "world",
+"src": "us_rules"
+},
+{
+"id": "eeoc:newsroom/viscofan-usa-pay-382500-resolve-federal-race-and-national-origin-discrimination-charges",
+"title": "Viscofan USA to Pay $382,500 to Resolve Federal Race and National Origin Discrimination Charges",
+"date": "2026-12-10",
+"url": "https://www.eeoc.gov/newsroom/viscofan-usa-pay-382500-resolve-federal-race-and-national-origin-discrimination-charges",
+"summary": "CHICAGO — Sausage casing manufacturer Viscofan USA Inc. agreed to pay $382,500 to resolve pending charges of race, national origin, age and disability discrimination filed with the U.S. Equal Employment Opportunity Commission (EEOC), the federal agency announced today.",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "eu:news/twenty-years-social-dialogue-europes-steel-sector-2026-12-09_en",
+"title": "Twenty years of social dialogue in Europe's steel sector",
+"date": "2026-12-09",
+"url": "https://employment-social-affairs.ec.europa.eu/news/twenty-years-social-dialogue-europes-steel-sector-2026-12-09_en",
+"summary": "For 20 years, European social partners have worked together to help the steel industry manage major change, stay competitive and ensure a fair green and digital transition for workers and businesses.",
+"ref": "",
+"badge": "EU 집행위",
+"country": "EU",
+"topics": [
+"노사관계"
+],
+"cat": "world",
+"src": "eu"
+},
+{
+"id": "rule20261200383",
+"title": "근로감독관 집무규정(산업안전보건) 전부개정",
+"date": "2026-12-08",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261200383",
+"summary": "",
+"ref": "",
+"badge": "훈령",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "eeoc:newsroom/smithfield-foods-pay-225000-settle-eeoc-age-discrimination-lawsuit",
+"title": "Smithfield Foods to Pay $225,000 to Settle EEOC Age Discrimination Lawsuit",
+"date": "2026-12-08",
+"url": "https://www.eeoc.gov/newsroom/smithfield-foods-pay-225000-settle-eeoc-age-discrimination-lawsuit",
+"summary": "ATLANTA — Smithfield Foods, Inc. and Smithfield Fresh Meats Sales Corporation, a Smithfield, Virginia-based pork processing business, will pay $225,000 and furnish other equitable relief to settle an age discrimination lawsuit filed by the U.S. Equal Employment Opportunity Commission (EEOC), the fed…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "eeoc:newsroom/oreilly-auto-parts-pay-150000-eeoc-disability-discrimination-suit",
+"title": "O’Reilly Auto Parts to Pay $150,000 in EEOC Disability Discrimination Suit",
+"date": "2026-12-08",
+"url": "https://www.eeoc.gov/newsroom/oreilly-auto-parts-pay-150000-eeoc-disability-discrimination-suit",
+"summary": "DETROIT — O’Reilly Auto Enterprises, L.L.C., doing business as O’Reilly Auto Parts, a national auto parts retailer with more than 6,500 stores throughout the United States, Puerto Rico, Mexico and Canada, will pay $150,000 and provide other relief to settle a disability discrimination lawsuit filed…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "eeoc:newsroom/eeoc-sues-horseshoe-casino-operator-national-origin-and-race-discrimination",
+"title": "EEOC Sues Horseshoe Casino Operator for National Origin and Race Discrimination",
+"date": "2026-12-08",
+"url": "https://www.eeoc.gov/newsroom/eeoc-sues-horseshoe-casino-operator-national-origin-and-race-discrimination",
+"summary": "INDIANAPOLIS — Centaur Acquisition, LLC violated federal law when it denied non-Asian employees access to certain clients, incentives, and bonus compensation because of their race and national origin, the U.S. Equal Employment Opportunity Commission (EEOC) charged in a lawsuit announced today.",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "eeoc:newsroom/eeoc-rescinds-annual-race-and-sex-reporting-requirements",
+"title": "EEOC Rescinds Annual Race and Sex Reporting Requirements",
+"date": "2026-12-08",
+"url": "https://www.eeoc.gov/newsroom/eeoc-rescinds-annual-race-and-sex-reporting-requirements",
+"summary": "WASHINGTON — The U.S. Equal Employment Opportunity Commission (EEOC) voted today 2-1 to approve a final rule rescinding the requirement for employers and other covered entities to file an annual report with the EEOC summarizing aggregate data on their employees’ race and sex (reports known respectiv…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "eeoc:newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures",
+"title": "EEOC Approves Final Rule Rescinding Uniform Guidelines on Employee Selection Procedures",
+"date": "2026-12-08",
+"url": "https://www.eeoc.gov/newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures",
+"summary": "WASHINGTON — The U.S. Equal Employment Opportunity Commission (EEOC) today voted 2-1 to approve a final rule rescinding the selection standards contained in the Uniform Guidelines on Employee Selection Procedures (Uniform Guidelines), codified by the EEOC at 29 C.F.R. Part 1607. The Commission will…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "nlrc15138",
+"title": "‘안전 공사 확대 시행 및 합리적 기준 마련’ 관련 근로조건에 대해 실질적·구체적으로 지배·결정할 수 있는 자로 보이므로 원청 사용자에게 노동조합의 교섭요구 사실을 공고할 의무가 있다고 결정한 사례",
+"date": "2026-12-07",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15138&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "교섭요구공고",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "eeoc:newsroom/eeoc-adopts-final-rule-improve-workplace-discrimination-complaint-process-federal",
+"title": "EEOC Adopts Final Rule to Improve Workplace Discrimination Complaint Process for Federal Employees and Applicants",
+"date": "2026-12-07",
+"url": "https://www.eeoc.gov/newsroom/eeoc-adopts-final-rule-improve-workplace-discrimination-complaint-process-federal",
+"summary": "WASHINGTON — Under Title VII of the Civil Rights Act of 1964 and other federal employment discrimination statutes, the U.S. Equal Employment Opportunity Commission (EEOC) oversees the workplace discrimination complaint process for federal employees and applicants. Today, the EEOC voted 2-1 to approv…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "eeoc:newsroom/cemex-pay-100000-eeoc-religious-discrimination-lawsuit-over-skirt-accommodation",
+"title": "Cemex to Pay $100,000 in EEOC Religious Discrimination Lawsuit Over Skirt Accommodation",
+"date": "2026-12-04",
+"url": "https://www.eeoc.gov/newsroom/cemex-pay-100000-eeoc-religious-discrimination-lawsuit-over-skirt-accommodation",
+"summary": "TAMPA, Fla. — Cemex Construction Materials Florida, LLC, a manufacturer and supplier of construction materials throughout Florida, will pay $100,000 and implement policy and training reforms to settle a religious discrimination lawsuit filed by the U.S. Equal Employment Opportunity Commission (EEOC)…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "eeoc:newsroom/labcorp-agrees-pay-145500-resolve-eeoc-disability-discrimination-charge",
+"title": "Labcorp Agrees to Pay $145,500 to Resolve EEOC Disability Discrimination Charge",
+"date": "2026-12-03",
+"url": "https://www.eeoc.gov/newsroom/labcorp-agrees-pay-145500-resolve-eeoc-disability-discrimination-charge",
+"summary": "RALEIGH, N.C. — Laboratory Corporation of America Holdings (Labcorp), a global life sciences company headquartered in Burlington, North Carolina, agreed to provide $81,100 to an employee with disabilities and $64,400 for a class settlement fund following a disability discrimination investigation by…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "rev20261200101",
+"title": "산업안전보건법 시행규칙 일부개정령",
+"date": "2026-12-02",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20261200101",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "eu:news/commission-calls-eu-platform-work-rules-become-reality-across-eu-countries-2026-12-02_en",
+"title": "Commission calls for EU platform work rules to become a reality across EU countries",
+"date": "2026-12-02",
+"url": "https://employment-social-affairs.ec.europa.eu/news/commission-calls-eu-platform-work-rules-become-reality-across-eu-countries-2026-12-02_en",
+"summary": "The Platform Work Directive will improve working conditions for people working through digital labour platforms and support the sustainable growth of the gig economy in the EU. Today marks the deadline for EU countries to incorporate the Directive into national law.",
+"ref": "",
+"badge": "EU 집행위",
+"country": "EU",
+"topics": [
+"채용·고용형태"
+],
+"cat": "world",
+"src": "eu"
+},
+{
+"id": "eeoc:newsroom/hospital-housekeeping-systems-pay-150000-settle-eeoc-disability-lawsuit",
+"title": "Hospital Housekeeping Systems to Pay $150,000 to Settle EEOC Disability Lawsuit",
+"date": "2026-12-02",
+"url": "https://www.eeoc.gov/newsroom/hospital-housekeeping-systems-pay-150000-settle-eeoc-disability-lawsuit",
+"summary": "NASHVILLE, Tenn. — Hospital Housing Systems, LLC (HHS), a hospitality support services company, will pay a former employee $150,000 and provide injunctive and other remedial relief to resolve a federal disability discrimination lawsuit brought by the U.S. Equal Employment Opportunity Commission (EEO…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "rule20261100968",
+"title": "명예산업안전감독관 운영규정 일부개정",
+"date": "2026-11-27",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261100968",
+"summary": "",
+"ref": "",
+"badge": "예규",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "nlrc15137",
+"title": "징계사유가 일부 인정되고 징계절차상 하자가 없으나, 징계양정이 과하여 부당하다고 판정한 사례",
+"date": "2026-11-26",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15137&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "징계해고",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "rule20261100886",
+"title": "출산전후휴가 급여등 상한액 고시",
+"date": "2026-11-25",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261100886",
+"summary": "",
+"ref": "",
+"badge": "고시",
+"country": "KR",
+"topics": [
+"휴가·육아"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "eeoc:newsroom/boss-man-tacos-pay-42000-eeoc-sexual-harassment-suit",
+"title": "Boss Man Tacos to Pay $42,000 in EEOC Sexual Harassment Suit",
+"date": "2026-11-25",
+"url": "https://www.eeoc.gov/newsroom/boss-man-tacos-pay-42000-eeoc-sexual-harassment-suit",
+"summary": "INDIANAPOLIS — Bossman Tacos, LLC, which operates Boss Man Tacos in Highland, Indiana, agreed to pay $42,000 and implement significant policy and training reforms to settle a federal sexual harassment lawsuit filed by the U.S. Equal Employment Opportunity Commission (EEOC), the federal agency announ…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "rule20261100818",
+"title": "산업안전보건업무 수수료 일부 개정",
+"date": "2026-11-24",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261100818",
+"summary": "",
+"ref": "",
+"badge": "고시",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "eu:news/2027-european-semester-autumn-package-commission-calls-strong-social-dialogue-drive-reforms-and-2026-11-24_en",
+"title": "2027 European Semester Autumn Package: Commission calls for strong social dialogue to drive reforms and manage change",
+"date": "2026-11-24",
+"url": "https://employment-social-affairs.ec.europa.eu/news/2027-european-semester-autumn-package-commission-calls-strong-social-dialogue-drive-reforms-and-2026-11-24_en",
+"summary": "Strong social dialogue, collective bargaining and social partner involvement in policymaking are key to a competitive and resilient European economy. This is a central message of the 2027 European Semester Autumn Package.",
+"ref": "",
+"badge": "EU 집행위",
+"country": "EU",
+"topics": [
+"노사관계"
+],
+"cat": "world",
+"src": "eu"
+},
+{
+"id": "eeoc:newsroom/elderwood-pay-450000-settle-eeoc-race-harassment-lawsuit-avoiding-trial",
+"title": "Elderwood to Pay $450,000 to Settle EEOC Race Harassment Lawsuit, Avoiding Trial",
+"date": "2026-11-24",
+"url": "https://www.eeoc.gov/newsroom/elderwood-pay-450000-settle-eeoc-race-harassment-lawsuit-avoiding-trial",
+"summary": "BURLINGTON, Vt. — 98 Starr Farm Road Operating Co., LLC, doing business as Elderwood at Burlington, and Elderwood Administrative Services, LLC will pay $450,000 and provide substantial injunctive relief to settle a race harassment lawsuit brought by the U.S. Equal Employment Opportunity Commission (…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "eeoc:newsroom/eeoc-adopts-management-directive-716-strengthen-equal-employment-opportunity",
+"title": "EEOC Adopts Management Directive 716 to Strengthen Equal Employment Opportunity",
+"date": "2026-11-24",
+"url": "https://www.eeoc.gov/newsroom/eeoc-adopts-management-directive-716-strengthen-equal-employment-opportunity",
+"summary": "WASHINGTON — The U.S. Equal Employment Opportunity Commission (EEOC) adopted Management Directive 716 (MD-716), a modernized directive governing federal agencies’ equal employment opportunity programs. MD-716 supersedes Management Directive 715, issued Oct. 1, 2003, and related instructions and inte…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "eeoc:newsroom/nevada-manufacturer-pay-over-250600-resolve-eeoc-sexual-harassment-charges",
+"title": "Nevada Manufacturer to Pay Over $250,600 to Resolve EEOC Sexual Harassment Charges",
+"date": "2026-11-19",
+"url": "https://www.eeoc.gov/newsroom/nevada-manufacturer-pay-over-250600-resolve-eeoc-sexual-harassment-charges",
+"summary": "RENO, Nev. — Tripp Enterprises, a plastics manufacturing company based in Sparks, Nevada, agreed to pay more than $250,600 in compensatory damages and back pay and provide other injunctive relief to resolve sexual harassment claims investigated by the U.S. Equal Employment Opportunity Commission (EE…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "nlrc15136",
+"title": "근로자에 대한 손해배상청구는 근로기준법 제23조의 “그 밖의 징벌”에 해당한다고 보기 어려워 구제대상에 포함되지 않고, 징계사유가 일부 존재하고 징계 절차도 하자가 없으나, 징계양정이 과도하여 부당하다고 판정",
+"date": "2026-11-18",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15136&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "기타징계",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "nlrc15135",
+"title": "사용자의 당사자 적격이 인정되며, 사용자가 근로자의 권고사직서를 선별수리하였고 해고 시 근로기준법 제27조에서 규정한 서면통지 의무를 위반하였기에 해고는 부당하다고 판정한 사례",
+"date": "2026-11-17",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15135&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "당사자적격",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "eeoc:newsroom/all-inclusive-collection-llc-pay-45000-eeoc-age-discrimination-charge",
+"title": "All Inclusive Collection LLC to Pay $45,000 in EEOC Age Discrimination Charge",
+"date": "2026-11-17",
+"url": "https://www.eeoc.gov/newsroom/all-inclusive-collection-llc-pay-45000-eeoc-age-discrimination-charge",
+"summary": "MIAMI — All Inclusive Collection LLC (AIC), a Miami-based sales and marketing agency for prestigious hotel chains, agreed to conciliate an age discrimination charge filed with the U.S. Equal Employment Opportunity Commission (EEOC), the federal agency announced today.The EEOC’s investigation found r…",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc"
+},
+{
+"id": "nlrc15134",
+"title": "원청 사용자가 하청업체 근로자에 대한 산업안전 관련 근로조건에 대하여 실질적이고 구체적으로 지배·결정할 수 있는 지위에 있는 자로 보이므로 노동조합의 교섭요구 사실을 공고하여야 할 의무가 있다고 결정한 사례",
+"date": "2026-11-10",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15134&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "교섭요구공고",
+"country": "KR",
+"topics": [
+"노사관계",
+"산재·안전"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "nlrc15133",
+"title": "병원 내 용역업체 근로자들의 산업안전 근로조건과 관련하여 원청의 실질적·구체적인 지배·결정력이 인정되므로 원청에 노동조합의 교섭 요구 사실에 대한 공고 의무가 있다고 결정한 사례",
+"date": "2026-11-09",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15133&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "교섭요구공고",
+"country": "KR",
+"topics": [
+"노사관계",
+"산재·안전"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "nlrc15131",
+"title": "원청 사용자가 대행업체 소속 근로자에 대한 근로시간·근무일·작업방식 관련 근로조건에 대하여 실질적ㆍ구체적으로 지배ㆍ결정할 수 있는 지위에 있는 자로 보이므로 원청 사용자는 노동조합의 교섭 요구에 대하여 교섭 요구 사실을 공고하여야 할 의무가 존재한다고 결정한 사례",
+"date": "2026-11-05",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15131&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "교섭요구공고",
+"country": "KR",
+"topics": [
+"근로시간",
+"노사관계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "uk:government/news/hundreds-of-employers-handed-penalties-for-illegally-underpaying-workers",
+"title": "Hundreds of employers handed penalties for illegally underpaying workers",
+"date": "2026-11-02",
+"url": "https://www.gov.uk/government/news/hundreds-of-employers-handed-penalties-for-illegally-underpaying-workers",
+"summary": "389 employers from across the UK named for failing to pay workers the minimum wage to tens of thousands of workers.",
+"ref": "",
+"badge": "GOV.UK",
+"country": "UK",
+"topics": [
+"임금"
+],
+"cat": "world",
+"src": "uk"
+},
+{
+"id": "rev20261000894",
+"title": "산업안전보건법 일부개정령 공포",
+"date": "2026-10-27",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20261000894",
+"summary": "",
+"ref": "",
+"badge": "법률",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "prec630303",
+"title": "중대재해처벌등에관한법률위반(산업재해치사)·산업안전보건법위반·업무상과실치사·업무상과실치상·파견근로자보호등에관한법률위반·업무방해·건축법위반·특정경제범죄가중처벌등에관한법률위반(사기)",
+"date": "2026-10-20",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630303",
+"summary": "[1] 중대재해 처벌 등에 관한 법률상 안전·보건 확보의무와 책임의 주체인 ‘경영책임자 등’을 규정한 같은 법 제2조 제9호의 (가)목에서 말하는 ‘사업총괄책임자’와 ‘안전보건업…",
+"ref": "대법원 2026. 10. 20. 선고 2026도7102 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"산재·안전",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "rule20261000471",
+"title": "자율기구 안전보건격차개선과 설치 및 운영에 관한 규정",
+"date": "2026-10-13",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261000471",
+"summary": "",
+"ref": "",
+"badge": "훈령",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "rule20261000401",
+"title": "산업재해예방시설자금 융자금 지원사업 및 클린사업장 조성지원사업 운영규정 일부 개정",
+"date": "2026-10-12",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261000401",
+"summary": "",
+"ref": "",
+"badge": "고시",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "prec626223",
+"title": "임금",
+"date": "2026-10-01",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626223",
+"summary": "[1] 정액사납금제하에서 생산고에 따른 임금을 제외한 고정급이 최저임금에 미달하는 것을 회피할 의도로 사용자가 소정근로시간을 기준으로 산정되는 시간당 고정급의 외형상 액수를 증가…",
+"ref": "대법원 2026. 10. 1. 선고 2024다279324 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"근로시간"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "rule20260900910",
+"title": "고용보험수사관 집무규정(훈령) 일부개정",
+"date": "2026-09-30",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260900910",
+"summary": "",
+"ref": "",
+"badge": "훈령",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "rule20260900589",
+"title": "출산전후휴가 급여등 상한액 고시",
+"date": "2026-09-17",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260900589",
+"summary": "",
+"ref": "",
+"badge": "고시",
+"country": "KR",
+"topics": [
+"휴가·육아"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "nlrc15130",
+"title": "아파트 경비원에 대한 근로계약 갱신기대권을 인정하고, 갱신거절에 합리적 이유가 없어 부당해고로 판정한 사례",
+"date": "2026-09-17",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15130&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "기간만료",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "nlrc15129",
+"title": "방송국PD의 근로자성 인정 및 서면 통지 의무 위반으로 인한 부당해고로 판정한 사례",
+"date": "2026-09-14",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15129&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "통상해고",
+"country": "KR",
+"topics": [
+"해고·징계",
+"채용·고용형태"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "prec625929",
+"title": "재해위로금지급청구",
+"date": "2026-09-10",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625929",
+"summary": "[1] 산업재해보상보험법상 장해보상일시금의 기초인 평균임금 산정의 기준시점(=진단에 따라 질병이 발생되었다고 확정된 날) [2] 2010. 5. 20. 법률 제10305호로 개정…",
+"ref": "대법원 2026. 9. 10. 선고 2023두35562 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"산재·안전"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "nlrc15128",
+"title": "원청 사용자가 수급업체 소속 근로자에 대한 노동안전(산업안전) 교섭의제에 대하여 실질적으로 지배력을 가지거나 결정할 수 있는 지위에 있는 자로 보이므로, 노동조합의 교섭요구 사실을 공고하여야 할 의무가 존재한다고 결정한 사례",
+"date": "2026-09-09",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15128&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "교섭요구공고",
+"country": "KR",
+"topics": [
+"노사관계",
+"산재·안전"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "nlrc15127",
+"title": "성과급을 지급하지 않은 것은 불리한 처우에 해당하고, 불리한 처우에 합리적인 이유가 없으므로 차별이 존재한다고 판정한 사례",
+"date": "2026-09-07",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15127&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "차별시정",
+"country": "KR",
+"topics": [
+"임금",
+"차별·괴롭힘"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "prec625935",
+"title": "징계무효확인의소",
+"date": "2026-09-03",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625935",
+"summary": "한국철도공사의 근로자이자 전국철도노동조합 소속 조합원인 甲 등이 ‘임금협상, 수서행 KTX 운행, 고속철도 통합, 철도 민영화 중단’ 등을 요구하며 준법투쟁 및 파업을 하였고, …",
+"ref": "대전지방법원 2026. 9. 3. 선고 2025가합200819 판결 : 확정",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"임금",
+"해고·징계",
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec625415",
+"title": "퇴직금등",
+"date": "2026-09-03",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625415",
+"summary": "[1] 연차휴가미사용수당을 청구할 수 있는 경우 / 연차휴가를 사용할 권리는 전년도 1년간의 근로를 마친 다음 날 발생하는지 여부(원칙적 적극) 및 근로계약, 취업규칙 등에서 ‘…",
+"ref": "대법원 2026. 9. 3. 선고 2024다206043 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"휴가·육아",
+"퇴직·연금"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "nlrc15126",
+"title": "원청 사용자가 하청 사용자 소속 근로자의 산업안전 관련 근로조건에 대해 실질적·구체적으로 지배·결정할 수 있는 자로 보이므로, 교섭요구 노동조합 확정공고 의무가 있다고 결정한 사례",
+"date": "2026-09-03",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15126&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "교섭요구공고",
+"country": "KR",
+"topics": [
+"노사관계",
+"산재·안전"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "rule20260900094",
+"title": "개인형퇴직연금제도로의 이전 예외사유 해당금액 고시 일부개정",
+"date": "2026-09-02",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260900094",
+"summary": "",
+"ref": "",
+"badge": "고시",
+"country": "KR",
+"topics": [
+"퇴직·연금"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "prec625399",
+"title": "재해위로금지급청구의소",
+"date": "2026-09-02",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625399",
+"summary": "폐광일 이전에 진폐증 진단을 받은 근로자가 폐광일 현재 산업재해보상보험법 제40조 제2항의 규정에 따른 요양급여를 받고 있거나 신청하지도 않고 장해등급 판정을 받지 못했으나, 폐…",
+"ref": "대법원 2026. 9. 2. 선고 2023두53478 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec625353",
+"title": "업무방해",
+"date": "2026-09-02",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625353",
+"summary": "[1] 구 노동조합 및 노동관계조정법 제2조 제2호가 적용되는 경우, 노동조합에 대하여 ‘단체교섭의무를 부담하는 사용자’의 의미 및 단체교섭의무를 부담하는 사용자가 아닌 사람도 …",
+"ref": "대법원 2026. 9. 2. 선고 2021도11473 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "rule20260800633",
+"title": "체불청산지원 사업주 특별융자 심사 업무 처리규정",
+"date": "2026-08-20",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260800633",
+"summary": "",
+"ref": "",
+"badge": "예규",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "nlrc15125",
+"title": "징계사유가 정당하지 않아 부당한 징계라고 판정한 사례",
+"date": "2026-08-19",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15125&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "기타징계",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "rule20260800564",
+"title": "고령자고용연장지원금액 등 고시 폐지",
+"date": "2026-08-18",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260800564",
+"summary": "",
+"ref": "",
+"badge": "고시",
+"country": "KR",
+"topics": [
+"퇴직·연금"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "nlrc15124",
+"title": "근로기준법상 근로자에 해당되고 근로자에 대한 위임(연봉)계약 해지는 해고에 해당하고 취업규칙에서 정한 절차를 거치지 않아 부당해고라고 인정한 사례",
+"date": "2026-08-11",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15124&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "징계해고",
+"country": "KR",
+"topics": [
+"해고·징계",
+"채용·고용형태"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "nlrc15123",
+"title": "업무상 필요성이 있다고 보기 어렵고 근로자가 입는 생활상의 불이익이 크며 신의칙상 요구되는 사전협의 절차를 거쳤다고 보기 어려우므로 대기발령은 부당하다고 판정한 사례",
+"date": "2026-08-07",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15123&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "대기발령",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "nlrc15122",
+"title": "교섭대표노동조합과 사용자가 신청 노동조합에게 교섭참관을 허용하지 않은 것이 공정대표의무 위반에 해당하지 않는다고 판정한 사례",
+"date": "2026-08-06",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15122&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "공정대표",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "rule20260800150",
+"title": "2027년 적용 최저임금 고시",
+"date": "2026-08-05",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260800150",
+"summary": "",
+"ref": "",
+"badge": "고시",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "nlrc15121",
+"title": "분리된 교섭단위를 다시 통합할 필요성이 인정되지 않아 노동조합의 교섭단위 통합 결정 신청을 기각한 초심결정을 유지한 사례",
+"date": "2026-08-04",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15121&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "교섭단위분리",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "rule20260701034",
+"title": "명예산업안전감독관 운영규정 일부개정",
+"date": "2026-07-30",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260701034",
+"summary": "",
+"ref": "",
+"badge": "예규",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "exp2774285",
+"title": "부당해고 구제신청 방법",
+"date": "2026-07-30",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2774285&ofiClsCd=350101",
+"summary": "부당 인사조치 등에 대해 어떻게 구제 신청을 할 수 있는지",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2774283",
+"title": "노동절도 휴일대체가 가능한가요?",
+"date": "2026-07-30",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2774283&ofiClsCd=350101",
+"summary": "노동절도 휴일 대체가 가능한가요?",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"휴가·육아"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2774255",
+"title": "부당해고 구제신청 사건에서의 화해의 효력과 미이행시 대응 방법",
+"date": "2026-07-30",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2774255&ofiClsCd=350101",
+"summary": "부당해고 구제신청에서 화해를 하게 되면 어떤 효력이 있고, 화해조서 내용을 이행하지 않을 경우 어떻게 하여야 하는지",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2774221",
+"title": "고용보험 부정수급 신고방법 및 신고포상금 지급요건",
+"date": "2026-07-30",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2774221&ofiClsCd=350101",
+"summary": "1. 고용보험 부정수급을 (자진)신고하려면 어떻게 해야 하나요?2. 고용보험 부정수급을 신고했습니다. 신고포상금 지급 요건은 어떻게 되나요?",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2774205",
+"title": "실업급여 부정수급 Q&A",
+"date": "2026-07-30",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2774205&ofiClsCd=350101",
+"summary": "1. 실업급여 부정수급으로 적발이 되면 어떻게 되나요?2. 주된 부정수급 유형은 어떤 것이 있나요?3. 자진신고하면 처벌을 면제 받을 수 있나요?4. 자진신고나 제보를 하려면 어떻게...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2774095",
+"title": "단기 육아휴직 사용 사유와 기간",
+"date": "2026-07-30",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2774095&ofiClsCd=350101",
+"summary": "단기 육아휴직 사용 사유와 사용 가능 기간이 어떻게 되나요?",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"휴가·육아"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2774093",
+"title": "육아기 10시출근제 사용방법",
+"date": "2026-07-30",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2774093&ofiClsCd=350101",
+"summary": "육아기 10시출근제 사용방법은?",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"휴가·육아"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2774047",
+"title": "퇴직급여 중간정산(중도인출)시 무주택자 판단시기",
+"date": "2026-07-30",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2774047&ofiClsCd=350101",
+"summary": "",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"퇴직·연금"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2773903",
+"title": "퇴직급여 중간정산(중도인출)",
+"date": "2026-07-30",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2773903&ofiClsCd=350101",
+"summary": "부채 청산 등의 사유로 퇴직연금 중도인출이 가능한지?",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"퇴직·연금"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2771415",
+"title": "산업안전보건관리비 사용가능 여부",
+"date": "2026-07-29",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2771415&ofiClsCd=350101",
+"summary": "1. 안전웨빙띠, 위험표지 테이프, 안전펜스 등 안전구획통제시설의 산업안전보건관리비 사용 가능 여부안전웨빙띠, 위험표지 테이프, 안전펜스 등은 일반적으로 외부인 또는 차량에...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2771413",
+"title": "「산업안전보건법」(이하 '산안법') 제73조(건설공사의 산업재해 예방 지도, 이하 '기술지",
+"date": "2026-07-29",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2771413&ofiClsCd=350101",
+"summary": "재해 예방 기술지도를 위한 기간 산정 관련 문의 드립니다1) 공사 완료 후 하루 가동해보니 A/S가 필요한 경우에는 공사 기간에 포함하여 산정해야 할까요?2) 시기를 나누어 공사를...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "rev20260700918",
+"title": "산업안전보건법 시행규칙 일부개정령",
+"date": "2026-07-28",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260700918",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "rev20260700917",
+"title": "산업안전보건법 시행령 일부개정령",
+"date": "2026-07-28",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260700917",
+"summary": "",
+"ref": "",
+"badge": "시행령",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "exp2768779",
+"title": "개정 노조법상 사용자성에 대한 질의",
+"date": "2026-07-28",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2768779&ofiClsCd=350101",
+"summary": "개정 노동조합 및 노동관계조정법 제2조 제2호 후단 사용자에 해당하는지 여부에 대한 질의",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2768675",
+"title": "근로시간 면제제도에 대한 질의",
+"date": "2026-07-28",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2768675&ofiClsCd=350101",
+"summary": "근로시간 면제제도에 대한 질의 - 근로시간 면제 대상 업무",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"근로시간"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2766227",
+"title": "산업안전보건법 시행규칙 [별표 5] 제1호 라목 17호에 따른 작업의 범위 및 정의",
+"date": "2026-07-27",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2766227&ofiClsCd=350101",
+"summary": "1. 전압 75V 이상 정전/활선작업의 경우 특별안전보건 교육 대상 이던데, 여기서 75v 전압이라함은 직류전압인가요, 아니면 교류전압인가요? 아니면 둘다 포함하는 건지요?2. 정전...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2766197",
+"title": "특별교육, 채용 시 교육 갈음",
+"date": "2026-07-27",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2766197&ofiClsCd=350101",
+"summary": "산안법 시행규칙 제26조 제1항에 따르면 특별교육을 실시한 때에는 채용시 교육 및 작업내용 변경 시 교육을 실시한 것으로 본다는 것은 채용 시 교육을 추가 실시하지 않아도 된다는...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2760915",
+"title": "국민취업지원제도 지정일에 구직촉진수당 신청서 미제출 시 구제절차",
+"date": "2026-07-24",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2760915&ofiClsCd=350101",
+"summary": "",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2758411",
+"title": "국민취업지원제도 구직촉진수당 지급 시 감액규정의 필요성",
+"date": "2026-07-24",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2758411&ofiClsCd=350101",
+"summary": "국민취업지원제도 구직촉진수당 지급 시 감액규정 존재 이유",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2758409",
+"title": "명예산업안전감독관 추천 및 위촉 의무여부",
+"date": "2026-07-24",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2758409&ofiClsCd=350101",
+"summary": "26년 8월 1일부터 사업장에서는 명예산업안전감독관을 의무적으로 추천위촉해야 하는지?",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2750121",
+"title": "건설업 보건관리자 선임 기준에 대한 질의 및 답변",
+"date": "2026-07-21",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2750121&ofiClsCd=350101",
+"summary": "가. (질의 1) 관계수급인 A, B, C의 공사금액이 각각 800억 원인 경우, 각 관계수급인은 「산업안전보건법 시행령」 별표 5에 따라 각각 보건관리자 1명을 선임하여야 합니다. - 이 경우...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2747469",
+"title": "도급 사업의 위험성평가",
+"date": "2026-07-20",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2747469&ofiClsCd=350101",
+"summary": "사업목적과 직접 관련도 없고, 혼재 작업도 아닌 구내식당, 청소, 경비 등의 업무를 도급을 줬는데, 도급인과 수급인이 위험성평가를 각각 실시해야 하는지? 아니면 수급인의...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "rule20260700602",
+"title": "2027년 적용 최저임금안 고시",
+"date": "2026-07-16",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260700602",
+"summary": "",
+"ref": "",
+"badge": "고시",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "exp2737243",
+"title": "근로자 채용 시 사업주 장려금 지급",
+"date": "2026-07-16",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2737243&ofiClsCd=350101",
+"summary": "회사에서 근로자를 신규로 채용했는데, 사업주가 받을 수 있는 장려금이 있나요",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2737211",
+"title": "일시/간헐적 작업에 해당하여 협의체를 구성하지 않았는데 작업 중 일수 초과하는 경우의 방법",
+"date": "2026-07-16",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2737211&ofiClsCd=350101",
+"summary": "일시/간헐적 작업에 해당하여 안전보건 협의체를 구성하지 않았는데, 작업과정에서 해당 일수를 초과하게 되는 경우에 대하여 질의",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2737175",
+"title": "청년일자리도약장려금 참여 사업장의 고용조정 이직이 발생 시, 계속 지원 여부",
+"date": "2026-07-16",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2737175&ofiClsCd=350101",
+"summary": "청년일자리도약장려금 사업 참여 중, 사업장의 사정으로 고용조정 이직이 발생한 경우에 해당 사업장에서 이미 채용한 청년의 지원이 가능한가요?",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2737137",
+"title": "고용유지조치 계획대로 이행하기 어려운 경우 어떻게 해야하는지?",
+"date": "2026-07-16",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2737137&ofiClsCd=350101",
+"summary": "고용유지조치 계획을 이미 신고하였는데, 계획대로 휴업휴직을 하기 어려운 경우에는 어떻게 해야 하나요?",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"휴가·육아"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "prec630271",
+"title": "부당노동행위구제재심판정취소",
+"date": "2026-07-09",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630271",
+"summary": "단체교섭거부가 부당노동행위인지 문제와 관련하여 2025. 9. 9. 법률 제21045호로 개정되기 전의 구 노동조합 및 노동관계조정법 제2조가 적용되는 사안에서 단체교섭의무를 부…",
+"ref": "대법원 2026. 7. 9. 선고 2024두37015 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "exp2724169",
+"title": "육아기 근로시간 단축시 연차유급휴가 부여 가능 여부",
+"date": "2026-07-09",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2724169&ofiClsCd=350101",
+"summary": "",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"근로시간",
+"휴가·육아"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2724165",
+"title": "건설현장 일용근로자의 공휴일 유급수당 지급 관련 질의",
+"date": "2026-07-09",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2724165&ofiClsCd=350101",
+"summary": "",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"임금",
+"휴가·육아"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2724163",
+"title": "직장 내 괴롭힘 신고 절차 등 질의",
+"date": "2026-07-09",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2724163&ofiClsCd=350101",
+"summary": "연장근로 가산수당 산정 방법 질의",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"임금",
+"근로시간",
+"차별·괴롭힘"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2724161",
+"title": "5인 미만 사업장의 연차미사용수당 발생 여부 질의",
+"date": "2026-07-09",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2724161&ofiClsCd=350101",
+"summary": "",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"임금",
+"휴가·육아"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2724053",
+"title": "동일 현장 내 분리 도급공사의 공사금액 합산 여부",
+"date": "2026-07-09",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2724053&ofiClsCd=350101",
+"summary": "",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2724051",
+"title": "산업재해조사표 제출 대상 여부 질의",
+"date": "2026-07-09",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2724051&ofiClsCd=350101",
+"summary": "",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2724049",
+"title": "가족돌봄휴직 요건 질의",
+"date": "2026-07-09",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2724049&ofiClsCd=350101",
+"summary": "",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"휴가·육아"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "rule20260700323",
+"title": "고용노동부 성희롱 성폭력 스토킹 예방 및 2차 피해 방지 지침",
+"date": "2026-07-08",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260700323",
+"summary": "",
+"ref": "",
+"badge": "훈령",
+"country": "KR",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "exp2708055",
+"title": "외국인노동자 입국 시 교육",
+"date": "2026-07-03",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2708055&ofiClsCd=350101",
+"summary": "외국인노동자는 입국할 때 교육을 받나요?",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "rev20260700044",
+"title": "고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행규칙 일부개정령",
+"date": "2026-07-01",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260700044",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [
+"산재·안전",
+"채용·고용형태"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "rev20260700039",
+"title": "고용보험법 시행규칙 일부개정령",
+"date": "2026-07-01",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260700039",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "rev20260700038",
+"title": "고용보험법 시행령 일부개정령",
+"date": "2026-07-01",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260700038",
+"summary": "",
+"ref": "",
+"badge": "시행령",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "exp2700685",
+"title": "휴업급여 지급 요건이 궁금합니다.",
+"date": "2026-06-30",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2700685&ofiClsCd=350101",
+"summary": "휴업급여 지급 요건이 궁금합니다. 업무상 재해 후 회사에 출근하지 않았다면 무조건 받을 수 있나요?",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2700683",
+"title": "산재보험 처리를 하면 산재보험료가 많이 오를까요?",
+"date": "2026-06-30",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2700683&ofiClsCd=350101",
+"summary": "소규모 사업장을 운영 중인데 직원이 일하다가 다쳤습니다. 산재보험 처리를 하면 산재보험료가 많이 오를까요?",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "prec625669",
+"title": "노동조합및노동관계조정법위반",
+"date": "2026-06-25",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625669",
+"summary": "노동조합 및 노동관계조정법 제89조 제2호 구제명령 위반죄의 성립 요건 / 사용자가 계약기간 중에 한 해고 또는 노무제공계약 해지가 부당노동행위에 해당한다는 이유로 노동위원회가 …",
+"ref": "대법원 2026. 6. 25. 선고 2023도14496 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"해고·징계",
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec625307",
+"title": "장해급여일부부지급처분취소",
+"date": "2026-06-25",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625307",
+"summary": "[1] 둘 이상의 장해가 산업재해보상보험법 시행규칙 제44조 제1항 또는 제3항에서 규정하는 장해부위 및 장해계열이 같은 범위 내에 속하는 경우, 그 장해는 산업재해보상보험법 시…",
+"ref": "대법원 2026. 6. 25. 선고 2026두30446 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec622955",
+"title": "산업안전보건법위반·업무상과실치사·업무상과실치상",
+"date": "2026-06-25",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622955",
+"summary": "[1] 산업안전보건법상 건설공사 도급과 관련한 안전ㆍ보건조치의무 및 그 위반에 따른 형사처벌 규정을 해석할 때 고려해야 할 사항 및 건설공사를 도급하는 사업주가 자신의 사업장에서…",
+"ref": "대법원 2026. 6. 25. 선고 2024도5902 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"산재·안전",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "exp2680955",
+"title": "가족간병으로 인한 퇴사시 실업급여 수급 자격 충족여부",
+"date": "2026-06-22",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2680955&ofiClsCd=350101",
+"summary": "",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2680953",
+"title": "재취업지원서비스 제공대상 근로자에 대한 서비스 제공시기에 대한 문의",
+"date": "2026-06-22",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2680953&ofiClsCd=350101",
+"summary": "당사는 재취업지원서비스를 의무 제공해야 하는 회사에 해당합니다. 원래는 당해년도 정년퇴직자 분들을 대상으로 당해년도 기간 내에 재취업지원서비스를 제공하고 있습니다만,...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"퇴직·연금"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2680951",
+"title": "정년 연장해주세요",
+"date": "2026-06-22",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2680951&ofiClsCd=350101",
+"summary": "정년 연장해주세요. 정년 60살은 너무 적습니다.",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"산재·안전",
+"퇴직·연금"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp2679799",
+"title": "건설업종 산업안전보건관리비 사용 기준 문의",
+"date": "2026-06-22",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2679799&ofiClsCd=350101",
+"summary": "",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "nlrc15120",
+"title": "객관적인 의학적 소견 없이 시용기간 중 상병이 발생하여 향후 재발 가능성이 높다는 이유만으로 본채용을 거부한 것은 부당하다고 판정한 사례",
+"date": "2026-06-19",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15120&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "기간만료",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "rev20260600798",
+"title": "국민 평생 직업능력 개발법 시행규칙 일부개정령",
+"date": "2026-06-17",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260600798",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "nlrc15119",
+"title": "인정되는 징계사유만으로 다른 관련자에 대한 징계 조치 등과 비교하면 징계의 수준이 지나치게 무거워 보여 양정 과다를 이유로 초심 판정을 취소한 사례",
+"date": "2026-06-15",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15119&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "징계해고",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "exp2660853",
+"title": "자영업자 고용보험 실업급여 수급 요건",
+"date": "2026-06-15",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2660853&ofiClsCd=350101",
+"summary": "자영업자 고용보험 가입자가 폐업시 실업급여 수급 가능한 사유와 필요서류를 안내해주세요.",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "prec622875",
+"title": "배당이의",
+"date": "2026-06-11",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622875",
+"summary": "甲 주식회사 소유의 부동산에 근저당권이 설정된 후 근로복지공단이 甲 회사에 대한 사실조사를 거쳐 확정 고용보험료, 산업재해보상보험료에 대한 추가징수분, 이에 대한 연체금, 가산금…",
+"ref": "의정부지방법원 2026. 6. 11. 선고 2025나204080 판결 : 확정",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"산재·안전",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "nlrc15118",
+"title": "산재 요양 중인 근로자를 고용보험 피보험 자격상실 신고 형식으로 퇴사 처리한 것은 부당해고이고, 해고기간 임금상당액을 지급하지 않은 원직 복직 명령에 불응한 것에 대하여 구제이익이 있다고 판정한 사례",
+"date": "2026-06-11",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15118&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "통상해고",
+"country": "KR",
+"topics": [
+"임금",
+"해고·징계",
+"산재·안전",
+"채용·고용형태"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "nlrc15117",
+"title": "사용자가 사용자를 위하여 행위하는 자가 포함되어 있는 교섭대표노동조합과의 교섭을 통해 임금협약을 체결한 것은 신청 노동조합에 대한 지배․개입의 부당노동행위에 해당한다고 판정한 사례",
+"date": "2026-06-08",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15117&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "부당노동행위",
+"country": "KR",
+"topics": [
+"임금",
+"노사관계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "prec623023",
+"title": "노동조합및노동관계조정법위반",
+"date": "2026-06-05",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623023",
+"summary": "노동조합 및 노동관계 조정법 제89조 제2호 위반죄의 성립 요건 및 근로계약 또는 노무제공계약의 기간이 만료될 무렵에 한 사용자의 계약 갱신 거절이 부당노동행위에 해당한다는 이유…",
+"ref": "대법원 2026. 6. 5. 선고 2024도17987 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "rev20260501222",
+"title": "산업안전보건법 시행규칙 일부개정령",
+"date": "2026-05-29",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260501222",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "nlrc15116",
+"title": "기간의 정함이 없는 근로자로 전환된 근로자를 계약기간 만료를 이유로 근로관계를 종료하는 것은 부당해고라고 판정한 사례",
+"date": "2026-05-22",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15116&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "기간만료",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "prec622111",
+"title": "단체교섭청구의소[도급인이 사내하청업체 소속 근로자들이 속한 노동조합에 대하여 단체교섭의무를 부담하는지 문제 된 사건]",
+"date": "2026-05-21",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622111",
+"summary": "구 노동조합 및 노동관계조정법 제2조가 적용되는 사안에서, ‘단체교섭의무를 부담하는 사용자’는 ‘사용종속관계가 있는 자, 즉 근로자와의 사이에 그를 지휘ㆍ감독하면서 그로부터 근로…",
+"ref": "대법원 2026. 5. 21. 선고 2018다296229 전원합의체 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"노사관계",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec625263",
+"title": "미지급보험급여청구부지급결정취소",
+"date": "2026-05-20",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625263",
+"summary": "[1] 산업재해보상보험법 제57조 제1항에서 정한 장해급여의 지급요건 [2] 문제 되는 질병이 적절한 치료를 해도 완치되지 않고 시간의 흐름에 따라 악화될 수 있는 경우, 장해급…",
+"ref": "대법원 2026. 5. 20. 선고 2025두35170 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "nlrc15056",
+"title": "업무상 필요성이 인정되지 않아 인사명령이 부당하다고 판정한 사례",
+"date": "2026-05-19",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=15056&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "전보",
+"country": "KR",
+"topics": [],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "rev20260500596",
+"title": "고용보험법 시행규칙 일부개정령",
+"date": "2026-05-15",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260500596",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "rev20260500595",
+"title": "고용보험법 시행령 일부개정령",
+"date": "2026-05-15",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260500595",
+"summary": "",
+"ref": "",
+"badge": "시행령",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "prec621909",
+"title": "임금[택시회사의 소정근로시간 합의가 무효인지 여부가 문제 된 사건]",
+"date": "2026-05-14",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=621909",
+"summary": "[1] 소정근로시간의 정함이 단지 형식에 불과하다고 평가할 수 있는 정도에 이르거나, 노동관계법령 등 강행법규를 잠탈할 의도로 소정근로시간을 정한 경우, 소정근로시간에 관한 합의…",
+"ref": "대법원 2026. 5. 14. 선고 2025다202901 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"근로시간"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "nlrc14977",
+"title": "사용자가 근로자들의 징계사유인 '집단행위를 통한 업무방해'에 대해 제대로 소명하거나 입증하지 못하여 징계사유가 존재하지 않는다고 판정한 사례",
+"date": "2026-05-12",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=14977&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "정직",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "prec625277",
+"title": "장해급여및장해위로금부지급처분취소",
+"date": "2026-05-08",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625277",
+"summary": "[1] 근로자가 산업재해보상보험법상 장해급여를 받을 수 있는 수급권자가 되었으나 이를 청구하지 못한 채 사망하고, 미지급 보험급여에 관한 산업재해보상보험법령 조항에 따라 미지급 …",
+"ref": "대법원 2026. 5. 8. 선고 2025두34566 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "nlrc14960",
+"title": "사용자적격이 누구에게 있는지 여부, 단체교섭 거부·해태 및 불이익처분의 부당노동행위를 하였는지 여부 관련 사례",
+"date": "2026-05-08",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=14960&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "부당노동행위",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "nlrc14939",
+"title": "사용자의 발언 중 일부는 지배·개입의 부당노동행위에 해당하고, 인사발령 중 일부는 불이익 취급 및 지배·개입의 부당노동행위에 해당한다고 판정한 사례",
+"date": "2026-05-06",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=14939&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "부당노동행위",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "rev20260500051",
+"title": "장애인고용촉진 및 직업재활법 시행규칙 일부 개정",
+"date": "2026-05-04",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260500051",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "prec625213",
+"title": "노동조합및노동관계조정법위반",
+"date": "2026-04-30",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625213",
+"summary": "노동조합 및 노동관계조정법 제89조 제2호 구제명령 위반죄의 성립 요건 / 사용자가 계약기간 중에 한 해고 또는 노무제공계약 해지가 부당노동행위에 해당한다는 이유로 노동위원회가 …",
+"ref": "대법원 2026. 4. 30. 선고 2023도8049 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"해고·징계",
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec620425",
+"title": "임금·임금등청구",
+"date": "2026-04-30",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=620425",
+"summary": "노사 간에 실제의 연장근로시간 또는 휴일근로시간과 관계없이 일정 시간을 연장근로시간 또는 휴일근로시간으로 간주하기로 합의한 경우, 실제의 연장근로시간 또는 휴일근로시간이 합의한 …",
+"ref": "대법원 2026. 4. 30. 선고 2025다219757 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"근로시간",
+"휴가·육아",
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec619453",
+"title": "근로자지위확인등",
+"date": "2026-04-16",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=619453",
+"summary": "[1] 원고용주가 근로자로 하여금 제3자를 위한 업무를 수행하도록 하는 경우, 파견근로자 보호 등에 관한 법률의 적용을 받는 ‘근로자파견’에 해당하는지 판단하는 기준 [2] 철강…",
+"ref": "대법원 2026. 4. 16. 선고 2022다225606 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "rev20260400339",
+"title": "유해ㆍ위험작업의 취업 제한에 관한 규칙 일부개정령안",
+"date": "2026-04-07",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260400339",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "nlrc14456",
+"title": "사용자로서 당사자적격은 이 사건 사용자1에 있고, 근로자는 시용근로자에 해당하며, 본채용 거부사유가 정당하지 않으므로 부당해고라고 판정한 사례",
+"date": "2026-03-18",
+"url": "https://nlrc.go.kr/nlrc/mainCase/judgment/detail.do?jgmtSn=14456&jgmtDcsnSeCd=65",
+"summary": "",
+"ref": "",
+"badge": "기간만료",
+"country": "KR",
+"topics": [
+"해고·징계",
+"채용·고용형태"
+],
+"cat": "nlrc",
+"src": "nlrc"
+},
+{
+"id": "prec618535",
+"title": "부당이득징수결정취소[산업재해보상보험법상 미지급 장해급여의 수급권자인 선순위 유족이 사망한 경우, 그 수급권이 위 유족의 민법상 상속인에게 상속되는지가 문제 된 사건]",
+"date": "2026-03-12",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=618535",
+"summary": "근로자가 산업재해보상보험법상 장해급여를 받을 수 있는 수급권자가 되었으나 이를 청구하지 못한 채 사망하고, 미지급 보험급여에 관한 산업재해보상보험법령 조항에 따라 미지급 장해급여…",
+"ref": "대법원 2026. 3. 12. 선고 2024두39189 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec618511",
+"title": "임금[재직 중 중간정산 퇴직금에 구 근로기준법 제37조 제1항에 따른 연 20%의 지연이율을 적용할 수 있는지가 문제 된 사건]",
+"date": "2026-03-12",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=618511",
+"summary": "근로자의 재직 중 지급되는 중간정산 퇴직금에 대한 지연손해금을 계산할 때 구 근로기준법 제37조 제1항, 구 근로기준법 시행령 제17조에서 정한 이율이 적용되는지 여부(소극)",
+"ref": "대법원 2026. 3. 12. 선고 2025다214123 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"퇴직·연금"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "rev20260300152",
+"title": "노동조합 및 노동관계조정법 시행규칙 일부개정",
+"date": "2026-03-05",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260300152",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "rev20260300080",
+"title": "노동조합 및 노동관계조정법 시행령 일부개정령",
+"date": "2026-03-03",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20260300080",
+"summary": "",
+"ref": "",
+"badge": "시행령",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "prec617157",
+"title": "부당이득금[공매절차에서 배분요구를 하지 않은 임금채권자들이 후순위 채권자를 상대로 부당이득반환을 청구하는 사건]",
+"date": "2026-02-12",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=617157",
+"summary": "[1] 구 국세징수법에 따른 공매절차에서 국세 또는 가산금에 우선하는 임금채권자가 배분요구 종기까지 세무서장 등에게 배분을 요구하지 아니한 경우, 같은 법 제81조 제1항 단서에…",
+"ref": "대법원 2026. 2. 12. 선고 2023다285438 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec622097",
+"title": "자격모용사문서작성·자격모용작성사문서행사·협동조합기본법위반·근로기준법위반·모욕",
+"date": "2026-01-29",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622097",
+"summary": "[1] 근로기준법상 ‘근로자’에 해당하는지 판단하는 기준 / 이와 같은 법리는 구 협동조합 기본법에 따라 설립된 협동조합의 조합원의 경우에도 마찬가지로 적용되는지 여부(적극) […",
+"ref": "대법원 2026. 1. 29. 선고 2024도20470 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec616575",
+"title": "임금(퇴직금)청구등",
+"date": "2026-01-29",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=616575",
+"summary": "[1] 기업의 내부에 존재하는 특정의 관행이 근로계약의 내용을 이루고 있다고 인정하기 위한 요건 [2] 평균임금 산정의 기초가 되는 임금의 의미 및 어떤 금품이 근로의 대상으로 …",
+"ref": "대법원 2026. 1. 29. 선고 2022다255454 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"퇴직·연금"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec616245",
+"title": "부당해고구제재심판정취소",
+"date": "2026-01-29",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=616245",
+"summary": "[1] 근로기준법상의 근로자에 해당하는지 판단하는 기준 및 이때 종속적인 관계가 있는지 판단하는 방법 / 위 법리가 협동조합법에 따라 설립된 협동조합 조합원의 경우에도 마찬가지로…",
+"ref": "대법원 2026. 1. 29. 선고 2023두54914 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"해고·징계",
+"노사관계",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec616499",
+"title": "구상금",
+"date": "2026-01-22",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=616499",
+"summary": "산업재해보상보험법 제87조 제1항 본문에서 정한 ‘제3자’에 해당하는지 판단하는 기준 및 건설공사의 원수급인 등이 건설기계를 임차함과 아울러 임대인 또는 그 근로자로부터 건설기계…",
+"ref": "대법원 2026. 1. 22. 선고 2022다214040 전원합의체 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec622053",
+"title": "조례안재의결무효확인",
+"date": "2026-01-08",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622053",
+"summary": "[1] 노동조합사무소 제공에 관한 사항이 공무원 노동조합 및 교원노동조합에 대하여 단체교섭대상에 해당하는지 여부(적극) [2] 법률에서 조례에 위임하는 경우, 구체적으로 범위를 …",
+"ref": "대법원 2026. 1. 8. 선고 2023추5122 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "rev20251201765",
+"title": "고용보험법 시행규칙 일부개정령",
+"date": "2025-12-31",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20251201765",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "rev20251201764",
+"title": "고용보험법 시행령 일부개정령",
+"date": "2025-12-31",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20251201764",
+"summary": "",
+"ref": "",
+"badge": "시행령",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "prec622235",
+"title": "징벌적손해배상",
+"date": "2025-12-17",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622235",
+"summary": "甲이 공익신고를 이유로 乙 주식회사로부터 해고 등의 불이익조치를 받았다고 주장하며 乙 회사 등을 상대로 공익신고자 보호법 제29조의2 제1항에 따른 징벌적 손해배상을 구하였는데,…",
+"ref": "수원고등법원 2025. 12. 17. 선고 2025나11545 판결 : 확정",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec616255",
+"title": "임금등",
+"date": "2025-12-12",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=616255",
+"summary": "甲 등이 종합 뉴스프로그램 방송사인 乙 주식회사에 기간제근로자인 계약직 그래픽 디자이너로 채용되어 2년을 근무한 후 기간의 정함이 없는 근로자인 연봉직 그래픽 디자이너로 전환되어…",
+"ref": "서울고등법원 2025. 12. 12. 선고 2024나2013287 판결 : 확정",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"임금",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec625331",
+"title": "근로자지위확인등·근로자지위확인등",
+"date": "2025-12-11",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625331",
+"summary": "[1] 파견근로자 보호 등에 관한 법률에 따라 사용사업주에게 직접고용의무가 발생하였는데 사용사업주의 근로자 중 같은 종류ㆍ유사 업무 근로자가 없는 경우, 파견근로자에게 적용될 근…",
+"ref": "대법원 2025. 12. 11. 선고 2020다270947 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec625329",
+"title": "근로자지위확인등",
+"date": "2025-12-11",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625329",
+"summary": "[1] 파견근로자 보호 등에 관한 법률에 따라 사용사업주에게 직접고용의무가 발생하였는데 사용사업주의 근로자 중 동종ㆍ유사 업무 근로자가 없는 경우, 파견근로자에게 적용될 근로조건…",
+"ref": "대법원 2025. 12. 11. 선고 2021다248053 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec619499",
+"title": "장해위로금부지급처분취소",
+"date": "2025-12-11",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=619499",
+"summary": "[1] 2010. 5. 20. 법률 제10305호로 개정된 산업재해보상보험법 시행 전에 지급 사유가 발생한 진폐에 대하여 장해보상일시금을 산정할 때 근로복지공단이 정당한 이유 없이…",
+"ref": "대법원 2025. 12. 11. 선고 2025두34194 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec614375",
+"title": "장해등급결정처분취소",
+"date": "2025-12-11",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=614375",
+"summary": "산업재해보상보험법 시행규칙 제48조 [별표 5] ‘신체부위별 장해등급 판정에 관한 세부기준’ 제5호 (가)목 2)에서 정한 수시로 간병을 받아야 하는 ‘생명유지에 필요한 일상생활…",
+"ref": "대법원 2025. 12. 11. 선고 2024두50063 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec614373",
+"title": "임금등",
+"date": "2025-12-11",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=614373",
+"summary": "[1] 파견근로자 보호 등에 관한 법률에 따라 사용사업주에게 직접고용의무가 발생하였는데 사용사업주의 근로자 중 동종ㆍ유사 업무 근로자가 없는 경우, 파견근로자에게 적용될 근로조건…",
+"ref": "대법원 2025. 12. 11. 선고 2021다248190 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec614345",
+"title": "장해위로금부지급처분취소",
+"date": "2025-12-11",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=614345",
+"summary": "[1] 2010. 5. 20. 법률 제10305호로 개정된 산업재해보상보험법 시행 전에 지급 사유가 발생한 진폐에 대하여 장해보상일시금을 산정할 때 근로복지공단이 정당한 이유 없…",
+"ref": "대법원 2025. 12. 11. 선고 2025두33905 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec609579",
+"title": "근로에관한소송",
+"date": "2025-09-26",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=609579",
+"summary": "[1] 원고용주가 근로자로 하여금 제3자를 위한 업무를 수행하도록 하는 경우, 파견근로자 보호 등에 관한 법률의 적용을 받는 ‘근로자파견’에 해당하는지 판단하는 기준 [2] 타이…",
+"ref": "대법원 2025. 9. 26. 선고 2022다276369 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec618137",
+"title": "근로자지위확인등",
+"date": "2025-09-25",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=618137",
+"summary": "[1] 확인의 소에서 ‘확인의 이익’이 인정되기 위한 요건 [2] 원고용주가 근로자로 하여금 제3자를 위한 업무를 수행하도록 하는 경우, 파견근로자 보호 등에 관한 법률의 적용을…",
+"ref": "대법원 2025. 9. 25. 선고 2021다218755 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec614675",
+"title": "차별시정재심판정취소",
+"date": "2025-09-25",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=614675",
+"summary": "甲 주식회사 Wireless2팀 NFC/WPC 파트에서 WPC 업무 파트장으로 근무하던 과장 乙이 1년 4개월의 출산 및 육아휴직을 사용한 후 복직하면서 Wi-Fi 파트 시험원으…",
+"ref": "서울행정법원 2025. 9. 25. 선고 2023구합83097 판결 : 항소",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"휴가·육아",
+"차별·괴롭힘"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec612973",
+"title": "차별시정재심판정취소",
+"date": "2025-09-25",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=612973",
+"summary": "甲 주식회사 Wireless2팀 NFC/WPC 파트에서 WPC 업무 파트장으로 근무하던 과장 乙이 1년 4개월의 출산 및 육아휴직을 사용한 후 복직하면서 Wi-Fi 파트 시험원으…",
+"ref": "서울행정법원 2025. 9. 25. 선고 2023구합83097 판결 : 항소",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"휴가·육아",
+"차별·괴롭힘"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "rev20250900551",
+"title": "산업안전보건기준에 관한 규칙 일부개정",
+"date": "2025-09-11",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20250900551",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [
+"산재·안전"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "prec607829",
+"title": "부당징계구제재심판정취소[승무정지의 징계처분이 단체협약 위반인지 및 징계절차가 공정대표의무에 위배되어 중대한 하자가 있는지 문제된 사건]",
+"date": "2025-07-18",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=607829",
+"summary": "[1] 단체협약의 명문 규정을 근로자에게 불리하게 변형 해석할 수 있는지 여부(소극) 및 단체협약 문언의 객관적인 의미가 명확하게 드러나지 않고 문언 해석을 둘러싼 이견이 있는 경…",
+"ref": "대법원 2025. 7. 18. 선고 2023두61370 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"해고·징계",
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "rev20250700026",
+"title": "고용보험법 시행령 일부개정령",
+"date": "2025-07-01",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20250700026",
+"summary": "",
+"ref": "",
+"badge": "시행령",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "rev20250700025",
+"title": "고용보험법 시행규칙 일부개정령",
+"date": "2025-07-01",
+"url": "https://www.moel.go.kr/info/lawinfo/revision/view.do?bbs_seq=20250700025",
+"summary": "",
+"ref": "",
+"badge": "시행규칙",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "law",
+"src": "revision"
+},
+{
+"id": "prec619303",
+"title": "임금",
+"date": "2025-05-30",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=619303",
+"summary": "… 지연손해금 조항의 변천 과정 ⑴ 조항 신설 당시(제정 근로자퇴직급여보장법의 시행 전) 2005. 3. 31. 자 근로기준법 개정 시 신설된…",
+"ref": "서울고등법원 2025. 5. 30. 선고 2023나2058221 판결",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"임금",
+"퇴직·연금"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec606175",
+"title": "공정대표의무위반시정재심판정취소[사용자의 노동조합에 대한 차량 임차비용 지원 행위가 공정대표의무 위반에 해당하는지가 문제된 사건]",
+"date": "2025-05-15",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=606175",
+"summary": "[1] 노동조합 및 노동관계조정법 제29조의4 제1항에서 사용자와 교섭대표노동조합에 부과하고 있는 공정대표의무의 취지와 기능 및 공정대표의무는 단체협약의 이행과정에서도 준수되어야 …",
+"ref": "대법원 2025. 5. 15. 선고 2022두64693 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec606449",
+"title": "부당노동행위구제재심판정취소",
+"date": "2025-04-18",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=606449",
+"summary": "甲 주식회사와 그 회사에 근무하는 근로자를 가입대상으로 설립된 乙 노동조합이 체결한 노동조합 사무실 제공 등의 내용이 포함된 단체협약의 유효기간이 만료된 후, 甲 회사가 본사 사옥…",
+"ref": "서울행정법원 2025. 4. 18. 선고 2024구합52434 판결 : 항소",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec612103",
+"title": "약정금",
+"date": "2025-04-15",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=612103",
+"summary": "[1] 근로계약 불이행에 대한 위약금 또는 손해배상액 예정의 약정을 금지하는 근로기준법 제20조의 규정 취지 [2] 사용자가 근로자에게 위탁교육훈련 과정에서 임금과 비용을 지급 …",
+"ref": "대법원 2025. 4. 15. 선고 2022다208755 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec605727",
+"title": "부당노동행위구제재심판정취소·부당노동행위구제재심판정취소[하위 인사고과 부여, 승격 탈락 및 이에 따른 임금 지급에 대한 부당노동행위 구제신청에서 제척기간 도과 여부가 문제된 사건]",
+"date": "2025-04-03",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=605727",
+"summary": "[1] 수 개의 행위 사이에 부당노동행위 의사의 단일성, 행위의 동일성·동종성, 시간적 연속성이 인정될 경우, 부당노동행위 구제신청 기간에 관한 노동조합 및 노동관계조정법 제82조…",
+"ref": "대법원 2025. 4. 3. 선고 2023두41864 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"해고·징계",
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec605281",
+"title": "근로자지위확인등·근로자지위확인등[「파견근로자 보호 등에 관한 법률」(이하 ‘파견법’)상 직접고용의무 이행과 임금 등 차액 상당의 손해배상금 지급을 구하는 사건]",
+"date": "2025-03-27",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=605281",
+"summary": "[1] 파견근로자 보호 등에 관한 법률에 따라 사용사업주에게 직접고용의무가 발생하였는데 사용사업주의 근로자 중 같은 종류·유사 업무 근로자가 없는 경우, 파견근로자에게 적용될 근로…",
+"ref": "대법원 2025. 3. 27. 선고 2021다245528 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec607545",
+"title": "부정처사후수뢰·개인정보보호법위반·공무상비밀누설·뇌물공여",
+"date": "2025-02-07",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=607545",
+"summary": "… 의한 부당노동행위 및 불이익취급에 의한 부당노동행위로 인한 노동조합 및 노동관계조정법(이하 ‘노동조합법’이라 한다) 위반 혐의와…",
+"ref": "서울고등법원 2025. 2. 7. 선고 2024노2332 판결",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec609457",
+"title": "임금",
+"date": "2024-12-26",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=609457",
+"summary": "[1] 정액사납금제하에서 이루어진 소정근로시간 단축 합의가 탈법행위로서 무효인지 판단하는 기준 [2] 근로계약, 취업규칙, 단체협약 등에 소정근로시간에 관한 유효한 정함이 없는 경우…",
+"ref": "대법원 2024. 12. 26. 선고 2023다200321 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"근로시간",
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec600541",
+"title": "임금[소정근로시간을 탈법적으로 정하기 전의 소정근로시간 확정이 문제된 사건]",
+"date": "2024-12-26",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=600541",
+"summary": "[1] 정액사납금제하에서 이루어진 소정근로시간 단축 합의가 탈법행위로서 무효인지 판단하는 기준 [2] 근로계약, 취업규칙, 단체협약 등에 소정근로시간에 관한 유효한 정함이 없는 경…",
+"ref": "대법원 2024. 12. 26. 선고 2023다200314 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"근로시간",
+"노사관계"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec600573",
+"title": "출입방해금지가처분[수급인 소속 근로자들이 도급인의 사업장에서 노동조합 가입을 홍보하는 조합활동을 한다는 이유로 도급인으로부터 사업장 출입권한을 제한하는 등의 조치를 당하자 출입방해금지 등 가처분을 신청한 사건]",
+"date": "2024-12-24",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=600573",
+"summary": "[1] 노동조합의 조합활동이 정당하기 위한 요건 / 수급인 소속 근로자가 도급인의 사업장에서 한 조합활동이 도급인의 노무지휘권·시설관리권 등과 충돌할 경우, 사용자인 수급인에 대한…",
+"ref": "대법원 2024. 12. 24. 자 2024마6760 결정",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"노사관계",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec614459",
+"title": "채무부존재확인·손해배상청구의소",
+"date": "2024-12-12",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=614459",
+"summary": "… 것을 강요하였는데, 근로자에게 노무비 등을 당장 지급하여야… 7은 근로기준법위반, 근로자퇴직급여보장법 위반으로 선고유예…",
+"ref": "수원고등법원 2024. 12. 12. 선고 2020나22908 판결",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"퇴직·연금"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec612057",
+"title": "근로기준법위반·근로자퇴직급여보장법위반",
+"date": "2024-12-12",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=612057",
+"summary": "근로기준법상 연차휴가를 사용할 권리 또는 연차휴가 미사용수당 청구권의 성격(=전년도 1년간의 근로에 대한 대가) / 연차휴가 부여의무가 있는 상시 5명 이상의 근로자를 사용하는 …",
+"ref": "대법원 2024. 12. 12. 선고 2023도5476 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"임금",
+"휴가·육아",
+"퇴직·연금"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec614661",
+"title": "우선재고용의무이행등청구의소",
+"date": "2024-11-15",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=614661",
+"summary": "甲이 항공운송업을 영위하는 乙 주식회사의 여객부서 부장으로 근무하다가 경영난을 이유로 해고되었는데, 1년여 후 乙 회사가 경리부서 직원을 신규채용하자 甲이 乙 회사를 상대로 근로…",
+"ref": "서울중앙지방법원 2024. 11. 15. 선고 2023가합86650 판결 : 항소",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"해고·징계",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec600531",
+"title": "우선재고용의무이행등청구의소",
+"date": "2024-11-15",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=600531",
+"summary": "甲이 항공운송업을 영위하는 乙 주식회사의 여객부서 부장으로 근무하다가 경영난을 이유로 해고되었는데, 1년여 후 乙 회사가 경리부서 직원을 신규채용하자 甲이 乙 회사를 상대로 근로기…",
+"ref": "서울중앙지방법원 2024. 11. 15. 선고 2023가합86650 판결 : 항소",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"해고·징계",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec630267",
+"title": "보건범죄단속에관한특별조치법위반(부정의료업자)·의료법위반·사기·근로기준법위반·근로자퇴직급여보장법위반",
+"date": "2024-11-14",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630267",
+"summary": "… 그친 것으로 보이는 점, 피고인이 근로기준법 및 근로자퇴직급여 보장법 위반 범행에 대하여는 이를 모두 인정하고 있고 당심에 이르러…",
+"ref": "서울중앙지방법원 2024. 11. 14. 선고 2022노2526 판결",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"퇴직·연금"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec606703",
+"title": "퇴직금",
+"date": "2024-08-28",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=606703",
+"summary": "… 체결하여 왔고, 이 사건 해지 합의 당시 피고와의 관계에서 기간제 및 단시간근로자 보호 등에 관한 법률(이하 ‘기간제법’이라 한다)…",
+"ref": "서울고등법원 2024. 8. 28. 선고 2022나2049800 판결",
+"badge": "하급심",
+"country": "KR",
+"topics": [
+"퇴직·연금",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec240951",
+"title": "근로기준법위반[기간제 근로계약의 근로조건 명시의무가 문제된 사건]",
+"date": "2024-06-27",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=240951",
+"summary": "사용자의 근로조건 명시의무를 규정한 근로기준법 제17조 제1항과 그 벌칙 조항인 제114조 제1호가 기간제 근로계약을 체결할 때에도 적용되는지 여부(적극) / 기간제 및 단시간근로…",
+"ref": "대법원 2024. 6. 27. 선고 2020도16541 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec239695",
+"title": "차별시정재심판정취소청구의소",
+"date": "2024-02-29",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=239695",
+"summary": "[1] 기간제 및 단시간근로자 보호 등에 관한 법률 제9조 제1항에서 정한 차별적 처우 시정신청기간의 법적 성격(=제척기간) 및 계속되는 차별적 처우의 종료일부터 6개월 이내에 시…",
+"ref": "대법원 2024. 2. 29. 선고 2020두49355 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"차별·괴롭힘",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "prec238205",
+"title": "차별시정재심판정취소[시립 의료원 소속 기간제근로자가 정규직 근로자에 비해 차별적 처우를 받았다는 이유로 차별시정을 구한 사건]",
+"date": "2023-11-30",
+"url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=238205",
+"summary": "[1] 기간제근로자에 대하여 차별적 처우가 있었는지 판단하기 위한 전제가 되는 동종 또는 유사한 업무에 종사하는 비교대상 근로자로 직제에 존재하지 않는 근로자를 선정할 수 있는지 …",
+"ref": "대법원 2023. 11. 30. 선고 2019두53952 판결",
+"badge": "대법원",
+"country": "KR",
+"topics": [
+"근로시간",
+"차별·괴롭힘",
+"채용·고용형태"
+],
+"cat": "case",
+"src": "precedent"
+},
+{
+"id": "exp16556",
+"title": "업무수행 평가결과에 따른 인센티브의 임금성 여부",
+"date": "2023-07-10",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16556&ofiClsCd=350101",
+"summary": "업무수행 평가결과에 따른 인센티브, 기준물량 초과 시 분기마다지급하는 격려금(시간외근무수당 등은 별도 지급)의 임금성",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp17120",
+"title": "복수의 취업규칙 간 우열 관계",
+"date": "2023-07-04",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=17120&ofiClsCd=350101",
+"summary": "징계의 감경 기준을 정하고 있는 복수의 취업규칙(인사규정, 인사규정 시행 세칙)의 내용이 다른 경우 적용되는 감경 기준은 무엇인지",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp16998",
+"title": "사용자가 조사 과정 참여자에게 비밀유지 서약서를 징구하지 않은 행위의 「근로기준법」 제76조의3 제7항 위반 여부 판단",
+"date": "2023-07-03",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16998&ofiClsCd=350101",
+"summary": "직장 내 괴롭힘 발생 사실에 대한 조사 과정에 참여한 참고인이 비밀을 누설한 경우, 사용자가 참고인에게 비밀유지 서약서를 징구하는 등 비밀을 누설하지 않도록 책임을 하지 않은...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"차별·괴롭힘"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp16832",
+"title": "특별연장근로 건강검진 사전 서면 통보의 구체적인 방법",
+"date": "2023-06-28",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16832&ofiClsCd=350101",
+"summary": "건강검진 사전 서면 통보는 개별 근로자에게 하여야 하는지, 서면통보는 반드시 종이서류만 가능한지",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"근로시간"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp16440",
+"title": "주휴 미보장 근로계약의 효력 여부",
+"date": "2023-06-19",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16440&ofiClsCd=350101",
+"summary": "당사자 간 합의하여 주휴수당을 지급하지 않기로 약정한 근로계약의효력 여부",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp18554",
+"title": "4인 이하 사업장의 연차휴가 적용 여부 등",
+"date": "2023-06-16",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=18554&ofiClsCd=350101",
+"summary": "4인 이하 사업장에 연차유급휴가 조항을 적용할 수 있는지상시 근로자 수 산정 시 해당 사업장에 근무하는 가족이 포함되는지",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"휴가·육아"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp18546",
+"title": "소송 관련자가 법원에 참고인으로 출석하는 경우 공의 직무에 해당하는지",
+"date": "2023-06-16",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=18546&ofiClsCd=350101",
+"summary": "노동위원회 구제신청 당사자였던 근로자가 당해 구제신청과 관련한행정소송 과정에서 법원에 참고인 자격으로 출석하는 것이 「근로기준법」 제10조에서 규정하는 공의 직무에...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"해고·징계"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp18492",
+"title": "아이돌보미의 근로자성 여부 등",
+"date": "2023-06-08",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=18492&ofiClsCd=350101",
+"summary": "아이돌봄지원사업에 종사하는 아이돌보미에 대해 ‘근로자성을 부정할 수 없다’는 질의회신(근로개선정책과-3596)이 현재도 유효한지아이돌보미가 「근로기준법」상 근로자에...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp16604",
+"title": "계절학기 강사료의 임금성 여부",
+"date": "2023-05-22",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16604&ofiClsCd=350101",
+"summary": "교원이 정규 강의가 아닌 방학 기간 중 계절학기 강의를 자유롭게개설, 수강 신청을 받아 진행하는 경우 계절학기 강사료를 임금으로 볼 수 있는지",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp18400",
+"title": "교대제 사업장의 공휴일의 유급휴일 적용",
+"date": "2023-05-08",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=18400&ofiClsCd=350101",
+"summary": "교대제 사업장으로 근무편성에 따라 소정근로일이 정해지는 경우의공휴일의 유급휴일을 적용함에 있어서 연간 공휴일수에서 일요일과겹치는 공휴일수 만큼 제외하고 부여하는 것이...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"근로시간",
+"휴가·육아"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp16512",
+"title": "계약 자동해지 조항에 따라 퇴직처리할 때에도 해고예고가 필요한지",
+"date": "2023-04-13",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16512&ofiClsCd=350101",
+"summary": "근로계약을 체결하면서 “도급계약 해지 시 근로계약이 자동 해지된다.”라고 정하고, 실제 도급계약이 해지되었을 때 「근로기준법」제26조 규정이 적용되는지",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"해고·징계",
+"퇴직·연금",
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp17122",
+"title": "위탁사업 예산 지침을 근거로 취업규칙과 다르게 근로조건을 설정할수 있는지",
+"date": "2023-04-07",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=17122&ofiClsCd=350101",
+"summary": "신규 위탁사업 수행을 위하여 새롭게 채용하고자 하는 근로자에 대하여 그 위탁 사업의 예산편성 및 집행에 관한 지침(이하 ‘예산 지침’이라 함)을 근거로 취업 규칙에서 정하는...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp16928",
+"title": "위원선거인이 선출하는 노사협의회 근로자위원을 근로자대표로 볼수 있는지",
+"date": "2023-04-07",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16928&ofiClsCd=350101",
+"summary": "위원선거인이 선출하는 노사협의회 근로자위원을 「근로기준법」상근로자대표로 볼 수 있는지",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"노사관계"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp18552",
+"title": "실무전형 기간 중 「근로기준법」 적용 여부",
+"date": "2023-04-06",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=18552&ofiClsCd=350101",
+"summary": "기업이 채용절차를 진행하면서 그 채용절차에 실무전형과정을 두고있는데, 이와 같은 실무전형 기간에 그 채용절차에 참여하고 있는자가 현실적으로 근로를 제공한 경우...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp16654",
+"title": "연차유급휴가를 이월한 경우, 평균임금 산입방법",
+"date": "2023-03-28",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16654&ofiClsCd=350101",
+"summary": "1년 미만의 근로에 대하여 발생하는 연차유급휴가를 취업규칙 등에따라 이월 하여 사용할 수 있도록 하는 경우 평균임금 산입방법",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"임금",
+"휴가·육아"
+],
+"cat": "interp",
+"src": "interpretation"
+}
+]
+}
