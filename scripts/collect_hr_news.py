@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -19,6 +20,7 @@ from email.utils import parsedate_to_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'hr-news.json')
+KO = os.path.join(ROOT, 'data', 'hr-news-ko.json')  # 해외 자료 번역 {원문: 한국어}. 한 번 번역한 문장은 다시 요청하지 않음
 KST = dt.timezone(dt.timedelta(hours=9))
 UA = 'Mozilla/5.0 (compatible; hrtodo-news/1.0)'
 KEEP_PER_SOURCE = 60
@@ -209,21 +211,29 @@ def src_interpretation():
     return out
 
 
+# 저작권 점검(2026-12-28). 출처를 더할 때는 이용약관·RSS 조건을 먼저 확인할 것
+# - 법령·고시·훈령·판결·노동위 판정: 저작권법 제7조(보호받지 못하는 저작물). 법령정보센터는 자유이용 안내
+# - 고용노동부 게시물: 공공누리 표시가 없으면 사전 협의 대상이라 제목과 링크만
+# - 영국 OGL v3.0, EU CC BY 4.0(출처·번역 표시), 미국 연방관보 1 CFR 2.6(재배포 제한 없음)
+# - 미국 EEOC: 별도 이용 조건을 찾지 못해 제목과 링크만
+# - 제외: 언론사 RSS(개인 구독만 허용), 일본 후생노동성 RSS(재배포·홈페이지 작성 거절)
 # ── 해외 ─────────────────────────────────────────────
 
-def world(url, idp, country, badge, need_topic=True, drop=None):
+def world(url, idp, country, badge, title_only=False):
     out = []
     for t, l, d, s in feed(url):
-        if not l.startswith('https://') or (drop and re.search(drop, t, re.I)):
+        if not l.startswith('https://'):
             continue
         it = item(idp + re.sub(r'^https://[^/]+/', '', l)[-120:], t, d, l, s, badge=badge, country=country)
-        if it['topics'] or not need_topic:
+        if title_only:  # 주제 분류에만 쓰고 요약은 저장하지 않음
+            it['summary'] = ''
+        if it['topics']:
             out.append(it)
     return out
 
 
 def src_us_eeoc():
-    return world('https://www.eeoc.gov/rss.xml', 'eeoc:', 'US', 'EEOC')
+    return world('https://www.eeoc.gov/rss.xml', 'eeoc:', 'US', 'EEOC', title_only=True)
 
 
 def src_us_rules():
@@ -234,10 +244,6 @@ def src_us_rules():
 def src_uk():
     return world('https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=department-for-business-and-trade'
                  '&keywords=employment+rights', 'uk:', 'UK', 'GOV.UK')
-
-
-def src_jp():
-    return world('https://www.mhlw.go.jp/stf/news.rdf', 'jp:', 'JP', '후생노동성', drop='採用情報|募集情報|予算|補助金|公募|機構・定員|入札')
 
 
 def src_eu():
@@ -256,9 +262,78 @@ SOURCES = [
     ('us_eeoc', 'world', '미국 EEOC', 'https://www.eeoc.gov/newsroom', src_us_eeoc),
     ('us_rules', 'world', '미국 연방관보(노동부)', 'https://www.federalregister.gov/agencies/labor-department', src_us_rules),
     ('uk', 'world', '영국 기업통상부', 'https://www.gov.uk/search/news-and-communications', src_uk),
-    ('jp', 'world', '일본 후생노동성', 'https://www.mhlw.go.jp/stf/new-info/index.html', src_jp),
     ('eu', 'world', 'EU 고용총국', 'https://employment-social-affairs.ec.europa.eu/news_en', src_eu),
 ]
+
+
+# ── 해외 자료 한국어 번역 ─────────────────────────────
+
+class QuotaExceeded(Exception):
+    pass
+
+
+def translate(text, lang):
+    """무료 공개 번역 API(MyMemory, 하루 약 5,000자). 공개 자료의 제목·요약만 보냄."""
+    q = text.encode()[:490].decode('utf-8', 'ignore')  # 요청 한 번에 500바이트까지
+    try:
+        d = json.loads(fetch('https://api.mymemory.translated.net/get?' + urllib.parse.urlencode({'q': q, 'langpair': lang + '|ko'})))
+    except urllib.error.HTTPError as e:
+        raise QuotaExceeded() if e.code == 429 else e
+    ko = clean((d.get('responseData') or {}).get('translatedText') or '')
+    if str(d.get('responseStatus')) == '429' or 'MYMEMORY WARNING' in ko.upper():
+        raise QuotaExceeded()
+    return ko if str(d.get('responseStatus')) == '200' and re.search('[가-힣]', ko) else ''
+
+
+def polish(text, ko):
+    """자주 나오는 오역 바로잡기 (저장된 번역에도 매번 적용)."""
+    # 'A to Pay $N in ... Lawsuit'는 대부분 합의·동의명령인데 '판결'로 번역됨
+    if re.search(r'\bto pay\b', text, re.I) and not re.search(r'jury|verdict|judge?ment|court|ruling', text, re.I):
+        ko = re.sub(r'(?:배상|지급|지불)\s?판결', '지급', ko)
+    ko = re.sub(r'미국 (?:연방 )?고용[가-힣 ]{2,12}위원회(?=\(EEOC)', '미국 고용평등기회위원회', ko)
+    return ko.replace('후생노동부', '후생노동성')
+
+
+def add_korean(items):
+    try:
+        with open(KO, encoding='utf-8') as f:
+            memo = json.load(f)
+    except (OSError, ValueError):
+        memo = {}
+    foreign = [i for i in items if i['country'] != 'KR']
+    # 제목을 모두 끝낸 뒤 요약 — 하루 한도를 넘으면 남은 것은 다음 날 이어서
+    todo = [(i[k], 'en') for k in ('title', 'summary') for i in foreign if i[k]]
+    pending = [t for t in dict.fromkeys(todo) if t[0] not in memo]
+    deadline = time.monotonic() + 60  # 번역이 느려도 수집 전체가 늦어지지 않게
+    new, stop = 0, ''
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for n in range(0, len(pending), 4):
+            if stop or time.monotonic() > deadline:
+                stop = stop or '시간 초과'
+                break
+            chunk = pending[n:n + 4]
+            for (text, _), job in zip(chunk, [ex.submit(translate, *t) for t in chunk]):
+                try:
+                    ko = job.result()
+                    if ko:
+                        memo[text] = ko
+                        new += 1
+                except QuotaExceeded:
+                    stop = '하루 한도 도달'
+                except Exception as e:
+                    stop = '오류 ' + type(e).__name__
+    if stop:
+        print('번역 중단(%s) — 나머지는 다음 실행 때 이어서 번역' % stop)
+    for i in foreign:
+        for k in ('title', 'summary'):
+            i.pop(k + 'Ko', None)
+            if memo.get(i[k]):
+                i[k + 'Ko'] = polish(i[k], memo[i[k]])
+    used = {t for t, _ in todo}
+    with open(KO, 'w', encoding='utf-8') as f:
+        json.dump({t: k for t, k in memo.items() if t in used}, f, ensure_ascii=False, indent=0, sort_keys=True)
+        f.write('\n')
+    print('해외 번역: 새로 %d / 제목 %d/%d건 완료' % (new, sum('titleKo' in i for i in foreign), len(foreign)))
 
 
 def run(source):
@@ -304,6 +379,7 @@ def main():
         return 1
     items.sort(key=lambda i: (i['date'], i['id']), reverse=True)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    add_korean(items)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(dict(updatedAt=dt.datetime.now(KST).isoformat(timespec='minutes'), sources=sources, items=items),
                   f, ensure_ascii=False, indent=0)
