@@ -1819,6 +1819,7 @@
   .hn-view:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   a.hn-chip,a.hn-more{text-decoration:none;} .hn-press-body{padding:12px 16px 14px;}
   .hn-press-body p{font-size:12.5px;color:var(--gray-500);margin:0 0 10px;} .hn-press-body .hn-chips{margin:0;flex-wrap:wrap;overflow:visible;}
+  #hnPress .hn-toolbar .hn-views{margin:0;}
   .hn-press-sites{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--gray-600);}
   .hn-orig{font-size:12px;color:var(--gray-400);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .hn-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px;font-size:11.5px;color:var(--gray-500);}
@@ -12679,11 +12680,24 @@ function hnFiltered(skipCat) {
 }
 
 function hnNewsUrl(q, google) {
-  return google ? `https://news.google.com/search?hl=ko&gl=KR&ceid=KR:ko&q=${encodeURIComponent(q + ' when:7d')}` : `https://search.naver.com/search.naver?where=news&sort=1&query=${encodeURIComponent(q)}`;
+  return google ? `https://news.google.com/search?hl=ko&gl=KR&ceid=KR:ko&q=${encodeURIComponent(q + (/ OR /.test(q) ? ' when:7d' : ' when:30d'))}` : `https://search.naver.com/search.naver?where=news&sort=1&query=${encodeURIComponent(q)}`;
 }
-function hnSearchPress(google) {
-  const q = document.getElementById('hnPressQ').value.trim();
-  if (q) window.open(hnNewsUrl(q, google), '_blank', 'noopener'); else document.getElementById('hnPressQ').focus();
+// 검색어 버튼과 직접 입력을 네이버·구글 중 어디로 열지 (이 브라우저에 기억)
+let hnGoogle = localStorage.getItem('hr_news_engine') === 'google';
+function hnSetEngine(google) {
+  hnGoogle = google;
+  try { localStorage.setItem('hr_news_engine', google ? 'google' : 'naver'); } catch {}
+  document.querySelectorAll('#hnPress [data-engine]').forEach(b => {
+    const on = (b.dataset.engine === 'google') === google;
+    b.classList.toggle('active', on); b.setAttribute('aria-pressed', on);
+  });
+  document.querySelectorAll('#hnPress [data-word]').forEach(a => { a.href = hnNewsUrl(a.dataset.word, google); });
+}
+function hnSearchPress() {
+  const el = document.getElementById('hnPressQ'), q = el.value.trim();
+  if (q) return window.open(hnNewsUrl(q, hnGoogle), '_blank', 'noopener');
+  showToast('검색어를 입력해 주세요.', 'error');
+  el.focus();
 }
 function hnSetView(press) {
   [['hnViewOfficial', !press], ['hnViewPress', press]].forEach(([id, on]) => {
@@ -12695,14 +12709,15 @@ function hnSetView(press) {
   ['hnCount', 'hnUpdated', 'hnWarn'].forEach(id => document.getElementById(id).style.display = press ? 'none' : '');
   if (box.innerHTML) return;
   const link = (u, t) => `<a class="hn-chip" href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
-  box.innerHTML = `<form class="hn-toolbar" onsubmit="event.preventDefault();hnSearchPress(false)">
+  box.innerHTML = `<form class="hn-toolbar" onsubmit="event.preventDefault();hnSearchPress()">
+      <div class="hn-views" role="group" aria-label="뉴스를 열 곳"><button type="button" class="hn-view" data-engine="naver" onclick="hnSetEngine(false)">네이버 뉴스</button><button type="button" class="hn-view" data-engine="google" onclick="hnSetEngine(true)">구글 뉴스</button></div>
       <input type="search" class="form-input hn-search" id="hnPressQ" aria-label="뉴스 검색어" placeholder="검색어 직접 입력">
-      <button class="btn btn-sm btn-primary" type="submit">네이버 뉴스에서 찾기</button>
-      <button class="btn btn-sm" type="button" onclick="hnSearchPress(true)">구글 뉴스에서 찾기</button></form>
-    <div class="hn-board">${HN_PRESS.map(([name, desc, words]) => `<section class="hn-card"><div class="hn-card-head"><span>${name}</span><a class="hn-more" href="${hnNewsUrl(words.map(w => '"' + w + '"').join(' OR '), true)}" target="_blank" rel="noopener noreferrer">최근 1주 모아 보기</a></div>
-      <div class="hn-press-body"><p>${desc}</p><div class="hn-chips">${words.map(w => link(hnNewsUrl(w), w)).join('')}</div></div></section>`).join('')}</div>
+      <button class="btn btn-sm btn-primary" type="submit">찾기</button></form>
+    <div class="hn-board">${HN_PRESS.map(([name, desc, words]) => `<section class="hn-card"><div class="hn-card-head"><span>${name}</span><a class="hn-more" href="${hnNewsUrl(words.map(w => '"' + w + '"').join(' OR '), true)}" target="_blank" rel="noopener noreferrer" title="이 주제의 검색어를 모두 묶어 구글 뉴스에서 찾습니다">구글에서 1주 모아 보기</a></div>
+      <div class="hn-press-body"><p>${desc}</p><div class="hn-chips">${words.map(w => link(hnNewsUrl(w), w).replace('<a ', `<a data-word="${w}" `)).join('')}</div></div></section>`).join('')}</div>
     <div class="hn-press-sites"><span>노동 전문지 바로가기</span>${HN_PRESS_SITES.map(([n, u]) => link(u, n)).join('')}</div>
-    <div class="hn-foot">검색어를 누르면 네이버 뉴스가 최신순으로 새 창에 열립니다. 기사 저작권을 지키기 위해 이 페이지는 기사 제목이나 본문을 수집하거나 저장하지 않습니다. 기사를 복사하거나 캡처해 사내에 공유하려면 언론사 허락이나 뉴스저작권 이용 계약이 필요합니다.</div>`;
+    <div class="hn-foot">검색어를 누르면 위에서 고른 곳(네이버 최신순 또는 구글 최근 1개월)이 새 창에 열립니다. 기사 저작권을 지키기 위해 이 페이지는 기사 제목이나 본문을 수집하거나 저장하지 않습니다. 기사를 복사하거나 캡처해 사내에 공유하려면 언론사 허락이나 뉴스저작권 이용 계약이 필요합니다.</div>`;
+  hnSetEngine(hnGoogle);
 }
 function hnSetCat(c)   { hnState.cat = hnState.cat === c ? '' : c; hnState.limit = 40; renderHrNews(); }
 function hnSetTopic(t) { hnState.topic = hnState.topic === t ? '' : t; hnState.limit = 40; renderHrNews(); }
