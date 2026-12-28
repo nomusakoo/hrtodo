@@ -1822,6 +1822,57 @@
     .duty-add-inner{flex-direction:column;}
     .duty-add-inner .duty-edit-input{flex:none;width:100%;}
   }
+  /* HR NEWS (인사노무 정보) */
+  .hn-meta{font-size:12px;color:var(--gray-500);}
+  .hn-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+  .hn-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;font-family:var(--font);color:var(--gray-700);transition:border-color .15s,box-shadow .15s;}
+  .hn-tile:hover{border-color:var(--accent-light);box-shadow:var(--shadow-sm);}
+  .hn-tile.active{border-color:var(--accent);background:var(--accent-bg);box-shadow:inset 0 0 0 1px var(--accent);}
+  .hn-tile-name{font-size:12.5px;font-weight:500;}
+  .hn-tile-num{font-size:20px;font-weight:600;line-height:1.3;color:var(--primary);}
+  .hn-tile-sub{font-size:11.5px;color:var(--gray-500);}
+  .hn-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .hn-toolbar .form-input{width:auto;padding:7px 12px;font-size:13px;}
+  .hn-toolbar .hn-search{width:240px;}
+  .hn-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+  .hn-chip{padding:4px 12px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:12.5px;font-family:var(--font);color:var(--gray-600);cursor:pointer;white-space:nowrap;}
+  .hn-chip:hover{border-color:var(--accent-light);}
+  .hn-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .hn-tile:focus-visible,.hn-chip:focus-visible,.hn-act:focus-visible,.hn-title:focus-visible,.hn-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .hn-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;}
+  .hn-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+  .hn-card-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;font-weight:600;color:var(--primary);}
+  .hn-more{border:none;background:none;color:var(--accent);font-size:12.5px;font-family:var(--font);cursor:pointer;padding:2px 4px;border-radius:4px;}
+  .hn-item{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid var(--gray-100);}
+  .hn-item:last-child{border-bottom:none;}
+  .hn-item:hover{background:var(--gray-50);}
+  .hn-body{flex:1;min-width:0;}
+  .hn-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--gray-500);margin-bottom:3px;}
+  .hn-badge{padding:1px 7px;border-radius:4px;background:var(--gray-100);color:var(--gray-600);font-weight:500;}
+  .hn-badge.law{background:var(--accent-bg);color:var(--accent);}
+  .hn-badge.new{background:var(--danger-bg);color:var(--danger);}
+  .hn-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13.5px;font-weight:500;line-height:1.5;color:var(--gray-800);text-decoration:none;word-break:keep-all;overflow-wrap:anywhere;}
+  .hn-title:hover{color:var(--accent);text-decoration:underline;}
+  .hn-item.read .hn-title{color:var(--gray-500);font-weight:400;}
+  .hn-sum{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12.5px;color:var(--gray-500);margin-top:3px;line-height:1.5;overflow-wrap:anywhere;}
+  .hn-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px;font-size:11.5px;color:var(--gray-500);}
+  .hn-tags a{color:var(--accent);text-decoration:none;}
+  .hn-tags a:hover{text-decoration:underline;}
+  .hn-acts{display:flex;flex-direction:column;gap:4px;flex-shrink:0;}
+  .hn-act{width:30px;height:30px;border:1px solid transparent;border-radius:6px;background:none;cursor:pointer;font-size:15px;line-height:1;color:var(--gray-400);font-family:var(--font);}
+  .hn-act:hover{background:#fff;border-color:var(--border);color:var(--gray-700);}
+  .hn-act.on{color:#d97706;}
+  .hn-warn{padding:9px 14px;margin-bottom:12px;border-radius:var(--radius);background:var(--warning-bg);color:var(--warning);font-size:12.5px;}
+  .hn-foot{margin-top:16px;font-size:12px;color:var(--gray-500);line-height:1.8;}
+  .hn-foot a{color:var(--accent);}
+  @media(max-width:1200px){.hn-tiles{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  @media(max-width:900px){
+    .hn-board{grid-template-columns:minmax(0,1fr);}
+    .hn-tile{padding:9px 11px;} .hn-tile-num{font-size:17px;}
+    .hn-toolbar .hn-search{width:100%;} .hn-toolbar select.form-input{flex:1;min-width:0;}
+    .hn-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;}
+    .hn-item{flex-direction:column;gap:2px;} .hn-acts{flex-direction:row;margin-left:-8px;} .hn-act{width:36px;height:36px;}
+  }
 </style>
 </head>
 <body>
@@ -2236,6 +2287,29 @@
       <div class="duty-table-wrap"><table class="duty-table" id="dutyTable"></table></div>
       </div>
     </div><!-- /view-duty -->
+
+    <!-- HR NEWS TAB (인사노무 정보) -->
+    <div id="view-hrnews" style="display:none">
+      <div class="page-header">
+        <div class="page-title">인사노무 정보<span id="hnCount"></span></div>
+        <div class="hn-meta" id="hnUpdated"></div>
+      </div>
+      <div id="hnWarn"></div>
+      <div class="hn-tiles" id="hnTiles"></div>
+      <div class="hn-toolbar">
+        <input type="search" class="form-input hn-search" id="hnSearch" aria-label="인사노무 정보 검색" placeholder="제목·요지·사건번호 검색" oninput="hnState.q=this.value;renderHrNewsList()">
+        <select class="form-input" id="hnPeriod" aria-label="기간" onchange="hnState.days=+this.value;renderHrNews()">
+          <option value="0">전체 기간</option><option value="7">최근 1주</option><option value="30">최근 1개월</option><option value="90">최근 3개월</option><option value="365">최근 1년</option>
+        </select>
+        <select class="form-input" id="hnCountry" aria-label="국가" onchange="hnState.country=this.value;renderHrNews()">
+          <option value="">모든 국가</option><option value="KR">한국</option><option value="US">미국</option><option value="JP">일본</option><option value="UK">영국</option><option value="EU">EU</option>
+        </select>
+        <button class="btn btn-sm" id="hnSavedBtn" onclick="hnState.saved=!hnState.saved;renderHrNews()">☆ 저장한 것만</button>
+      </div>
+      <div class="hn-chips" id="hnChips"></div>
+      <div id="hnList"></div>
+      <div class="hn-foot" id="hnFoot"></div>
+    </div><!-- /view-hrnews -->
 
     <!-- EXEC DASHBOARD TAB (임원 대시보드) -->
     <div id="view-exec" style="display:none">
@@ -3186,6 +3260,7 @@ const TAB_META = [
   { id:'policy',    label:'제도',          icon:'📚' },
   { id:'network',   label:'상호작용',      icon:'🕸', defaultHidden:true }, // 기본 숨김 — 설정 > 탭 표시에서 켤 수 있음
   { id:'duty',      label:'업무분장',      icon:'🧩' },
+  { id:'hrnews',    label:'인사노무 정보', icon:'📰' },
 ];
 const TAB_ORDER_KEY = 'hr_tab_order_v1';
 const TAB_HIDE_MIGRATION_KEY = 'hr_tab_hide_network_v1';
@@ -3672,7 +3747,8 @@ function renderTabBar() {
     memo:      '🗒 메모',
     policy:    '📚 제도',
     network:   '🕸 상호작용',
-    duty:      '🧩 업무분장'
+    duty:      '🧩 업무분장',
+    hrnews:    '📰 인사노무 정보'
   };
   bar.innerHTML = visible.map(t => {
     const m = TAB_META.find(x => x.id === t.id);
@@ -3706,8 +3782,8 @@ function renderMobileNav() {
   const nav = document.getElementById('mobileNavBtns');
   if (!nav) return;
   const visible = tabConfig.filter(t => t.visible);
-  const icons  = {tasks:'📋',dashboard:'📅',weekly:'🗓',exec:'💼',memo:'🗒',policy:'📚',network:'🕸',duty:'🧩'};
-  const labels = {tasks:'할 일',dashboard:'대시보드',weekly:'주간',exec:'임원',memo:'메모',policy:'제도',network:'상호작용',duty:'업무분장'};
+  const icons  = {tasks:'📋',dashboard:'📅',weekly:'🗓',exec:'💼',memo:'🗒',policy:'📚',network:'🕸',duty:'🧩',hrnews:'📰'};
+  const labels = {tasks:'할 일',dashboard:'대시보드',weekly:'주간',exec:'임원',memo:'메모',policy:'제도',network:'상호작용',duty:'업무분장',hrnews:'노무정보'};
   nav.innerHTML = visible.map(t =>
     `<button class="mobile-nav-btn" id="mnav-${t.id}" onclick="switchTab('${t.id}')">
       <span class="nav-icon">${icons[t.id]||'■'}</span>${labels[t.id]||t.id}
@@ -3778,6 +3854,7 @@ function switchTab(tab, animate = true) {
   if (tab === 'policy')    renderPolicyTab();
   if (tab === 'network')   renderInteractionTab();
   if (tab === 'duty')      renderDutyTab();
+  if (tab === 'hrnews')    renderHrNewsTab();
   if (tab === 'tasks') {
     renderTable(true);
     setTimeout(scrollTasksToToday, 70);
@@ -4574,7 +4651,7 @@ function renderTabOrderList() {
   _renderTabOrderList();
 }
 function _renderTabOrderList() {
-  const icons = {tasks:'📋',dashboard:'📅',weekly:'🗓',exec:'💼',memo:'🗒',policy:'📚',network:'🕸',duty:'🧩'};
+  const icons = {tasks:'📋',dashboard:'📅',weekly:'🗓',exec:'💼',memo:'🗒',policy:'📚',network:'🕸',duty:'🧩',hrnews:'📰'};
   document.getElementById('tabOrderList').innerHTML = tempTabConfig.map((t,i) => {
     const m = TAB_META.find(x => x.id === t.id);
     if (!m) return '';
@@ -12269,6 +12346,168 @@ function rerenderCurrentView() {
   renderRoutinePanel();
   updateCounts();
 }
+
+// ══════════════════════════════════════════════
+//  인사노무 정보 (HR NEWS)
+//  자료는 .github/workflows/hr-news.yml 이 매일 모아 data/hr-news.json 에 저장한 것을 읽기만 함
+// ══════════════════════════════════════════════
+const HN_CATS = [
+  { id:'law',    name:'법개정·예고',  icon:'⚖' },
+  { id:'case',   name:'판례',         icon:'🏛' },
+  { id:'nlrc',   name:'노동위 판정',  icon:'📋' },
+  { id:'interp', name:'행정해석',     icon:'💬' },
+  { id:'news',   name:'노동부 보도',  icon:'📢' },
+  { id:'world',  name:'해외',         icon:'🌏' },
+];
+const HN_TOPICS = ['임금','근로시간','휴가·육아','해고·징계','노사관계','산재·안전','퇴직·연금','차별·괴롭힘','채용·고용형태'];
+const HN_COUNTRY = { KR:'한국', US:'미국', JP:'일본', UK:'영국', EU:'EU' };
+const HN_SAVED_KEY = 'hr_news_saved_v1';   // 저장한 자료는 통째로 보관(목록에서 밀려나도 남도록)
+const HN_READ_KEY  = 'hr_news_read_v1';
+const hnState = { cat:'', topic:'', q:'', days:0, country:'', saved:false, limit:40 };
+let hnData = null, hnLoadedAt = 0, hnLoading = false;
+
+function hnStore(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } }
+function hnPut(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { showToast('이 브라우저에 저장하지 못했습니다.', 'error'); } }
+function hnDaysAgo(d) { return -getDdayDiff(d); }
+
+async function loadHrNews() {
+  if (hnLoading) return;
+  hnLoading = true;
+  try {
+    const res = await fetch('data/hr-news.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    hnData = await res.json();
+    hnLoadedAt = Date.now();
+  } catch (e) {
+    console.warn('[hrnews] 불러오기 실패:', e);
+    if (!hnData) document.getElementById('hnList').innerHTML =
+      '<div class="empty-state"><span class="empty-icon">📰</span><p>자료를 불러오지 못했습니다.</p><button class="btn btn-sm" style="margin-top:12px" onclick="renderHrNewsTab()">다시 시도</button></div>';
+  } finally { hnLoading = false; }
+}
+
+async function renderHrNewsTab() {
+  if (hnData) renderHrNews();
+  if (!hnData || Date.now() - hnLoadedAt > 30 * 60 * 1000) {
+    if (!hnData) document.getElementById('hnList').innerHTML = '<div class="empty-state"><p>불러오는 중…</p></div>';
+    await loadHrNews();
+    if (hnData) renderHrNews();
+  }
+}
+
+// skipCat: 분류 타일의 건수는 '분류'만 빼고 나머지 조건을 적용해서 셈
+function hnFiltered(skipCat) {
+  const saved = hnStore(HN_SAVED_KEY, {});
+  const q = hnState.q.trim().toLowerCase();
+  const src = hnState.saved ? Object.values(saved).sort((a, b) => b.date.localeCompare(a.date)) : hnData.items;
+  return src.filter(i =>
+    (skipCat || !hnState.cat || i.cat === hnState.cat) &&
+    (!hnState.topic || i.topics.includes(hnState.topic)) &&
+    (!hnState.country || i.country === hnState.country) &&
+    (!hnState.days || hnDaysAgo(i.date) <= hnState.days) &&
+    (!q || [i.title, i.summary, i.ref, i.badge].join(' ').toLowerCase().includes(q)));
+}
+
+function hnSetCat(c)   { hnState.cat = hnState.cat === c ? '' : c; hnState.limit = 40; renderHrNews(); }
+function hnSetTopic(t) { hnState.topic = hnState.topic === t ? '' : t; hnState.limit = 40; renderHrNews(); }
+
+function renderHrNews() {
+  if (!hnData) return;
+  const all = hnFiltered(true);
+  document.getElementById('hnTiles').innerHTML = HN_CATS.map(c => {
+    const list = all.filter(i => i.cat === c.id);
+    const wk = list.filter(i => hnDaysAgo(i.date) <= 7).length;
+    return `<button class="hn-tile${hnState.cat === c.id ? ' active' : ''}" aria-pressed="${hnState.cat === c.id}" onclick="hnSetCat('${c.id}')">
+      <span class="hn-tile-name">${c.icon} ${c.name}</span><span class="hn-tile-num">${list.length}</span>
+      <span class="hn-tile-sub">${wk ? `최근 1주 ${wk}건` : list.length ? `최신 ${list[0].date.slice(2).replace(/-/g, '.')}` : '자료 없음'}</span></button>`;
+  }).join('');
+  document.getElementById('hnChips').innerHTML = ['', ...HN_TOPICS].map(t =>
+    `<button class="hn-chip${hnState.topic === t ? ' active' : ''}" aria-pressed="${hnState.topic === t}" onclick="hnSetTopic('${t}')">${t || '전체 주제'}</button>`).join('');
+  const sb = document.getElementById('hnSavedBtn');
+  sb.textContent = hnState.saved ? '★ 저장한 것만 보는 중' : '☆ 저장한 것만';
+  sb.classList.toggle('btn-primary', hnState.saved);
+
+  const up = String(hnData.updatedAt || '');
+  document.getElementById('hnUpdated').textContent = up ? `${up.slice(0, 10).replace(/-/g, '.')} ${up.slice(11, 16)} 갱신` : '';
+  const bad = (hnData.sources || []).filter(s => !s.ok);
+  const stale = up && hnDaysAgo(up.slice(0, 10)) > 3;
+  document.getElementById('hnWarn').innerHTML = (bad.length || stale) ? `<div class="hn-warn">⚠ ${stale ? '자료가 3일 넘게 갱신되지 않았습니다. ' : ''}${bad.length
+    ? '최근 수집에 실패한 출처: ' + bad.map(s => escHtml(s.name) + (s.lastOk ? ` (마지막 성공 ${escHtml(s.lastOk)})` : '')).join(', ') : ''}</div>` : '';
+  document.getElementById('hnFoot').innerHTML = '공개 자료의 제목과 요지를 자동으로 모은 것으로, 모든 법령·판례를 담고 있지는 않습니다. 주제는 단어 기준으로 자동 분류됩니다. 업무에 적용하기 전에 반드시 원문과 시행일을 확인하세요.<br>출처: '
+    + (hnData.sources || []).map(s => `<a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escHtml(s.name)}</a>`).join(' · ');
+  renderHrNewsList();
+}
+
+function renderHrNewsList() {
+  if (!hnData) return;
+  const list = hnFiltered(false);
+  document.getElementById('hnCount').textContent = `${list.length}건`;
+  const box = document.getElementById('hnList');
+  if (!list.length) {
+    box.innerHTML = `<div class="empty-state"><span class="empty-icon">🔍</span><p>${hnState.saved && !Object.keys(hnStore(HN_SAVED_KEY, {})).length ? '아직 저장한 자료가 없습니다. 자료 오른쪽의 ☆를 누르면 여기에 모입니다.' : '조건에 맞는 자료가 없습니다.'}</p></div>`;
+    return;
+  }
+  const saved = hnStore(HN_SAVED_KEY, {}), read = new Set(hnStore(HN_READ_KEY, []));
+  const row = i => hnItemHtml(i, saved, read);
+  // 조건이 없으면 분류별 한눈에 보기, 조건을 고르면 날짜순 목록
+  if (!hnState.cat && !hnState.q.trim() && !hnState.saved) {
+    box.innerHTML = '<div class="hn-board">' + HN_CATS.map(c => {
+      const l = list.filter(i => i.cat === c.id);
+      return l.length ? `<section class="hn-card"><div class="hn-card-head"><span>${c.icon} ${c.name}</span>${l.length > 4 ? `<button class="hn-more" onclick="hnSetCat('${c.id}')">전체 ${l.length}건 보기</button>` : ''}</div>${l.slice(0, 4).map(row).join('')}</section>` : '';
+    }).join('') + '</div>';
+  } else {
+    box.innerHTML = `<div class="hn-card">${list.slice(0, hnState.limit).map(row).join('')}</div>` + (list.length > hnState.limit
+      ? `<div style="text-align:center;margin-top:12px"><button class="btn" onclick="hnState.limit+=40;renderHrNewsList()">더 보기 (${list.length - hnState.limit}건 남음)</button></div>` : '');
+  }
+}
+
+function hnItemHtml(i, saved, read) {
+  const url = /^https:\/\//.test(i.url) ? i.url : '#';
+  // 판례는 사건명('임금' 등)만으로 내용을 알 수 없어 판시사항을 제목으로 보여줌
+  const isCase = i.cat === 'case' && i.summary;
+  const age = hnDaysAgo(i.date), isRead = read.has(i.id);
+  const trans = i.country !== 'KR' ? `<a href="https://translate.google.com/translate?sl=auto&tl=ko&u=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">한국어로 번역해서 보기</a>` : '';
+  return `<div class="hn-item${isRead ? ' read' : ''}" data-hn="${escHtml(i.id)}"><div class="hn-body">
+    <div class="hn-line">${age <= 3 && !isRead ? '<span class="hn-badge new">새 글</span>' : ''}${i.country !== 'KR' ? `<span class="hn-badge">${escHtml(HN_COUNTRY[i.country] || i.country)}</span>` : ''}${i.badge ? `<span class="hn-badge${i.cat === 'law' ? ' law' : ''}">${escHtml(i.badge)}</span>` : ''}<span>${escHtml(i.date.replace(/-/g, '.'))}</span></div>
+    <a class="hn-title" href="${escHtml(url)}" target="_blank" rel="noopener noreferrer" data-act="open">${escHtml(isCase ? i.summary : i.title)}</a>
+    ${isCase ? `<div class="hn-sum">${escHtml(i.title)} · ${escHtml(i.ref)}</div>` : i.summary ? `<div class="hn-sum">${escHtml(i.summary)}</div>` : ''}
+    ${i.topics.length || trans ? `<div class="hn-tags">${i.topics.map(t => `<span>#${escHtml(t)}</span>`).join('')}${trans}</div>` : ''}
+  </div><div class="hn-acts">
+    <button class="hn-act${saved[i.id] ? ' on' : ''}" data-act="save" title="${saved[i.id] ? '저장 취소' : '저장'}" aria-label="${saved[i.id] ? '저장 취소' : '저장'}">${saved[i.id] ? '★' : '☆'}</button>
+    <button class="hn-act" data-act="task" title="할 일로 추가" aria-label="할 일로 추가">＋</button>
+  </div></div>`;
+}
+
+function hnFind(id) { return hnData.items.find(i => i.id === id) || hnStore(HN_SAVED_KEY, {})[id]; }
+function hnMarkRead(id, el) {
+  const read = hnStore(HN_READ_KEY, []);
+  if (!read.includes(id)) hnPut(HN_READ_KEY, [...read, id].slice(-1000));
+  el.classList.add('read');
+  el.querySelector('.hn-badge.new')?.remove();
+}
+// 주제 줄을 옆으로 밀 때 모바일 탭 넘기기가 같이 동작하지 않게 함
+['touchstart', 'touchmove', 'touchend'].forEach(ev => document.getElementById('hnChips').addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+// 외부 자료의 글자를 onclick 안에 넣지 않도록 목록 전체에서 한 번에 처리
+['click', 'auxclick'].forEach(ev => document.getElementById('hnList').addEventListener(ev, e => {
+  const act = e.target.closest('[data-act]'), row = e.target.closest('[data-hn]');
+  if (!act || !row || (ev === 'auxclick' && e.button !== 1)) return;
+  const i = hnFind(row.dataset.hn);
+  if (!i) return;
+  if (act.dataset.act === 'open') hnMarkRead(i.id, row);
+  if (ev !== 'click') return;
+  if (act.dataset.act === 'save') {
+    const saved = hnStore(HN_SAVED_KEY, {});
+    if (saved[i.id]) delete saved[i.id]; else saved[i.id] = i;
+    hnPut(HN_SAVED_KEY, saved);
+    if (hnState.saved) renderHrNews(); else renderHrNewsList();
+  }
+  if (act.dataset.act === 'task') {
+    openAddModal();
+    const name = i.cat === 'case' ? `${i.title} (${i.ref})` : i.title;
+    document.getElementById('f-title').value = '[검토] ' + (name.length > 80 ? name.slice(0, 80) + '…' : name);
+    document.getElementById('f-cat').value = '노무';
+    document.getElementById('f-note').value = i.url;
+  }
+}));
 
 // 탭 복귀/포커스 시 최신 데이터 가져오기 (Realtime 미사용 환경 폴백)
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') remoteRefresh(); });
