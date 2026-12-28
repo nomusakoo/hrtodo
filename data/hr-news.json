@@ -1,5 +1,5 @@
 {
-"updatedAt": "2026-12-28T14:53+09:00",
+"updatedAt": "2026-12-28T15:25+09:00",
 "sources": [
 {
 "key": "revision",
@@ -216,7 +216,7 @@
 "title": "Fresenius Medical Care North America to Pay $190,000 in EEOC Religious Discrimination Lawsuit",
 "date": "2026-12-23",
 "url": "https://www.eeoc.gov/newsroom/fresenius-medical-care-north-america-pay-190000-eeoc-religious-discrimination-lawsuit",
-"summary": "FORREST CITY, Ark. — Bio-Medical Applications of Arkansas, Inc., doing business as Fresenius Medical Care North America, will pay a former employee $190,000 and provide injunctive and other relief to resolve a religious discrimination lawsuit filed by the U.S. Equal Employment Opportunity Commission…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -224,7 +224,8 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "프레제니우스 메디컬 케어 노스 아메리카, EEOC 종교적 차별 소송에서 19만 달러 지급"
 },
 {
 "id": "nlrc15141",
@@ -359,14 +360,16 @@
 "퇴직·연금"
 ],
 "cat": "world",
-"src": "us_rules"
+"src": "us_rules",
+"titleKo": "ERISA에 따른 협회 건강보험",
+"summaryKo": "이 문서는 종업원 퇴직 소득 보장법(ERISA) 제1장의 규정안을 담고 있으며, ERISA 제3조 제5항에 따른 기준을 명확히 하여 고용주들이 함께 모여 '고용주 단체 또는 협회'를 구성하는 시점을 판단하는 기준을 명확히 하고자 합니다."
 },
 {
 "id": "eeoc:newsroom/kenosha-nissan-pay-260000-eeoc-retaliation-lawsuit",
 "title": "Kenosha Nissan to Pay $260,000 in EEOC Retaliation Lawsuit",
 "date": "2026-12-22",
 "url": "https://www.eeoc.gov/newsroom/kenosha-nissan-pay-260000-eeoc-retaliation-lawsuit",
-"summary": "KENOSHA, Wis. — Car dealership Kenosha Nissan will pay $260,000 and provide other relief to settle a lawsuit for unlawful retaliation filed by the U.S. Equal Employment Opportunity Commission (EEOC), the federal agency announced today.",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -374,7 +377,8 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "케노샤 닛산, EEOC 보복 소송에서 26만 달러 지급"
 },
 {
 "id": "news20448",
@@ -396,7 +400,7 @@
 "title": "Eschbach Confirmed as EEOC General Counsel",
 "date": "2026-12-21",
 "url": "https://www.eeoc.gov/newsroom/eschbach-confirmed-eeoc-general-counsel",
-"summary": "WASHINGTON — Catherine Eschbach was confirmed by the U.S. Senate on Dec. 20 as general counsel of the U.S. Equal Employment Opportunity Commission (EEOC) for a four-year term.",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -404,7 +408,8 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "에슈바흐, EEOC 법률 고문으로 확정"
 },
 {
 "id": "mk20261200956",
@@ -427,7 +432,7 @@
 "title": "Proper 21 to Pay $60,000 in EEOC Pregnancy Discrimination Suit",
 "date": "2026-12-18",
 "url": "https://www.eeoc.gov/newsroom/proper-21-pay-60000-eeoc-pregnancy-discrimination-suit",
-"summary": "WASHINGTON — Proper Ventures, LLC and WSRZ Proper, LLC (Proper 21), a restaurant chain operating in Washington, will pay $60,000 to settle a pregnancy discrimination lawsuit filed by the U.S. Equal Employment Opportunity Commission (EEOC), the federal agency announced today.",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -436,7 +441,8 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "Proper 21, EEOC 임신 차별 소송에서 6만 달러 지급"
 },
 {
 "id": "news20434",
@@ -504,7 +510,7 @@
 "title": "Nalco Company, LLC and Ecolab, Inc. to Pay $125,000 in EEOC Disability and Age Discrimination Suit",
 "date": "2026-12-14",
 "url": "https://www.eeoc.gov/newsroom/nalco-company-llc-and-ecolab-inc-pay-125000-eeoc-disability-and-age-discrimination-suit",
-"summary": "NEW ORLEANS — Nalco Company, LLC and Ecolab, Inc. will pay $125,000 and provide other relief to settle a disability and age discrimination lawsuit brought by the U.S. Equal Employment Opportunity Commission (EEOC), the federal agency announced today.",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -512,7 +518,8 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "Nalco Company, LLC 및 Ecolab, Inc., EEOC 장애 및 연령 차별 소송에서 125,000달러 지급"
 },
 {
 "id": "rev20261200533",
@@ -542,7 +549,9 @@
 "채용·고용형태"
 ],
 "cat": "world",
-"src": "us_rules"
+"src": "us_rules",
+"titleKo": "H-2B 비농업 임시 근로자 프로그램의 2027 회계연도 수적 제한을 상향하기 위한 시한부 권한 행사",
+"summaryKo": "국토안보부 장관은 노동부 장관과 협의한 후, 2027 회계연도에 한해 최대 64,716개의 추가 비자를 발급할 수 있는 권한을 행사합니다. 이러한 모든 추가 비자는 다음 요건을 충족하는 미국 기업에만 제공됩니다."
 },
 {
 "id": "fr:2026/12/11/2026-25225/improving-wage-protections-for-the-temporary-and-permanent-employment-of-certain-foreign-nationals",
@@ -558,7 +567,9 @@
 "채용·고용형태"
 ],
 "cat": "world",
-"src": "us_rules"
+"src": "us_rules",
+"titleKo": "미국 내 특정 외국인의 임시 및 정규 고용에 대한 임금 보호 강화",
+"summaryKo": "미국 노동부(Department of Labor, 이하 '노동부' 또는 'DOL')는 미국(U.S.) 고용주가 제공하는 고용 기회에 대한 통상임금을 규율하는 고용훈련청(Employment and Training Administration, 이하 'ETA') 규정을 개정하기 위해 제안규칙안(Notice of Proposed Rulemaking, 이하 'NPRM')에서 제안된 개정안을 채택하는 본 최종규칙을 공표합니다."
 },
 {
 "id": "nlrc15139",
@@ -590,14 +601,16 @@
 "퇴직·연금"
 ],
 "cat": "world",
-"src": "us_rules"
+"src": "us_rules",
+"titleKo": "지정 투자 대안을 선택할 때의 수탁자 의무",
+"summaryKo": "이 문서는 1974년 고용인 퇴직 소득 보장법(ERISA)에 따른 수탁자의 선관의무를 명확히 하고, 이에 대한 안전지대를 제공하는 최종 규정을 담고 있습니다. 이는 가입자가 관리하는 개인 계좌 플랜을 위해 지정된 투자 대안을 선택하는 것과 관련하여..."
 },
 {
 "id": "eeoc:newsroom/viscofan-usa-pay-382500-resolve-federal-race-and-national-origin-discrimination-charges",
 "title": "Viscofan USA to Pay $382,500 to Resolve Federal Race and National Origin Discrimination Charges",
 "date": "2026-12-10",
 "url": "https://www.eeoc.gov/newsroom/viscofan-usa-pay-382500-resolve-federal-race-and-national-origin-discrimination-charges",
-"summary": "CHICAGO — Sausage casing manufacturer Viscofan USA Inc. agreed to pay $382,500 to resolve pending charges of race, national origin, age and disability discrimination filed with the U.S. Equal Employment Opportunity Commission (EEOC), the federal agency announced today.",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -605,7 +618,8 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "비스코판 USA, 연방 인종 및 출신 국가 차별 혐의를 해결하기 위해 382,500달러 지급 예정"
 },
 {
 "id": "eu:news/twenty-years-social-dialogue-europes-steel-sector-2026-12-09_en",
@@ -620,7 +634,9 @@
 "노사관계"
 ],
 "cat": "world",
-"src": "eu"
+"src": "eu",
+"titleKo": "유럽 철강 부문에서 20년간의 사회적 대화",
+"summaryKo": "지난 20년 동안 유럽의 사회적 파트너들은 철강 산업이 중대한 변화를 관리하고, 경쟁력을 유지하며, 근로자와 기업을 위한 공정한 친환경 및 디지털 전환을 보장할 수 있도록 협력해 왔습니다."
 },
 {
 "id": "rule20261200383",
@@ -642,7 +658,7 @@
 "title": "Smithfield Foods to Pay $225,000 to Settle EEOC Age Discrimination Lawsuit",
 "date": "2026-12-08",
 "url": "https://www.eeoc.gov/newsroom/smithfield-foods-pay-225000-settle-eeoc-age-discrimination-lawsuit",
-"summary": "ATLANTA — Smithfield Foods, Inc. and Smithfield Fresh Meats Sales Corporation, a Smithfield, Virginia-based pork processing business, will pay $225,000 and furnish other equitable relief to settle an age discrimination lawsuit filed by the U.S. Equal Employment Opportunity Commission (EEOC), the fed…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -650,14 +666,15 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "스미스필드 푸즈, EEOC 연령 차별 소송을 해결하기 위해 225,000달러 지급하기로 합의"
 },
 {
 "id": "eeoc:newsroom/oreilly-auto-parts-pay-150000-eeoc-disability-discrimination-suit",
 "title": "O’Reilly Auto Parts to Pay $150,000 in EEOC Disability Discrimination Suit",
 "date": "2026-12-08",
 "url": "https://www.eeoc.gov/newsroom/oreilly-auto-parts-pay-150000-eeoc-disability-discrimination-suit",
-"summary": "DETROIT — O’Reilly Auto Enterprises, L.L.C., doing business as O’Reilly Auto Parts, a national auto parts retailer with more than 6,500 stores throughout the United States, Puerto Rico, Mexico and Canada, will pay $150,000 and provide other relief to settle a disability discrimination lawsuit filed…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -665,14 +682,15 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "O'Reilly Auto Parts, EEOC 장애인 차별 소송에서 15만 달러 지급"
 },
 {
 "id": "eeoc:newsroom/eeoc-sues-horseshoe-casino-operator-national-origin-and-race-discrimination",
 "title": "EEOC Sues Horseshoe Casino Operator for National Origin and Race Discrimination",
 "date": "2026-12-08",
 "url": "https://www.eeoc.gov/newsroom/eeoc-sues-horseshoe-casino-operator-national-origin-and-race-discrimination",
-"summary": "INDIANAPOLIS — Centaur Acquisition, LLC violated federal law when it denied non-Asian employees access to certain clients, incentives, and bonus compensation because of their race and national origin, the U.S. Equal Employment Opportunity Commission (EEOC) charged in a lawsuit announced today.",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -680,14 +698,15 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "EEOC, 국적 및 인종 차별 혐의로 Horseshoe 카지노 운영사 고소"
 },
 {
 "id": "eeoc:newsroom/eeoc-rescinds-annual-race-and-sex-reporting-requirements",
 "title": "EEOC Rescinds Annual Race and Sex Reporting Requirements",
 "date": "2026-12-08",
 "url": "https://www.eeoc.gov/newsroom/eeoc-rescinds-annual-race-and-sex-reporting-requirements",
-"summary": "WASHINGTON — The U.S. Equal Employment Opportunity Commission (EEOC) voted today 2-1 to approve a final rule rescinding the requirement for employers and other covered entities to file an annual report with the EEOC summarizing aggregate data on their employees’ race and sex (reports known respectiv…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -695,14 +714,15 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "EEOC가 연례 인종 및 성별 보고 의무를 철회하다"
 },
 {
 "id": "eeoc:newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures",
 "title": "EEOC Approves Final Rule Rescinding Uniform Guidelines on Employee Selection Procedures",
 "date": "2026-12-08",
 "url": "https://www.eeoc.gov/newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures",
-"summary": "WASHINGTON — The U.S. Equal Employment Opportunity Commission (EEOC) today voted 2-1 to approve a final rule rescinding the selection standards contained in the Uniform Guidelines on Employee Selection Procedures (Uniform Guidelines), codified by the EEOC at 29 C.F.R. Part 1607. The Commission will…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -710,7 +730,8 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "EEOC, 직원 선발 절차에 대한 통일 지침을 폐지하는 최종 규칙 승인"
 },
 {
 "id": "nlrc15138",
@@ -732,7 +753,7 @@
 "title": "EEOC Adopts Final Rule to Improve Workplace Discrimination Complaint Process for Federal Employees and Applicants",
 "date": "2026-12-07",
 "url": "https://www.eeoc.gov/newsroom/eeoc-adopts-final-rule-improve-workplace-discrimination-complaint-process-federal",
-"summary": "WASHINGTON — Under Title VII of the Civil Rights Act of 1964 and other federal employment discrimination statutes, the U.S. Equal Employment Opportunity Commission (EEOC) oversees the workplace discrimination complaint process for federal employees and applicants. Today, the EEOC voted 2-1 to approv…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -740,14 +761,15 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "EEOC, 연방 공무원 및 지원자의 직장 내 차별 신고 절차 개선을 위한 최종 규칙 채택"
 },
 {
 "id": "eeoc:newsroom/cemex-pay-100000-eeoc-religious-discrimination-lawsuit-over-skirt-accommodation",
 "title": "Cemex to Pay $100,000 in EEOC Religious Discrimination Lawsuit Over Skirt Accommodation",
 "date": "2026-12-04",
 "url": "https://www.eeoc.gov/newsroom/cemex-pay-100000-eeoc-religious-discrimination-lawsuit-over-skirt-accommodation",
-"summary": "TAMPA, Fla. — Cemex Construction Materials Florida, LLC, a manufacturer and supplier of construction materials throughout Florida, will pay $100,000 and implement policy and training reforms to settle a religious discrimination lawsuit filed by the U.S. Equal Employment Opportunity Commission (EEOC)…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -755,14 +777,15 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "Cemex, 스커트 착용 허용 관련 EEOC 종교적 차별 소송에서 10만 달러 지급"
 },
 {
 "id": "eeoc:newsroom/labcorp-agrees-pay-145500-resolve-eeoc-disability-discrimination-charge",
 "title": "Labcorp Agrees to Pay $145,500 to Resolve EEOC Disability Discrimination Charge",
 "date": "2026-12-03",
 "url": "https://www.eeoc.gov/newsroom/labcorp-agrees-pay-145500-resolve-eeoc-disability-discrimination-charge",
-"summary": "RALEIGH, N.C. — Laboratory Corporation of America Holdings (Labcorp), a global life sciences company headquartered in Burlington, North Carolina, agreed to provide $81,100 to an employee with disabilities and $64,400 for a class settlement fund following a disability discrimination investigation by…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -770,7 +793,8 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "Labcorp, EEOC 장애인 차별 혐의를 해결하기 위해 145,500달러 지급에 합의"
 },
 {
 "id": "rev20261200101",
@@ -800,14 +824,16 @@
 "채용·고용형태"
 ],
 "cat": "world",
-"src": "eu"
+"src": "eu",
+"titleKo": "유럽연합 집행위원회, EU 국가 전역에서 EU 플랫폼 노동 규정이 현실화되도록 촉구",
+"summaryKo": "플랫폼 노동 지침은 디지털 노동 플랫폼을 통해 일하는 사람들의 근로 조건을 개선하고 EU 내 임시직 경제의 지속 가능한 성장을 지원할 것입니다. 오늘은 EU 회원국이 이 지침을 자국 법률에 반영해야 하는 기한입니다."
 },
 {
 "id": "eeoc:newsroom/hospital-housekeeping-systems-pay-150000-settle-eeoc-disability-lawsuit",
 "title": "Hospital Housekeeping Systems to Pay $150,000 to Settle EEOC Disability Lawsuit",
 "date": "2026-12-02",
 "url": "https://www.eeoc.gov/newsroom/hospital-housekeeping-systems-pay-150000-settle-eeoc-disability-lawsuit",
-"summary": "NASHVILLE, Tenn. — Hospital Housing Systems, LLC (HHS), a hospitality support services company, will pay a former employee $150,000 and provide injunctive and other remedial relief to resolve a federal disability discrimination lawsuit brought by the U.S. Equal Employment Opportunity Commission (EEO…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -815,7 +841,8 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "Hospital Housekeeping Systems, EEOC 장애인 차별 소송을 해결하기 위해 15만 달러 지급하기로 합의"
 },
 {
 "id": "rule20261100968",
@@ -867,7 +894,7 @@
 "title": "Boss Man Tacos to Pay $42,000 in EEOC Sexual Harassment Suit",
 "date": "2026-11-25",
 "url": "https://www.eeoc.gov/newsroom/boss-man-tacos-pay-42000-eeoc-sexual-harassment-suit",
-"summary": "INDIANAPOLIS — Bossman Tacos, LLC, which operates Boss Man Tacos in Highland, Indiana, agreed to pay $42,000 and implement significant policy and training reforms to settle a federal sexual harassment lawsuit filed by the U.S. Equal Employment Opportunity Commission (EEOC), the federal agency announ…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -875,7 +902,8 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "보스 맨 타코스, EEOC 성희롱 소송에서 42,000달러 지급"
 },
 {
 "id": "rule20261100818",
@@ -905,14 +933,16 @@
 "노사관계"
 ],
 "cat": "world",
-"src": "eu"
+"src": "eu",
+"titleKo": "2027년 유럽 학기 가을 패키지: 개혁을 추진하고 변화를 관리하기 위한 강력한 사회적 대화를 촉구하는 유럽연합 집행위원회",
+"summaryKo": "강력한 사회적 대화, 단체 교섭 및 정책 수립에 대한 사회적 파트너의 참여는 경쟁력 있고 회복탄력적인 유럽 경제의 핵심입니다. 이것이 2027년 유럽 학기 가을 패키지의 핵심 메시지입니다."
 },
 {
 "id": "eeoc:newsroom/elderwood-pay-450000-settle-eeoc-race-harassment-lawsuit-avoiding-trial",
 "title": "Elderwood to Pay $450,000 to Settle EEOC Race Harassment Lawsuit, Avoiding Trial",
 "date": "2026-11-24",
 "url": "https://www.eeoc.gov/newsroom/elderwood-pay-450000-settle-eeoc-race-harassment-lawsuit-avoiding-trial",
-"summary": "BURLINGTON, Vt. — 98 Starr Farm Road Operating Co., LLC, doing business as Elderwood at Burlington, and Elderwood Administrative Services, LLC will pay $450,000 and provide substantial injunctive relief to settle a race harassment lawsuit brought by the U.S. Equal Employment Opportunity Commission (…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -920,14 +950,15 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "엘더우드, EEOC 인종 차별 괴롭힘 소송을 재판 없이 $450,000에 합의"
 },
 {
 "id": "eeoc:newsroom/eeoc-adopts-management-directive-716-strengthen-equal-employment-opportunity",
 "title": "EEOC Adopts Management Directive 716 to Strengthen Equal Employment Opportunity",
 "date": "2026-11-24",
 "url": "https://www.eeoc.gov/newsroom/eeoc-adopts-management-directive-716-strengthen-equal-employment-opportunity",
-"summary": "WASHINGTON — The U.S. Equal Employment Opportunity Commission (EEOC) adopted Management Directive 716 (MD-716), a modernized directive governing federal agencies’ equal employment opportunity programs. MD-716 supersedes Management Directive 715, issued Oct. 1, 2003, and related instructions and inte…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -935,14 +966,15 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "EEOC, 고용 기회 평등 강화를 위한 관리 지침 716 채택"
 },
 {
 "id": "eeoc:newsroom/nevada-manufacturer-pay-over-250600-resolve-eeoc-sexual-harassment-charges",
 "title": "Nevada Manufacturer to Pay Over $250,600 to Resolve EEOC Sexual Harassment Charges",
 "date": "2026-11-19",
 "url": "https://www.eeoc.gov/newsroom/nevada-manufacturer-pay-over-250600-resolve-eeoc-sexual-harassment-charges",
-"summary": "RENO, Nev. — Tripp Enterprises, a plastics manufacturing company based in Sparks, Nevada, agreed to pay more than $250,600 in compensatory damages and back pay and provide other injunctive relief to resolve sexual harassment claims investigated by the U.S. Equal Employment Opportunity Commission (EE…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -950,7 +982,8 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "네바다주 제조업체가 EEOC 성희롱 혐의를 해결하기 위해 250,600달러 이상을 지불하기로 합의"
 },
 {
 "id": "nlrc15136",
@@ -987,7 +1020,7 @@
 "title": "All Inclusive Collection LLC to Pay $45,000 in EEOC Age Discrimination Charge",
 "date": "2026-11-17",
 "url": "https://www.eeoc.gov/newsroom/all-inclusive-collection-llc-pay-45000-eeoc-age-discrimination-charge",
-"summary": "MIAMI — All Inclusive Collection LLC (AIC), a Miami-based sales and marketing agency for prestigious hotel chains, agreed to conciliate an age discrimination charge filed with the U.S. Equal Employment Opportunity Commission (EEOC), the federal agency announced today.The EEOC’s investigation found r…",
+"summary": "",
 "ref": "",
 "badge": "EEOC",
 "country": "US",
@@ -995,7 +1028,8 @@
 "차별·괴롭힘"
 ],
 "cat": "world",
-"src": "us_eeoc"
+"src": "us_eeoc",
+"titleKo": "All Inclusive Collection LLC, EEOC 연령 차별 혐의로 45,000달러 지급"
 },
 {
 "id": "nlrc15134",
@@ -1058,7 +1092,9 @@
 "임금"
 ],
 "cat": "world",
-"src": "uk"
+"src": "uk",
+"titleKo": "수백 명의 고용주가 근로자에게 불법적으로 저임금을 지급한 혐의로 처벌을 받았습니다.",
+"summaryKo": "영국 전역의 고용주 389명이 수만 명의 근로자에게 최저임금을 지급하지 않은 것으로 지목되었습니다."
 },
 {
 "id": "rev20261000894",
