@@ -24,3 +24,14 @@ openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
 # 비밀번호를 물어보면 BACKUP_PASSPHRASE 값을 입력
 tar -xzf backup.tar.gz   # backup/ 폴더에 테이블별 JSON 파일이 생김
 ```
+
+## 인사노무 정보 (자동 수집)
+
+`.github/workflows/hr-news.yml`이 매일 06:30(KST)에 `scripts/collect_hr_news.py`를 실행해
+공개 자료의 제목·요지·링크를 `data/hr-news.json`에 저장하고, 화면의 '인사노무 정보' 탭이 이 파일을 읽습니다.
+
+- 출처: 고용노동부(제·개정 법령, 입법·행정예고, 훈령·예규·고시, 보도자료), 국가법령정보센터(판례, 부처 해석),
+  중앙노동위원회 주요판정, 미국 EEOC·연방관보, 영국 GOV.UK, EU 집행위
+- 출처 하나가 실패하면 그 출처만 지난 자료를 유지하고, 화면 위쪽에 실패한 출처를 표시합니다.
+- 별도 시크릿은 필요 없습니다. Actions 탭에서 `Run workflow`로 즉시 갱신할 수 있습니다.
+- 저장(☆)과 읽음 표시는 사용하는 브라우저에만 저장됩니다.
