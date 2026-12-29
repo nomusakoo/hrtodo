@@ -1,5 +1,5 @@
 {
-"updatedAt": "2026-12-28T15:31+09:00",
+"updatedAt": "2026-12-29T12:55+09:00",
 "sources": [
 {
 "key": "revision",
@@ -7,7 +7,7 @@
 "name": "고용노동부 제·개정 법령",
 "url": "https://www.moel.go.kr/info/lawinfo/revision/list.do",
 "ok": true,
-"lastOk": "2026-12-28"
+"lastOk": "2026-12-29"
 },
 {
 "key": "lawmaking",
@@ -15,7 +15,7 @@
 "name": "고용노동부 입법·행정예고",
 "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/list.do",
 "ok": true,
-"lastOk": "2026-12-28"
+"lastOk": "2026-12-29"
 },
 {
 "key": "rule",
@@ -23,7 +23,7 @@
 "name": "고용노동부 훈령·예규·고시",
 "url": "https://www.moel.go.kr/info/lawinfo/instruction/list.do",
 "ok": true,
-"lastOk": "2026-12-28"
+"lastOk": "2026-12-29"
 },
 {
 "key": "precedent",
@@ -31,7 +31,7 @@
 "name": "국가법령정보센터 판례",
 "url": "https://www.law.go.kr/LSW/precSc.do?menuId=7&subMenuId=47&tabMenuId=213",
 "ok": true,
-"lastOk": "2026-12-28"
+"lastOk": "2026-12-29"
 },
 {
 "key": "nlrc",
@@ -39,7 +39,7 @@
 "name": "중앙노동위원회 주요판정",
 "url": "https://nlrc.go.kr/nlrc/mainCase/judgment/index.do",
 "ok": true,
-"lastOk": "2026-12-28"
+"lastOk": "2026-12-29"
 },
 {
 "key": "interpretation",
@@ -47,7 +47,7 @@
 "name": "국가법령정보센터 부처 해석",
 "url": "https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=11&subMenuId=817&tabMenuId=829",
 "ok": true,
-"lastOk": "2026-12-28"
+"lastOk": "2026-12-29"
 },
 {
 "key": "moelnews",
@@ -55,7 +55,7 @@
 "name": "고용노동부 보도자료",
 "url": "https://www.moel.go.kr/news/enews/report/enewsList.do",
 "ok": true,
-"lastOk": "2026-12-28"
+"lastOk": "2026-12-29"
 },
 {
 "key": "us_eeoc",
@@ -63,7 +63,7 @@
 "name": "미국 EEOC",
 "url": "https://www.eeoc.gov/newsroom",
 "ok": true,
-"lastOk": "2026-12-28"
+"lastOk": "2026-12-29"
 },
 {
 "key": "us_rules",
@@ -71,7 +71,7 @@
 "name": "미국 연방관보(노동부)",
 "url": "https://www.federalregister.gov/agencies/labor-department",
 "ok": true,
-"lastOk": "2026-12-28"
+"lastOk": "2026-12-29"
 },
 {
 "key": "uk",
@@ -79,7 +79,7 @@
 "name": "영국 기업통상부",
 "url": "https://www.gov.uk/search/news-and-communications",
 "ok": true,
-"lastOk": "2026-12-28"
+"lastOk": "2026-12-29"
 },
 {
 "key": "eu",
@@ -87,10 +87,55 @@
 "name": "EU 고용총국",
 "url": "https://employment-social-affairs.ec.europa.eu/news_en",
 "ok": true,
-"lastOk": "2026-12-28"
+"lastOk": "2026-12-29"
 }
 ],
 "items": [
+{
+"id": "rule20261201443",
+"title": "고용보험료의 지원 대상 및 지원 수준 등에 관한 고시",
+"date": "2026-12-29",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201443",
+"summary": "",
+"ref": "",
+"badge": "고시",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "rule20261201436",
+"title": "중소기업퇴직연금기금제도 지원 등에 관한 고시",
+"date": "2026-12-29",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201436",
+"summary": "",
+"ref": "",
+"badge": "고시",
+"country": "KR",
+"topics": [
+"퇴직·연금"
+],
+"cat": "law",
+"src": "rule"
+},
+{
+"id": "rule20261201363",
+"title": "고용노동부 민원담당공무원 수당지급 규정 개정",
+"date": "2026-12-28",
+"url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201363",
+"summary": "",
+"ref": "",
+"badge": "훈령",
+"country": "KR",
+"topics": [
+"임금"
+],
+"cat": "law",
+"src": "rule"
+},
 {
 "id": "news20480",
 "title": "‘25년 노동조합 조직률 13.1%, 조합원 수 282.5만명",
@@ -105,6 +150,23 @@
 ],
 "cat": "news",
 "src": "moelnews"
+},
+{
+"id": "eeoc:newsroom/roland-park-rehabilitation-and-healthcare-center-pay-85000-eeoc-pregnancy-discrimination",
+"title": "Roland Park Rehabilitation and Healthcare Center to Pay $85,000 in EEOC Pregnancy Discrimination Lawsuit",
+"date": "2026-12-28",
+"url": "https://www.eeoc.gov/newsroom/roland-park-rehabilitation-and-healthcare-center-pay-85000-eeoc-pregnancy-discrimination",
+"summary": "",
+"ref": "",
+"badge": "EEOC",
+"country": "US",
+"topics": [
+"휴가·육아",
+"차별·괴롭힘"
+],
+"cat": "world",
+"src": "us_eeoc",
+"titleKo": "롤랜드 파크 재활 및 의료 센터, EEOC 임신 차별 소송에서 85,000달러 지급"
 },
 {
 "id": "mk20261201229",
