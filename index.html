@@ -1642,7 +1642,16 @@
   .db-empty.big{text-align:center;padding:48px 16px;background:var(--glass-strong,#fff);border:1px dashed var(--border);border-radius:var(--radius-lg);}
   .db-part.unassigned .db-part-name{color:var(--gray-600);}
   .db-item[draggable="true"]{cursor:grab;}
-  .db-del{margin-left:auto;border:none;background:none;color:var(--gray-300);font-size:11px;line-height:1;padding:2px 4px;border-radius:4px;cursor:pointer;opacity:0;transition:opacity .12s;}
+  /* 수정·삭제 버튼은 자리를 차지하지 않도록 오른쪽 위에 겹쳐 표시(긴 업무명이 줄바꿈되지 않게) */
+  .db-edit,.db-del{position:absolute;top:50%;transform:translateY(-50%);}
+  .db-edit{right:24px;border:none;background:var(--pc-soft);color:var(--gray-400);font-size:11px;line-height:1;padding:3px 5px;border-radius:5px;cursor:pointer;opacity:0;transition:opacity .12s;}
+  .db-item:hover .db-edit{opacity:1;}
+  .db-edit:hover{color:var(--accent);background:#fff;}
+
+  .db-item.editing{padding:3px 4px;cursor:default;}
+  .db-item.editing::before{display:none;}
+  .db-edit-input{width:100%;padding:4px 7px;border:1px solid var(--pc);border-radius:7px;font-size:12.5px;font-family:var(--font);outline:none;background:#fff;}
+  .db-del{right:3px;border:none;background:var(--pc-soft);color:var(--gray-400);font-size:11px;line-height:1;padding:3px 5px;border-radius:5px;cursor:pointer;opacity:0;transition:opacity .12s;}
   .db-item:hover .db-del{opacity:1;}
   .db-del:hover{color:var(--danger);background:#fff;}
   .db-add-btn{display:block;width:calc(100% - 16px);margin:-4px 8px 8px;padding:4px 6px;border:none;background:none;text-align:left;font-size:12px;font-family:var(--font);color:var(--gray-400);border-radius:6px;cursor:pointer;opacity:0;transition:opacity .12s,background .12s;}
@@ -1690,7 +1699,7 @@
     .db-part-stat{margin-left:0;width:100%;}
     .db-parts-row{flex-wrap:wrap;}
     .db-parts-colors{order:5;}
-    .db-del,.db-add-btn{opacity:.75;}
+    .db-del,.db-edit,.db-add-btn{opacity:.75;}
   }
   .duty-ho-badge{font-size:10.5px;font-weight:600;background:#ede9fe;color:#6d28d9;border-radius:4px;padding:1px 6px;white-space:nowrap;cursor:pointer;}
   .ho-empty{text-align:center;padding:56px 20px;background:#fff;border:1px dashed var(--border);border-radius:var(--radius-lg);}
@@ -12734,11 +12743,18 @@ function dutyBoardItemHtml(d, member, printMode) {
   const others = dutyMembersOf(d.id, 'primary').filter(m => m !== member && !isHiddenMember(m));
   const backups = dutyMembersOf(d.id, 'backup').filter(m => !isHiddenMember(m));
   const thisMonth = dutyMonthsOf(d).includes(nowM);
+  const editing = !printMode && dbEdit && dbEdit.id === d.id && dbEdit.part === (member || '');
+  if (editing) {
+    return `<li class="db-item editing" data-id="${d.id}" data-part="${escHtml(member || '')}">
+      <input class="db-edit-input" value="${escHtml(d.title)}" maxlength="100" onclick="event.stopPropagation()" onkeydown="dbEditKey(event,this)" onblur="dbEditBlur(this)">
+    </li>`;
+  }
   const handlers = printMode ? '' : ` draggable="true" data-id="${d.id}" data-part="${escHtml(member || '')}" ondragstart="dbDragStart(event,this)" ondragend="dbDragEnd()" onmouseenter="dutyMemoTipShow(${d.id},this)" onmouseleave="dutyMemoTipHide()" onclick="dutyJumpTo(${d.id})" title="끌어서 다른 대분류로 옮기기 · 누르면 업무표에서 보기"`;
   return `<li class="db-item ${d.memo ? 'has-memo' : ''} ${thisMonth ? 'now' : ''}"${handlers}>
     <span class="db-item-title">${escHtml(d.title)}</span>
     ${others.length ? `<span class="db-chip co" title="공동 담당: ${escHtml(others.join(', '))}">공동</span>` : ''}
     ${backups.length ? `<span class="db-chip bk" title="부 담당: ${escHtml(backups.join(', '))}">부 ${escHtml(backups[0])}${backups.length > 1 ? ` 외 ${backups.length - 1}` : ''}</span>` : ''}
+    ${printMode ? '' : `<button type="button" class="db-edit" draggable="false" title="이름 수정${others.length ? '(공동 담당자 화면에도 함께 바뀜)' : ''}" onclick="event.stopPropagation();dbStartEdit(${d.id},this)">✎</button>`}
     ${printMode ? '' : `<button type="button" class="db-del" draggable="false" title="${others.length ? '이 파트에서 빼기(공동 담당자는 유지)' : '업무 삭제'}" onclick="event.stopPropagation();dbDeleteDuty(${d.id},this)">✕</button>`}
   </li>`;
 }
@@ -12769,9 +12785,42 @@ function dutyBoardGridHtml(groups, member, printMode) {
   </div>`).join('')}</div>${footer}${printMode ? '' : `<div class="db-col db-col-other" data-other="1"${drop}>＋ 이 파트에 없는 다른 대분류로 옮기기 — 여기에 놓으세요</div>`}`;
 }
 
+// ── 분장표에서 이름 바로 수정 ──
+let dbEdit = null; // { id, part }
+function dbStartEdit(id, btn) {
+  dutyMemoTipHide();
+  dbAdd = null;
+  dbEdit = { id, part: btn.closest('.db-item')?.dataset.part || '' };
+  renderDutyBoard();
+}
+function dbEditKey(e, el) {
+  if (e.isComposing || e.keyCode === 229) return; // 한글 조합 중 Enter 무시
+  if (e.key === 'Enter') { e.preventDefault(); dbEditSave(el); }
+  else if (e.key === 'Escape') { e.preventDefault(); el.dataset.done = '1'; dbEdit = null; renderDutyBoard(); }
+}
+function dbEditBlur(el) {
+  if (el.dataset.done || !el.isConnected) return; // 이미 처리했거나 다시 그리며 사라진 입력칸
+  dbEditSave(el);
+}
+async function dbEditSave(el) {
+  if (el.dataset.done) return;
+  el.dataset.done = '1';
+  const ed = dbEdit;
+  dbEdit = null;
+  const d = ed && duties.find(x => x.id === ed.id);
+  const val = el.value.trim();
+  if (!d || !val || val === d.title) { renderDutyBoard(); return; }
+  const prev = d.title;
+  const p = dutyUpdate(DUTY_T.duty, d.id, { title: val });
+  renderDutyBoard();
+  if (await p) await dutyLog('업무 수정', `[${dutyCatName(d.category_id)}] '${prev}' → '${val}' (분장표)`);
+  renderDutyBoard();
+}
+
 // ── 분장표에서 바로 추가·삭제 ──
 let dbAdd = null; // { part: 담당자 이름('' = 담당자 미지정), cat: 대분류 id 문자열 | 'other' }
 function dbOpenAdd(btn, kind) {
+  dbEdit = null;
   const holder = kind === 'col' ? btn.closest('.db-col') : btn.closest('.db-add-other-row');
   dbAdd = { part: holder.dataset.part || '', cat: kind === 'col' ? holder.dataset.cat : 'other' };
   renderDutyBoard();
@@ -12957,6 +13006,10 @@ function renderDutyBoard() {
     const el = box && box.querySelector('.db-add-input');
     if (el) setTimeout(() => el.focus(), 0); else dbAdd = null;
   }
+  if (dbEdit) {
+    const el = box && box.querySelector('.db-edit-input');
+    if (el) setTimeout(() => { el.focus(); el.select(); }, 0); else dbEdit = null;
+  }
   const label = document.getElementById('dutyCountLabel');
   if (label) label.textContent = duties.length ? ` (${duties.length})` : '';
 }
@@ -13101,6 +13154,7 @@ function isEditingOpen() {
       || document.getElementById('dutyPartsModal')?.classList.contains('open')
       || dbDrag !== null
       || dbAdd !== null
+      || dbEdit !== null
       || document.getElementById('dbCatMenu')?.classList.contains('open')
       || dutyLinkEditId !== null
       || !!document.activeElement?.closest?.('#dutyHandoverView input, #dutyHandoverView select, #dutyHandoverView textarea')
