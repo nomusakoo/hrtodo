@@ -1641,6 +1641,18 @@
   .db-empty{padding:16px;font-size:12.5px;color:var(--gray-400);}
   .db-empty.big{text-align:center;padding:48px 16px;background:var(--glass-strong,#fff);border:1px dashed var(--border);border-radius:var(--radius-lg);}
   .db-part.unassigned .db-part-name{color:var(--gray-600);}
+  .db-item[draggable="true"]{cursor:grab;}
+  .db-item.dragging{opacity:.35;}
+  .db-col.db-drop-col{background:var(--pc-soft);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pc) 55%,transparent);}
+  .db-item.db-drop-before{box-shadow:inset 0 2px 0 var(--pc);}
+  .db-col-other{display:none;margin:0 12px 12px;padding:12px;border:2px dashed color-mix(in srgb,var(--pc) 45%,transparent);border-radius:10px;text-align:center;font-size:12.5px;color:var(--gray-500);background:#fff;}
+  .db-dragging-part .db-col-other{display:block;}
+  .db-col-other.db-drop-col{color:var(--gray-800);}
+  .db-cat-menu{position:fixed;z-index:420;display:none;min-width:180px;max-width:260px;max-height:320px;overflow-y:auto;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.18);padding:6px;}
+  .db-cat-menu.open{display:block;}
+  .db-cat-menu-title{font-size:11.5px;color:var(--gray-500);padding:4px 8px 6px;border-bottom:1px solid var(--gray-100);margin-bottom:4px;}
+  .db-cat-menu button{display:block;width:100%;text-align:left;border:none;background:none;padding:7px 10px;border-radius:8px;font-size:13px;font-family:var(--font);color:var(--gray-700);cursor:pointer;}
+  .db-cat-menu button:hover{background:var(--accent-bg);color:var(--accent);}
   .duty-row.db-flash td{animation:dbFlash 1.8s ease;}
   @keyframes dbFlash{0%,35%{background:#fff4c2;}100%{background:transparent;}}
   .db-parts-modal{width:720px;}
@@ -12708,7 +12720,7 @@ function dutyBoardItemHtml(d, member, printMode) {
   const others = dutyMembersOf(d.id, 'primary').filter(m => m !== member && !isHiddenMember(m));
   const backups = dutyMembersOf(d.id, 'backup').filter(m => !isHiddenMember(m));
   const thisMonth = dutyMonthsOf(d).includes(nowM);
-  const handlers = printMode ? '' : ` onmouseenter="dutyMemoTipShow(${d.id},this)" onmouseleave="dutyMemoTipHide()" onclick="dutyJumpTo(${d.id})" title="눌러서 업무표에서 보기"`;
+  const handlers = printMode ? '' : ` draggable="true" data-id="${d.id}" data-part="${escHtml(member || '')}" ondragstart="dbDragStart(event,this)" ondragend="dbDragEnd()" onmouseenter="dutyMemoTipShow(${d.id},this)" onmouseleave="dutyMemoTipHide()" onclick="dutyJumpTo(${d.id})" title="끌어서 다른 대분류로 옮기기 · 누르면 업무표에서 보기"`;
   return `<li class="db-item ${d.memo ? 'has-memo' : ''} ${thisMonth ? 'now' : ''}"${handlers}>
     <span class="db-item-title">${escHtml(d.title)}</span>
     ${others.length ? `<span class="db-chip co" title="공동 담당: ${escHtml(others.join(', '))}">공동</span>` : ''}
@@ -12716,11 +12728,89 @@ function dutyBoardItemHtml(d, member, printMode) {
   </li>`;
 }
 function dutyBoardGridHtml(groups, member, printMode) {
-  return `<div class="db-grid">${groups.map(g => `<div class="db-col">
+  const part = escHtml(member || '');
+  const drop = printMode ? '' : ` data-part="${part}" ondragover="dbDragOver(event,this)" ondragleave="dbDragLeave(event,this)" ondrop="dbDrop(event,this)"`;
+  return `<div class="db-grid">${groups.map(g => `<div class="db-col" data-cat="${g.catId ?? ''}"${drop}>
     <div class="db-col-head"><span>${escHtml(g.name)}</span><b>${g.items.length}</b></div>
     <ul class="db-list">${g.items.map(d => dutyBoardItemHtml(d, member, printMode)).join('')}</ul>
-  </div>`).join('')}</div>`;
+  </div>`).join('')}</div>${printMode ? '' : `<div class="db-col db-col-other" data-other="1"${drop}>＋ 이 파트에 없는 다른 대분류로 옮기기 — 여기에 놓으세요</div>`}`;
 }
+
+// ── 분장표 드래그: 같은 사람 파트 안에서 업무의 대분류·순서 바꾸기 ──
+let dbDrag = null; // { id, part }
+function dbDragStart(e, el) {
+  dutyMemoTipHide();
+  dbCatMenuClose();
+  dbDrag = { id: +el.dataset.id, part: el.dataset.part || '' };
+  e.dataTransfer.effectAllowed = 'move';
+  try { e.dataTransfer.setData('text/plain', el.dataset.id); } catch {}
+  el.classList.add('dragging');
+  el.closest('.db-part')?.classList.add('db-dragging-part');
+}
+function dbClearMarks() {
+  document.querySelectorAll('.db-drop-col, .db-drop-before').forEach(x => x.classList.remove('db-drop-col', 'db-drop-before'));
+}
+function dbDragEnd() {
+  dbDrag = null;
+  dbClearMarks();
+  document.querySelectorAll('.db-item.dragging, .db-dragging-part').forEach(x => x.classList.remove('dragging', 'db-dragging-part'));
+}
+// 다른 사람 파트에는 놓을 수 없음(담당 변경은 업무표에서)
+function dbDropCol(el) {
+  const col = el.closest('.db-col');
+  return col && dbDrag && (col.dataset.part || '') === dbDrag.part ? col : null;
+}
+function dbDragOver(e, el) {
+  const col = dbDropCol(el);
+  if (!col) return;
+  e.preventDefault();
+  dbClearMarks();
+  col.classList.add('db-drop-col');
+  const item = e.target.closest('.db-item');
+  if (item && col.contains(item) && +item.dataset.id !== dbDrag.id) item.classList.add('db-drop-before');
+}
+function dbDragLeave(e, el) {
+  if (!el.contains(e.relatedTarget)) el.classList.remove('db-drop-col');
+}
+async function dbDrop(e, el) {
+  const col = dbDropCol(el);
+  if (!col) return;
+  e.preventDefault();
+  const drag = dbDrag;
+  const item = e.target.closest('.db-item');
+  const x = e.clientX, y = e.clientY;
+  dbDragEnd();
+  if (col.dataset.other) { dbCatMenuOpen(drag.id, x, y); return; }
+  if (col.dataset.cat === '') { showToast('미분류로는 옮길 수 없습니다. 대분류 열에 놓아 주세요.', 'error'); return; }
+  const catId = +col.dataset.cat;
+  const beforeId = item && col.contains(item) ? +item.dataset.id : null;
+  if (beforeId === drag.id) return;
+  await dutyMoveTo(drag.id, catId, beforeId);
+}
+// '다른 대분류로' 칸에 놓으면 대분류 목록을 띄워 고르게 함
+function dbCatMenuOpen(id, x, y) {
+  const d = duties.find(z => z.id === id);
+  if (!d) return;
+  let menu = document.getElementById('dbCatMenu');
+  if (!menu) { menu = document.createElement('div'); menu.id = 'dbCatMenu'; menu.className = 'db-cat-menu'; document.body.appendChild(menu); }
+  const cats = dutyCatsSorted().filter(c => c.id !== d.category_id);
+  menu.innerHTML = `<div class="db-cat-menu-title">'${escHtml(dutyShort(d.title, 20))}'을(를) 옮길 대분류</div>`
+    + (cats.map(c => `<button type="button" onclick="dbCatMenuPick(${id},${c.id})">${escHtml(c.name)}</button>`).join('') || '<div class="ho-sub" style="padding:6px">다른 대분류가 없습니다.</div>');
+  menu.classList.add('open');
+  const w = menu.offsetWidth, h = menu.offsetHeight;
+  menu.style.left = Math.max(8, Math.min(x - 20, window.innerWidth - w - 8)) + 'px';
+  menu.style.top = Math.max(8, Math.min(y + 8, window.innerHeight - h - 8)) + 'px';
+}
+function dbCatMenuClose() { document.getElementById('dbCatMenu')?.classList.remove('open'); }
+async function dbCatMenuPick(id, catId) {
+  dbCatMenuClose();
+  await dutyMoveTo(id, catId, null);
+}
+document.addEventListener('mousedown', e => {
+  const menu = document.getElementById('dbCatMenu');
+  if (menu && menu.classList.contains('open') && !menu.contains(e.target)) dbCatMenuClose();
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') dbCatMenuClose(); });
 function dutyBoardHtml(printMode) {
   const m = dutyBoardModel();
   const nowM = new Date().getMonth() + 1;
@@ -12753,7 +12843,7 @@ function dutyBoardHtml(printMode) {
       <span><i class="db-legend-memo"></i>메모 있음(마우스를 올리면 보임)</span>
       <span class="db-chip co">공동</span>공동 정 담당
       <span class="db-chip bk">부 이름</span>부 담당
-      <span class="db-legend-tip">업무를 누르면 업무표로 이동합니다</span>
+      <span class="db-legend-tip">업무를 끌어 다른 대분류로 옮길 수 있고, 누르면 업무표로 이동합니다</span>
     </div>`;
   const hasAny = duties.length > 0;
   return `<div class="db-board">${legend}${head}${hasAny ? parts + unassigned : '<div class="db-empty big">업무표에 업무를 등록하면 여기에 파트별로 정리됩니다.</div>'}</div>`;
@@ -12903,6 +12993,8 @@ function isEditingOpen() {
       || document.getElementById('hoCompleteModal')?.classList.contains('open')
       || document.getElementById('hoTplModal')?.classList.contains('open')
       || document.getElementById('dutyPartsModal')?.classList.contains('open')
+      || dbDrag !== null
+      || document.getElementById('dbCatMenu')?.classList.contains('open')
       || dutyLinkEditId !== null
       || !!document.activeElement?.closest?.('#dutyHandoverView input, #dutyHandoverView select, #dutyHandoverView textarea')
       || document.getElementById('dutyPasteModal')?.classList.contains('open')
