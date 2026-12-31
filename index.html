@@ -1642,6 +1642,19 @@
   .db-empty.big{text-align:center;padding:48px 16px;background:var(--glass-strong,#fff);border:1px dashed var(--border);border-radius:var(--radius-lg);}
   .db-part.unassigned .db-part-name{color:var(--gray-600);}
   .db-item[draggable="true"]{cursor:grab;}
+  .db-del{margin-left:auto;border:none;background:none;color:var(--gray-300);font-size:11px;line-height:1;padding:2px 4px;border-radius:4px;cursor:pointer;opacity:0;transition:opacity .12s;}
+  .db-item:hover .db-del{opacity:1;}
+  .db-del:hover{color:var(--danger);background:#fff;}
+  .db-add-btn{display:block;width:calc(100% - 16px);margin:-4px 8px 8px;padding:4px 6px;border:none;background:none;text-align:left;font-size:12px;font-family:var(--font);color:var(--gray-400);border-radius:6px;cursor:pointer;opacity:0;transition:opacity .12s,background .12s;}
+  .db-col:hover .db-add-btn,.db-part:hover .db-add-btn.other{opacity:1;}
+  .db-add-btn:hover{background:var(--pc-soft);color:var(--pc);}
+  .db-add{padding:0 8px 10px;margin-top:-4px;}
+  .db-add-input{width:100%;padding:5px 8px;border:1px solid var(--pc);border-radius:7px;font-size:12.5px;font-family:var(--font);outline:none;background:#fff;}
+  .db-add-other-row{padding:0 12px 10px;}
+  .db-add-btn.other{width:auto;margin:6px 0 0;}
+  .db-add-other{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px dashed var(--gray-200);}
+  .db-add-other .db-add-cat{width:auto;min-width:130px;padding:5px 8px !important;font-size:12.5px !important;}
+  .db-add-other .db-add-input{flex:1;min-width:160px;width:auto;}
   .db-item.dragging{opacity:.35;}
   .db-col.db-drop-col{background:var(--pc-soft);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pc) 55%,transparent);}
   .db-item.db-drop-before{box-shadow:inset 0 2px 0 var(--pc);}
@@ -1677,6 +1690,7 @@
     .db-part-stat{margin-left:0;width:100%;}
     .db-parts-row{flex-wrap:wrap;}
     .db-parts-colors{order:5;}
+    .db-del,.db-add-btn{opacity:.75;}
   }
   .duty-ho-badge{font-size:10.5px;font-weight:600;background:#ede9fe;color:#6d28d9;border-radius:4px;padding:1px 6px;white-space:nowrap;cursor:pointer;}
   .ho-empty{text-align:center;padding:56px 20px;background:#fff;border:1px dashed var(--border);border-radius:var(--radius-lg);}
@@ -12725,15 +12739,103 @@ function dutyBoardItemHtml(d, member, printMode) {
     <span class="db-item-title">${escHtml(d.title)}</span>
     ${others.length ? `<span class="db-chip co" title="공동 담당: ${escHtml(others.join(', '))}">공동</span>` : ''}
     ${backups.length ? `<span class="db-chip bk" title="부 담당: ${escHtml(backups.join(', '))}">부 ${escHtml(backups[0])}${backups.length > 1 ? ` 외 ${backups.length - 1}` : ''}</span>` : ''}
+    ${printMode ? '' : `<button type="button" class="db-del" draggable="false" title="${others.length ? '이 파트에서 빼기(공동 담당자는 유지)' : '업무 삭제'}" onclick="event.stopPropagation();dbDeleteDuty(${d.id},this)">✕</button>`}
   </li>`;
 }
 function dutyBoardGridHtml(groups, member, printMode) {
   const part = escHtml(member || '');
   const drop = printMode ? '' : ` data-part="${part}" ondragover="dbDragOver(event,this)" ondragleave="dbDragLeave(event,this)" ondrop="dbDrop(event,this)"`;
+  const key = member || '';
+  const addInCol = g => {
+    if (printMode || g.catId === null) return '';
+    const open = dbAdd && dbAdd.part === key && dbAdd.cat === String(g.catId);
+    return open
+      ? `<div class="db-add"><input class="db-add-input" maxlength="100" placeholder="업무명 입력 후 Enter (연속 입력, Esc로 닫기)" onkeydown="dbAddKey(event,this)" onblur="dbAddBlur(this,event)"></div>`
+      : `<button type="button" class="db-add-btn" onclick="dbOpenAdd(this,'col')">+ 추가</button>`;
+  };
+  const otherOpen = !printMode && dbAdd && dbAdd.part === key && dbAdd.cat === 'other';
+  const footer = printMode ? '' : (otherOpen
+    ? `<div class="db-add-other" data-part="${part}">
+        <select class="form-select db-add-cat">${dutyCatsSorted().map(c => `<option value="${c.id}">${escHtml(c.name)}</option>`).join('')}</select>
+        <input class="form-input db-add-input" maxlength="100" placeholder="업무명 입력 후 Enter" onkeydown="dbAddKey(event,this)" onblur="dbAddBlur(this,event)">
+        <button type="button" class="btn btn-sm btn-primary" onmousedown="event.preventDefault()" onclick="dbAddSubmit(this.closest('.db-add-other').querySelector('.db-add-input'),false)">추가</button>
+        <button type="button" class="btn btn-sm" onmousedown="event.preventDefault()" onclick="dbCloseAdd()">닫기</button>
+      </div>`
+    : `<div class="db-add-other-row" data-part="${part}"><button type="button" class="db-add-btn other" onclick="dbOpenAdd(this,'other')">+ 다른 대분류에 업무 추가</button></div>`);
   return `<div class="db-grid">${groups.map(g => `<div class="db-col" data-cat="${g.catId ?? ''}"${drop}>
     <div class="db-col-head"><span>${escHtml(g.name)}</span><b>${g.items.length}</b></div>
     <ul class="db-list">${g.items.map(d => dutyBoardItemHtml(d, member, printMode)).join('')}</ul>
-  </div>`).join('')}</div>${printMode ? '' : `<div class="db-col db-col-other" data-other="1"${drop}>＋ 이 파트에 없는 다른 대분류로 옮기기 — 여기에 놓으세요</div>`}`;
+    ${addInCol(g)}
+  </div>`).join('')}</div>${footer}${printMode ? '' : `<div class="db-col db-col-other" data-other="1"${drop}>＋ 이 파트에 없는 다른 대분류로 옮기기 — 여기에 놓으세요</div>`}`;
+}
+
+// ── 분장표에서 바로 추가·삭제 ──
+let dbAdd = null; // { part: 담당자 이름('' = 담당자 미지정), cat: 대분류 id 문자열 | 'other' }
+function dbOpenAdd(btn, kind) {
+  const holder = kind === 'col' ? btn.closest('.db-col') : btn.closest('.db-add-other-row');
+  dbAdd = { part: holder.dataset.part || '', cat: kind === 'col' ? holder.dataset.cat : 'other' };
+  renderDutyBoard();
+}
+function dbCloseAdd() { dbAdd = null; renderDutyBoard(); }
+function dbAddKey(e, el) {
+  if (e.isComposing || e.keyCode === 229) return; // 한글 조합 중 Enter 무시
+  if (e.key === 'Enter') { e.preventDefault(); dbAddSubmit(el, true); }
+  else if (e.key === 'Escape') { e.preventDefault(); el.dataset.done = '1'; dbCloseAdd(); }
+}
+function dbAddBlur(el, e) {
+  // 다시 그리며 사라진 입력칸이나 이미 처리한 입력칸의 blur는 무시, 내용이 있으면 추가하고 닫기
+  if (el.dataset.done || !el.isConnected) return;
+  const form = el.closest('.db-add-other');
+  if (form && e && e.relatedTarget && form.contains(e.relatedTarget)) return; // 같은 칸의 대분류 선택으로 이동
+  if (form) { setTimeout(() => { if (el.isConnected && !el.dataset.done && !form.contains(document.activeElement)) { if (el.value.trim()) dbAddSubmit(el, false); else dbCloseAdd(); } }, 0); return; }
+  if (el.value.trim()) dbAddSubmit(el, false); else dbCloseAdd();
+}
+async function dbAddSubmit(el, keepOpen) {
+  if (!dbAdd || !el || el.dataset.done) return;
+  const title = el.value.trim();
+  if (!title) { if (!keepOpen) dbCloseAdd(); return; }
+  el.dataset.done = '1';
+  const wrap = el.closest('.db-add-other');
+  const catId = dbAdd.cat === 'other' ? +(wrap?.querySelector('.db-add-cat')?.value) : +dbAdd.cat;
+  const member = dbAdd.part || null;
+  const reopen = keepOpen ? { ...dbAdd, cat: dbAdd.cat === 'other' ? String(catId) : dbAdd.cat } : null;
+  dbAdd = reopen;
+  await dbAddDuty(catId, member, title);
+  renderDutyBoard();
+}
+async function dbAddDuty(catId, member, title) {
+  if (!dutyCats.some(c => c.id === catId)) { showToast('대분류를 찾을 수 없습니다.', 'error'); return; }
+  // 같은 대분류에 같은 이름의 업무가 이미 있으면 새로 만들지 않고 이 사람을 정 담당으로 더함(공동 업무)
+  const same = duties.find(d => d.category_id === catId && d.title === title);
+  if (same) {
+    if (!member) { showToast(`'${title}' 업무가 이미 있습니다.`, 'error'); return; }
+    const a = dutyAssigneeOf(same.id, member);
+    if (a && a.role === 'primary') { showToast(`'${title}'은(는) 이미 ${member}님 업무입니다.`, 'error'); return; }
+    const ok = a ? await dutyUpdate(DUTY_T.asg, a.id, { role: 'primary' }) : !!(await dutyInsert(DUTY_T.asg, { duty_id: same.id, member, role: 'primary' }));
+    if (ok) await dutyLog('담당 변경', `[${title}] ${member}: ${a ? '부' : '없음'} → 정 (분장표에서 추가)`);
+    return;
+  }
+  const maxOrder = dutiesOfCat(catId).reduce((m, d) => Math.max(m, d.sort_order ?? d.id ?? 0), 0);
+  const d = await dutyInsert(DUTY_T.duty, { category_id: catId, title, frequency: '', note: '', sort_order: maxOrder + 1 });
+  if (!d) return;
+  if (member) await dutyInsert(DUTY_T.asg, { duty_id: d.id, member, role: 'primary' });
+  await dutyLog('업무 추가', `[${dutyCatName(catId)}] '${title}'${member ? ` · 정 ${member}` : ''} (분장표)`);
+}
+async function dbDeleteDuty(id, btn) {
+  const d = duties.find(x => x.id === id);
+  if (!d) return;
+  dutyMemoTipHide();
+  const member = btn.closest('.db-item')?.dataset.part || '';
+  const others = dutyMembersOf(id, 'primary').filter(m => m !== member && !isHiddenMember(m));
+  if (member && others.length) {
+    // 공동 담당 업무: 업무는 두고 이 사람 담당만 뺌
+    if (!confirm(`'${d.title}'은(는) ${others.join(', ')}님과 공동 담당입니다.\n${member}님 파트에서만 뺄까요? (업무와 다른 담당자는 그대로 둡니다)`)) return;
+    const a = dutyAssigneeOf(id, member);
+    if (a && await dutyDeleteRows(DUTY_T.asg, [a.id])) await dutyLog('담당 변경', `[${d.title}] ${member}: 정 → 없음 (분장표에서 빼기)`);
+    renderDutyTab();
+    return;
+  }
+  await deleteDuty(id); // 확인 창 + 담당·업무 삭제 + 변경 이력
 }
 
 // ── 분장표 드래그: 같은 사람 파트 안에서 업무의 대분류·순서 바꾸기 ──
@@ -12851,6 +12953,10 @@ function dutyBoardHtml(printMode) {
 function renderDutyBoard() {
   const box = document.getElementById('dutyBoardView');
   if (box) box.innerHTML = dutyBoardHtml(false);
+  if (dbAdd) {
+    const el = box && box.querySelector('.db-add-input');
+    if (el) setTimeout(() => el.focus(), 0); else dbAdd = null;
+  }
   const label = document.getElementById('dutyCountLabel');
   if (label) label.textContent = duties.length ? ` (${duties.length})` : '';
 }
@@ -12994,6 +13100,7 @@ function isEditingOpen() {
       || document.getElementById('hoTplModal')?.classList.contains('open')
       || document.getElementById('dutyPartsModal')?.classList.contains('open')
       || dbDrag !== null
+      || dbAdd !== null
       || document.getElementById('dbCatMenu')?.classList.contains('open')
       || dutyLinkEditId !== null
       || !!document.activeElement?.closest?.('#dutyHandoverView input, #dutyHandoverView select, #dutyHandoverView textarea')
