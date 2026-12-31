@@ -14024,12 +14024,12 @@ function jobGoalCopy(gid, k) {
   if (g) { const v = jobCopyVal(g, k); jobCopyText(v, `${JOB_GOAL_COLS.find(c => c[0] === k)[1]} 복사됨`, [[v]]); }
 }
 // 표 복사: 줄바꿈이 든 칸은 따옴표로 감싸 엑셀에서 한 칸으로 붙도록 함
-function jobGoalCopyRows(gid) {
-  const list = jobGoalSet().list.filter(g => !gid || g.id === gid);
+function jobGoalCopyRows() {
+  const list = jobGoalSet().list;
   if (!list.length) { showToast('복사할 목표가 없습니다.', 'error'); return; }
   const cell = v => { const s = String(v ?? ''); return /[\n\t"]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const rows = list.map(g => JOB_GOAL_COLS.map(([k]) => jobCopyVal(g, k)));
-  jobCopyText(rows.map(r => r.map(cell).join('\t')).join('\n'), gid ? '목표 한 줄 복사됨' : `목표 ${list.length}개 복사됨`, rows);
+  jobCopyText(rows.map(r => r.map(cell).join('\t')).join('\n'), `목표 ${list.length}개 복사됨`, rows);
 }
 function exportJobGoals() {
   const list = jobGoalSet().list;
@@ -14056,7 +14056,7 @@ function jobGoalHtml(m) {
     </div>
     ${set.list.length ? `<p class="jb-foot jb-copy-help"><b>ERP용</b>은 줄바꿈을 없애고 한 줄로 이어서 복사합니다. 줄을 나누고 싶으면 붙여넣은 뒤 ERP에서 직접 줄을 바꾸세요. <b>엑셀용</b>은 화면에 보이는 줄바꿈을 그대로 복사합니다.</p><div class="jb-g-bar"><h3>목표 ${set.list.length}개</h3><span id="jobGoalSum"></span><label class="jb-copy-mode">복사 방식 <select class="form-select" onchange="jobSetCopyFlat(this.value==='1')"><option value="1">ERP용 (줄바꿈 없음)</option><option value="0" ${jobCopyFlat ? '' : 'selected'}>엑셀용 (줄바꿈 유지)</option></select></label><button class="btn btn-sm" onclick="jobGoalAuto()">가중치 자동 배분</button><button class="btn btn-sm btn-primary" onclick="jobGoalCopyRows()">전체 표 복사</button></div>
       ${set.list.map((g, i) => `<article class="jb-card jb-goal">
-        <div class="jb-g-head"><span>${i + 1}. ${escHtml(g.src)}</span><button type="button" class="btn btn-sm" onclick="jobGoalCopyRows('${g.id}')">한 줄 복사</button><button type="button" class="btn btn-sm" onclick="jobGoalRemove('${g.id}')">삭제</button></div>
+        <div class="jb-g-head"><span>${i + 1}. ${escHtml(g.src)}</span><button type="button" class="btn btn-sm" onclick="jobGoalRemove('${g.id}')">삭제</button></div>
         <div class="jb-g-top">
           <label>목표구분<input class="form-input" value="${escHtml(g.kind)}" maxlength="10" oninput="jobGoalInput('${g.id}','kind',this)"></label>
           <label>장단기<select class="form-select" onchange="jobGoalInput('${g.id}','term',this)">${opt(['장기','단기'], g.term)}</select></label>
