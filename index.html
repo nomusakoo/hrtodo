@@ -13979,18 +13979,18 @@ function jobGoalMetric(gid, type) {
 }
 function jobGoalAuto() { const set = jobGoalSet(); set.manual = false; jobGoalCommit(set); }
 // 줄바꿈 처리: 표 형태 입력 화면은 줄바꿈을 '다음 칸'으로 나눠 붙이는 경우가 있어, 한 줄로 이어 복사하는 방식도 제공
-let jobCopyFlat = false;
-try { jobCopyFlat = localStorage.getItem('hr_job_copy_flat') === '1'; } catch {}
+let jobCopyFlat = true; // 기본은 ERP용(줄바꿈 없는 글)
+try { jobCopyFlat = localStorage.getItem('hr_job_copy_mode') !== 'lines'; } catch {}
 function jobSetCopyFlat(on) {
   jobCopyFlat = on;
-  try { localStorage.setItem('hr_job_copy_flat', on ? '1' : '0'); } catch {}
+  try { localStorage.setItem('hr_job_copy_mode', on ? 'flat' : 'lines'); } catch {}
   document.activeElement?.blur?.();
   renderJobTab();
 }
 function jobCopyVal(g, k) {
   const v = String(jobGoalVal(g, k) ?? '');
   if (!jobCopyFlat) return v;
-  const lines = v.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const lines = v.split(/[\r\n\v\f\u0085\u2028\u2029]+/).map(x => x.trim()).filter(Boolean);
   if (k !== 'formula') return lines.join(' ').replace(/\t/g, ' ');
   const head = /^\[.*\]$/.test(lines[0] || '') ? lines.shift() + ' ' : '';
   return (head + lines.join(' / ')).replace(/\t/g, ' ');
@@ -14003,7 +14003,8 @@ function jobCopyTable(rows) {
 async function jobCopyText(text, msg, rows) {
   let ok = false;
   try {
-    if (rows && window.ClipboardItem && navigator.clipboard.write) {
+    // ERP용은 표 정보 없이 글자만 복사(표로 인식돼 나뉘는 것을 막음)
+    if (rows && !jobCopyFlat && window.ClipboardItem && navigator.clipboard.write) {
       await navigator.clipboard.write([new ClipboardItem({
         'text/plain': new Blob([text], { type: 'text/plain' }), 'text/html': new Blob([jobCopyTable(rows)], { type: 'text/html' }) })]);
       ok = true;
@@ -14053,7 +14054,7 @@ function jobGoalHtml(m) {
       </div>
       ${m.jobs.map(j => { const ts = tasks.filter(t => t.job === j); return ts.length ? `<div class="jb-pick-row"><b>${escHtml(j.name)}</b><div>${ts.map(t => { const on = have.has(String(t.duty.id)); return `<button type="button" class="jb-pick-btn ${on ? 'on' : ''}" aria-pressed="${on}" onclick="jobGoalToggle('${t.duty.id}')">${escHtml(t.duty.title)}</button>`; }).join('')}</div></div>` : ''; }).join('')}
     </div>
-    ${set.list.length ? `<p class="jb-foot jb-copy-help">붙여넣을 때 내용이 여러 칸으로 나뉘면, 붙여넣을 칸을 <b>더블클릭(또는 F2)해 커서가 깜빡일 때</b> Ctrl+V를 누르세요. 그래도 나뉘면 복사 방식을 '한 줄로 이어서'로 바꾸세요.</p><div class="jb-g-bar"><h3>목표 ${set.list.length}개</h3><span id="jobGoalSum"></span><label class="jb-copy-mode">복사 방식 <select class="form-select" onchange="jobSetCopyFlat(this.value==='1')"><option value="0">줄바꿈 유지</option><option value="1" ${jobCopyFlat ? 'selected' : ''}>한 줄로 이어서</option></select></label><button class="btn btn-sm" onclick="jobGoalAuto()">가중치 자동 배분</button><button class="btn btn-sm btn-primary" onclick="jobGoalCopyRows()">전체 표 복사</button></div>
+    ${set.list.length ? `<p class="jb-foot jb-copy-help"><b>ERP용</b>은 줄바꿈을 없애고 한 줄로 이어서 복사합니다. 줄을 나누고 싶으면 붙여넣은 뒤 ERP에서 직접 줄을 바꾸세요. <b>엑셀용</b>은 화면에 보이는 줄바꿈을 그대로 복사합니다.</p><div class="jb-g-bar"><h3>목표 ${set.list.length}개</h3><span id="jobGoalSum"></span><label class="jb-copy-mode">복사 방식 <select class="form-select" onchange="jobSetCopyFlat(this.value==='1')"><option value="1">ERP용 (줄바꿈 없음)</option><option value="0" ${jobCopyFlat ? '' : 'selected'}>엑셀용 (줄바꿈 유지)</option></select></label><button class="btn btn-sm" onclick="jobGoalAuto()">가중치 자동 배분</button><button class="btn btn-sm btn-primary" onclick="jobGoalCopyRows()">전체 표 복사</button></div>
       ${set.list.map((g, i) => `<article class="jb-card jb-goal">
         <div class="jb-g-head"><span>${i + 1}. ${escHtml(g.src)}</span><button type="button" class="btn btn-sm" onclick="jobGoalCopyRows('${g.id}')">한 줄 복사</button><button type="button" class="btn btn-sm" onclick="jobGoalRemove('${g.id}')">삭제</button></div>
         <div class="jb-g-top">
