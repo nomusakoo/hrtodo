@@ -1598,6 +1598,74 @@
   .duty-view-badge{min-width:17px;height:17px;border-radius:999px;background:var(--danger);color:#fff;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;}
   #view-duty:not(.ho-mode) .duty-ho-only{display:none !important;}
   #view-duty.ho-mode .duty-matrix-only{display:none !important;}
+  #view-duty.board-mode .duty-matrix-only{display:none !important;}
+  #view-duty:not(.board-mode) .duty-board-only{display:none !important;}
+  /* ── 분장표(파트별 보기) ── */
+  .db-board{display:flex;flex-direction:column;gap:16px;}
+  .db-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:var(--gray-500);}
+  .db-legend > span{display:inline-flex;align-items:center;gap:5px;}
+  .db-legend-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;}
+  .db-legend-memo{width:0;height:0;border-style:solid;border-width:0 8px 8px 0;border-color:transparent #e5484d transparent transparent;display:inline-block;}
+  .db-legend-tip{margin-left:auto;color:var(--gray-400);}
+  .db-head{display:flex;justify-content:center;}
+  .db-head-card{min-width:280px;max-width:760px;text-align:center;background:var(--glass-strong,#fff);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 22px;box-shadow:var(--shadow-sm);position:relative;}
+  .db-head-card::before{content:'';position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--primary);}
+  .db-head-title{font-size:16px;font-weight:700;color:var(--primary);letter-spacing:-.2px;}
+  .db-head-member{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:600;color:var(--gray-700);}
+  .db-head-member.muted{color:var(--gray-400);font-weight:400;font-size:12px;}
+  .db-head-duties{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:10px;}
+  .db-head-chip{font-size:12px;background:var(--gray-100);border:1px solid var(--border);border-radius:999px;padding:3px 10px;color:var(--gray-700);cursor:pointer;}
+  .db-head-chip:hover{border-color:var(--accent);color:var(--accent);}
+  .db-avatar{width:22px;height:22px;border-radius:50%;background:var(--av,#9ca3af);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .db-part{background:var(--glass-strong,#fff);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);}
+  .db-part-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 16px;background:linear-gradient(90deg,var(--pc-head),var(--pc-soft));border-bottom:1px solid rgba(0,0,0,.05);box-shadow:inset 4px 0 0 var(--pc);}
+  .db-part-name{font-size:15px;font-weight:700;color:var(--gray-800);letter-spacing:-.2px;}
+  .db-part-noname{color:var(--gray-400);font-weight:500;font-size:13px;}
+  .db-part-member{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--gray-700);background:rgba(255,255,255,.75);border-radius:999px;padding:3px 10px 3px 4px;}
+  .db-part-stat{margin-left:auto;font-size:12px;color:var(--gray-500);}
+  .db-part-stat b{color:var(--pc);}
+  .db-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;}
+  .db-col{border-right:1px solid var(--gray-100);border-bottom:1px solid var(--gray-100);min-width:0;}
+  .db-col-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px;background:var(--pc-soft);font-size:12.5px;font-weight:700;color:var(--gray-800);border-bottom:1px solid var(--gray-100);}
+  .db-col-head b{font-size:10.5px;font-weight:600;color:var(--pc);background:#fff;border-radius:999px;padding:0 7px;}
+  .db-list{list-style:none;margin:0;padding:6px 8px 10px;}
+  .db-item{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:5px 8px 5px 14px;border-radius:7px;font-size:12.5px;line-height:1.45;color:var(--gray-700);cursor:pointer;transition:background .12s;}
+  .db-item::before{content:'';position:absolute;left:5px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--gray-300);}
+  .db-item.now::before{width:6px;height:6px;margin-top:-3px;left:4px;background:var(--pc);box-shadow:0 0 0 2px color-mix(in srgb,var(--pc) 22%,transparent);}
+  .db-item:hover{background:var(--pc-soft);color:var(--gray-800);}
+  .db-item.has-memo::after{content:'';position:absolute;top:2px;right:2px;border-style:solid;border-width:0 7px 7px 0;border-color:transparent #e5484d transparent transparent;}
+  .db-item-title{word-break:keep-all;overflow-wrap:anywhere;}
+  .db-chip{display:inline-flex;align-items:center;font-size:10px;font-weight:600;border-radius:4px;padding:0 5px;line-height:16px;white-space:nowrap;}
+  .db-chip.co{background:#eef2ff;color:#4f46e5;}
+  .db-chip.bk{background:#f1f5f9;color:var(--gray-500);}
+  .db-empty{padding:16px;font-size:12.5px;color:var(--gray-400);}
+  .db-empty.big{text-align:center;padding:48px 16px;background:var(--glass-strong,#fff);border:1px dashed var(--border);border-radius:var(--radius-lg);}
+  .db-part.unassigned .db-part-name{color:var(--gray-600);}
+  .duty-row.db-flash td{animation:dbFlash 1.8s ease;}
+  @keyframes dbFlash{0%,35%{background:#fff4c2;}100%{background:transparent;}}
+  .db-parts-modal{width:720px;}
+  .db-parts-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--gray-600);margin-bottom:6px;}
+  .db-parts-auto{margin-left:auto;border:1px solid var(--border);background:#fff;border-radius:6px;font-size:11.5px;font-family:var(--font);padding:3px 9px;cursor:pointer;color:var(--accent);}
+  .db-parts-row{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;background:#fff;}
+  .db-parts-bar{width:5px;align-self:stretch;border-radius:3px;background:var(--pc);flex-shrink:0;}
+  .db-parts-name{flex:1.2;min-width:110px;padding:6px 9px !important;font-size:13px !important;}
+  .db-parts-member{flex:1;min-width:100px;padding:6px 8px !important;font-size:13px !important;}
+  .db-parts-cnt{font-size:11px;color:var(--gray-400);width:48px;flex-shrink:0;}
+  .db-parts-colors{display:flex;gap:3px;flex-shrink:0;}
+  .db-parts-sw{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);cursor:pointer;padding:0;}
+  .db-parts-sw.on{box-shadow:0 0 0 2px var(--sw);}
+  .db-parts-tools{display:flex;gap:1px;flex-shrink:0;}
+  .db-parts-tools button{border:none;background:none;cursor:pointer;color:var(--gray-400);font-size:11px;padding:2px 5px;border-radius:4px;}
+  .db-parts-tools button:hover:not(:disabled){background:var(--gray-100);color:var(--gray-700);}
+  .db-parts-tools button.del:hover{color:var(--danger);}
+  .db-parts-tools button:disabled{opacity:.3;cursor:default;}
+  @media (max-width:900px){
+    .db-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .db-legend-tip{margin-left:0;width:100%;}
+    .db-part-stat{margin-left:0;width:100%;}
+    .db-parts-row{flex-wrap:wrap;}
+    .db-parts-colors{order:5;}
+  }
   .duty-ho-badge{font-size:10.5px;font-weight:600;background:#ede9fe;color:#6d28d9;border-radius:4px;padding:1px 6px;white-space:nowrap;cursor:pointer;}
   .ho-empty{text-align:center;padding:56px 20px;background:#fff;border:1px dashed var(--border);border-radius:var(--radius-lg);}
   .ho-empty-icon{font-size:34px;margin-bottom:8px;}
@@ -2533,6 +2601,7 @@
         <div class="duty-title-group">
           <div class="page-title">업무분장<span id="dutyCountLabel"></span></div>
           <div class="duty-view-seg">
+            <button id="dutyViewBtnBoard" onclick="setDutyView('board')">&#128450; 분장표</button>
             <button id="dutyViewBtnMatrix" class="active" onclick="setDutyView('matrix')">&#129513; 업무표</button>
             <button id="dutyViewBtnHandover" onclick="setDutyView('handover')">&#128257; 인수인계<span class="duty-view-badge" id="dutyHoBadge"></span></button>
           </div>
@@ -2543,11 +2612,14 @@
           <button class="btn btn-sm duty-matrix-only" onclick="exportDutyExcel()">&#11015; 엑셀 내보내기</button>
           <button class="btn btn-sm duty-matrix-only" onclick="openDutyPasteModal()">&#128203; 붙여넣기로 가져오기</button>
           <button class="btn btn-green duty-matrix-only" onclick="dutyOpenEdit('newCat', 0)">+ 대분류 추가</button>
+          <button class="btn btn-sm duty-board-only" onclick="printDutyBoard()">&#128424; 인쇄·PDF</button>
+          <button class="btn btn-sm duty-board-only" onclick="openDutyParts()">&#9881; 파트 설정</button>
           <button class="btn btn-sm duty-ho-only" onclick="openHoTemplate()">&#9881; 기본 체크리스트</button>
           <button class="btn btn-green duty-ho-only" onclick="openHoStart()">+ 인수인계 시작</button>
         </div>
       </div>
       <div id="dutyNotice"></div>
+      <div id="dutyBoardView" class="duty-board-only"></div>
       <div id="dutyHandoverView" class="duty-ho-only"></div>
       <div class="duty-matrix-only">
       <div class="duty-toolbar">
@@ -2771,6 +2843,25 @@
     <button class="btn btn-sm btn-danger" id="dutyMemoDelBtn" onclick="deleteDutyMemo()">삭제</button>
     <button class="btn btn-sm" onclick="closeDutyMemo(false)">취소</button>
     <button class="btn btn-sm btn-primary" onclick="closeDutyMemo(true)">저장</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="dutyPartsModal">
+  <div class="modal db-parts-modal">
+    <div class="modal-header" style="margin-bottom:8px;">
+      <div class="modal-title">&#9881; 분장표 파트 설정</div>
+      <button class="modal-close" onclick="closeDutyParts(false)">&#10005;</button>
+    </div>
+    <div class="ho-sub" style="margin-bottom:12px;">파트마다 이름·담당자·색을 정하면, 그 담당자가 <b>정 담당</b>인 업무가 대분류별로 자동으로 모입니다. 팀원 모두에게 함께 반영됩니다.</div>
+    <label class="db-parts-label">맨 위 카드 제목 (팀장)</label>
+    <input class="form-input" id="dutyPartsHead" maxlength="40" placeholder="인사팀장 · 업무총괄" style="margin-bottom:14px">
+    <div class="db-parts-label">파트 <button type="button" class="db-parts-auto" onclick="dutyPartsAutoFill()">담당자별로 자동 채우기</button></div>
+    <div id="dutyPartsList"></div>
+    <button type="button" class="duty-link-add" onclick="dutyPartsAdd()">+ 파트 추가</button>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn" onclick="closeDutyParts(false)">취소</button>
+      <button class="btn btn-primary" onclick="closeDutyParts(true)">저장</button>
+    </div>
   </div>
 </div>
 
@@ -3614,6 +3705,7 @@ async function loadTeamSettings() {
     }
     teamSettingsDown = false;
     const map = Object.fromEntries((data || []).map(r => [r.key, r.value]));
+    if (typeof map.duty_parts === 'string') dutyPartsApply(map.duty_parts);
     let members = null;
     try { members = map.members ? JSON.parse(map.members) : null; } catch {}
     if (!Array.isArray(members) || !members.length) {
@@ -10954,6 +11046,7 @@ function renderDutyTab() {
   dutyApplyViewMode();
   dutyRenderNotice();
   if (dutyView === 'handover') { renderHandoverView(); return; }
+  if (dutyView === 'board') { renderDutyBoard(); return; }
   const hoBadges = hoDutyBadgeMap();
 
   const prevEl = document.getElementById('dutyEditInput');
@@ -11969,20 +12062,26 @@ function renderDutyHistory() {
 // ══════════════════════════════════════════════
 //  인수인계 (업무분장 위에서 진행 상태만 관리 — 업무분장이 원본)
 // ══════════════════════════════════════════════
-let dutyView = 'matrix';           // 'matrix' | 'handover'
+// 'board'(분장표) | 'matrix'(업무표) | 'handover'(인수인계) — 마지막으로 본 화면을 기기별로 기억(처음엔 분장표)
+let dutyView = (() => { try { const v = localStorage.getItem('hr_duty_view'); return ['board', 'matrix'].includes(v) ? v : 'board'; } catch { return 'board'; } })();
 let hoStartOpen = false;
 let hoCompleteId = null;
 const HO_STAGES = ['설명 완료', '같이 해보기', '혼자 수행 확인'];
 
 function setDutyView(v) {
   dutyView = v;
+  if (v !== 'handover') { try { localStorage.setItem('hr_duty_view', v); } catch {} }
   dutyMemoTipHide();
   renderDutyTab();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function dutyApplyViewMode() {
   const view = document.getElementById('view-duty');
-  if (view) view.classList.toggle('ho-mode', dutyView === 'handover');
+  if (view) {
+    view.classList.toggle('ho-mode', dutyView === 'handover');
+    view.classList.toggle('board-mode', dutyView === 'board');
+  }
+  document.getElementById('dutyViewBtnBoard')?.classList.toggle('active', dutyView === 'board');
   document.getElementById('dutyViewBtnMatrix')?.classList.toggle('active', dutyView === 'matrix');
   document.getElementById('dutyViewBtnHandover')?.classList.toggle('active', dutyView === 'handover');
   const badge = document.getElementById('dutyHoBadge');
@@ -12515,6 +12614,276 @@ function exportHandover(hId) {
   XLSX.writeFile(wb, `인수인계서_${h.from_member}_${h.to_member}.xlsx`);
 }
 
+
+// ══════════════════════════════════════════════
+//  업무분장 — 분장표(파트별 보기)
+//  업무표 데이터를 그대로 씀: 파트 담당자가 '정'인 업무를 대분류별로 모아 보여줌
+//  파트 이름·담당자·색은 hr_team_settings 의 duty_parts 에 저장(팀 공용), 기기에도 캐시
+// ══════════════════════════════════════════════
+const DB_PART_COLORS = {
+  green:  { label: '초록', accent: '#3f8f4e', head: '#d3ead0', soft: '#f1f8ef' },
+  amber:  { label: '노랑', accent: '#b07d0c', head: '#f7e5ad', soft: '#fdf8ea' },
+  blue:   { label: '파랑', accent: '#3b6fb0', head: '#cfe0f3', soft: '#eff5fc' },
+  purple: { label: '보라', accent: '#7458c4', head: '#e0d7f6', soft: '#f6f2fd' },
+  pink:   { label: '분홍', accent: '#c0507e', head: '#f4d4e2', soft: '#fcf1f6' },
+  teal:   { label: '청록', accent: '#1f8a85', head: '#c9e9e6', soft: '#eef8f7' },
+  gray:   { label: '회색', accent: '#5f6b76', head: '#dfe4e9', soft: '#f5f7f9' },
+};
+const DB_COLOR_ORDER = ['green', 'amber', 'blue', 'purple', 'pink', 'teal', 'gray'];
+const DUTY_PARTS_LOCAL_KEY = 'hr_duty_parts';
+let dutyPartsCfg = (() => { try { return dutyPartsNormalize(JSON.parse(localStorage.getItem(DUTY_PARTS_LOCAL_KEY) || 'null')); } catch { return dutyPartsNormalize(null); } })();
+let dutyPartsDraft = null;
+
+function dutyPartsNormalize(raw) {
+  const cfg = { head: '인사팀장 · 업무총괄', parts: [] };
+  if (raw && typeof raw === 'object') {
+    if (typeof raw.head === 'string' && raw.head.trim()) cfg.head = raw.head.trim().slice(0, 40);
+    if (Array.isArray(raw.parts)) {
+      cfg.parts = raw.parts.filter(p => p && typeof p === 'object').map((p, i) => ({
+        id: String(p.id || ('p' + Date.now().toString(36) + i)),
+        name: String(p.name || '').slice(0, 30),
+        member: String(p.member || ''),
+        color: DB_PART_COLORS[p.color] ? p.color : DB_COLOR_ORDER[i % DB_COLOR_ORDER.length],
+        colorSet: !!p.colorSet, // 직접 고른 색인지(아니면 순서대로 초록·노랑·파랑… 자동 배정)
+      }));
+    }
+  }
+  return cfg;
+}
+function dutyPartsApply(json) {
+  try {
+    dutyPartsCfg = dutyPartsNormalize(JSON.parse(json));
+    localStorage.setItem(DUTY_PARTS_LOCAL_KEY, JSON.stringify(dutyPartsCfg));
+  } catch (e) { console.warn('[duty] 파트 설정 읽기 실패:', e); }
+}
+async function dutyPartsSave(cfg) {
+  dutyPartsCfg = dutyPartsNormalize(cfg);
+  const json = JSON.stringify(dutyPartsCfg);
+  try { localStorage.setItem(DUTY_PARTS_LOCAL_KEY, json); } catch {}
+  if (useLocal || !sbClient) return true;
+  const { error } = await sbClient.from(TEAM_SETTINGS_TABLE).upsert([
+    { key: 'duty_parts', value: json, updated_by: currentUserName || myMember || '', updated_at: new Date().toISOString() },
+  ], { onConflict: 'key' });
+  if (!error) return true;
+  showToast(isMissingTableErr(error)
+    ? "'hr_team_settings' 테이블이 없어 파트 설정이 이 기기에만 저장됐습니다."
+    : '파트 설정 저장 오류(이 기기에는 저장됨): ' + (error.message || ''), 'error');
+  return false;
+}
+
+// ── 분장표에 그릴 내용 계산 ──
+function dutyBoardModel() {
+  const cats = dutyCatsSorted();
+  const catIdx = new Map(cats.map((c, i) => [c.id, i]));
+  const ord = d => (catIdx.has(d.category_id) ? catIdx.get(d.category_id) : 9999) * 1e7 + (d.sort_order ?? d.id);
+  const primaries = d => dutyMembersOf(d.id, 'primary').filter(m => !isHiddenMember(m));
+  const sorted = [...duties].sort((a, b) => ord(a) - ord(b));
+  const groupBy = list => {
+    const out = [];
+    list.forEach(d => {
+      const key = catIdx.has(d.category_id) ? d.category_id : null;
+      let g = out.find(x => x.catId === key);
+      if (!g) { g = { catId: key, name: key === null ? '미분류' : (cats[catIdx.get(key)].name || ''), items: [] }; out.push(g); }
+      g.items.push(d);
+    });
+    return out;
+  };
+  const dutiesOf = m => sorted.filter(d => primaries(d).includes(m));
+  // 설정된 파트 + 설정에 없지만 정 담당 업무가 있는 사람(팀장 제외)은 자동 파트로 뒤에 붙임
+  const parts = dutyPartsCfg.parts.filter(p => p.member && !isHiddenMember(p.member)).map(p => ({ ...p, auto: false }));
+  const covered = new Set(parts.map(p => p.member));
+  const owners = [...new Set(sorted.flatMap(primaries))];
+  owners.filter(m => m !== LEADER && !covered.has(m)).forEach((m, i) => {
+    parts.push({ id: 'auto-' + m, name: '', member: m, color: DB_COLOR_ORDER[(parts.length) % DB_COLOR_ORDER.length], auto: true });
+  });
+  return {
+    head: { title: dutyPartsCfg.head, member: LEADER, groups: LEADER ? groupBy(dutiesOf(LEADER)) : [] },
+    parts: parts.map(p => ({ ...p, groups: groupBy(dutiesOf(p.member)), count: dutiesOf(p.member).length })),
+    unassigned: groupBy(sorted.filter(d => !primaries(d).length)),
+  };
+}
+
+function dutyBoardItemHtml(d, member, printMode) {
+  const nowM = new Date().getMonth() + 1;
+  const others = dutyMembersOf(d.id, 'primary').filter(m => m !== member && !isHiddenMember(m));
+  const backups = dutyMembersOf(d.id, 'backup').filter(m => !isHiddenMember(m));
+  const thisMonth = dutyMonthsOf(d).includes(nowM);
+  const handlers = printMode ? '' : ` onmouseenter="dutyMemoTipShow(${d.id},this)" onmouseleave="dutyMemoTipHide()" onclick="dutyJumpTo(${d.id})" title="눌러서 업무표에서 보기"`;
+  return `<li class="db-item ${d.memo ? 'has-memo' : ''} ${thisMonth ? 'now' : ''}"${handlers}>
+    <span class="db-item-title">${escHtml(d.title)}</span>
+    ${others.length ? `<span class="db-chip co" title="공동 담당: ${escHtml(others.join(', '))}">공동</span>` : ''}
+    ${backups.length ? `<span class="db-chip bk" title="부 담당: ${escHtml(backups.join(', '))}">부 ${escHtml(backups[0])}${backups.length > 1 ? ` 외 ${backups.length - 1}` : ''}</span>` : ''}
+  </li>`;
+}
+function dutyBoardGridHtml(groups, member, printMode) {
+  return `<div class="db-grid">${groups.map(g => `<div class="db-col">
+    <div class="db-col-head"><span>${escHtml(g.name)}</span><b>${g.items.length}</b></div>
+    <ul class="db-list">${g.items.map(d => dutyBoardItemHtml(d, member, printMode)).join('')}</ul>
+  </div>`).join('')}</div>`;
+}
+function dutyBoardHtml(printMode) {
+  const m = dutyBoardModel();
+  const nowM = new Date().getMonth() + 1;
+  const avatar = name => `<span class="db-avatar" style="--av:${dutyMemberColor(name)}">${escHtml(String(name).charAt(0))}</span>`;
+  const head = `<div class="db-head">
+    <div class="db-head-card">
+      <div class="db-head-title">${escHtml(m.head.title)}</div>
+      ${m.head.member ? `<div class="db-head-member">${avatar(m.head.member)}${escHtml(m.head.member)}</div>` : '<div class="db-head-member muted">팀장 미지정 (⚙ 팀원 설정에서 지정)</div>'}
+      ${m.head.groups.length ? `<div class="db-head-duties">${m.head.groups.flatMap(g => g.items).map(d => `<span class="db-head-chip"${printMode ? '' : ` onmouseenter="dutyMemoTipShow(${d.id},this)" onmouseleave="dutyMemoTipHide()" onclick="dutyJumpTo(${d.id})"`}>${escHtml(d.title)}</span>`).join('')}</div>` : ''}
+    </div>
+  </div>`;
+  const parts = m.parts.map(p => {
+    const c = DB_PART_COLORS[p.color] || DB_PART_COLORS.gray;
+    const nowCnt = p.groups.flatMap(g => g.items).filter(d => dutyMonthsOf(d).includes(nowM)).length;
+    return `<section class="db-part" style="--pc:${c.accent};--pc-head:${c.head};--pc-soft:${c.soft}">
+      <header class="db-part-head">
+        <span class="db-part-name">${p.name ? escHtml(p.name) : `<span class="db-part-noname">파트 이름 미정</span>`}</span>
+        <span class="db-part-member">${avatar(p.member)}${escHtml(p.member)}</span>
+        <span class="db-part-stat">업무 ${p.count}개${nowCnt ? ` · <b>이번 달 ${nowCnt}</b>` : ''}</span>
+      </header>
+      ${p.groups.length ? dutyBoardGridHtml(p.groups, p.member, printMode) : '<div class="db-empty">정 담당 업무가 없습니다.</div>'}
+    </section>`;
+  }).join('');
+  const unassigned = m.unassigned.length ? `<section class="db-part unassigned" style="--pc:#8a949e;--pc-head:#e7ebef;--pc-soft:#f7f9fa">
+      <header class="db-part-head"><span class="db-part-name">담당자 미지정</span><span class="db-part-stat">정 담당이 없는 업무 — 업무표에서 지정해 주세요</span></header>
+      ${dutyBoardGridHtml(m.unassigned, null, printMode)}
+    </section>` : '';
+  const legend = printMode ? '' : `<div class="db-legend">
+      <span><i class="db-legend-dot"></i>이번 달 업무</span>
+      <span><i class="db-legend-memo"></i>메모 있음(마우스를 올리면 보임)</span>
+      <span class="db-chip co">공동</span>공동 정 담당
+      <span class="db-chip bk">부 이름</span>부 담당
+      <span class="db-legend-tip">업무를 누르면 업무표로 이동합니다</span>
+    </div>`;
+  const hasAny = duties.length > 0;
+  return `<div class="db-board">${legend}${head}${hasAny ? parts + unassigned : '<div class="db-empty big">업무표에 업무를 등록하면 여기에 파트별로 정리됩니다.</div>'}</div>`;
+}
+function renderDutyBoard() {
+  const box = document.getElementById('dutyBoardView');
+  if (box) box.innerHTML = dutyBoardHtml(false);
+  const label = document.getElementById('dutyCountLabel');
+  if (label) label.textContent = duties.length ? ` (${duties.length})` : '';
+}
+
+// 분장표에서 업무를 누르면 업무표의 해당 줄로 이동해 잠깐 강조
+function dutyJumpTo(id) {
+  const d = duties.find(x => x.id === id);
+  if (!d) return;
+  dutyMemoTipHide();
+  dutySearch = ''; dutyGapFilter = null; dutyMemberFilter = null;
+  const si = document.getElementById('dutySearchInput'); if (si) si.value = '';
+  dutyCollapsed.delete(d.category_id);
+  setDutyView('matrix');
+  setTimeout(() => {
+    const row = document.querySelector(`.duty-row[data-id="${id}"]`);
+    if (!row) return;
+    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    row.classList.add('db-flash');
+    setTimeout(() => row.classList.remove('db-flash'), 1800);
+  }, 80);
+}
+
+// ── 파트 설정 ──
+function openDutyParts() {
+  dutyPartsDraft = JSON.parse(JSON.stringify(dutyPartsCfg));
+  if (!dutyPartsDraft.parts.length) dutyPartsAutoFill(true);
+  document.getElementById('dutyPartsHead').value = dutyPartsDraft.head;
+  renderDutyPartsList();
+  document.getElementById('dutyPartsModal').classList.add('open');
+}
+function dutyPartsMemberOptions() {
+  return [...new Set([...MEMBERS, ...dutyAssignees.map(a => a.member)])].filter(m => m && !isHiddenMember(m));
+}
+function renderDutyPartsList() {
+  const box = document.getElementById('dutyPartsList');
+  if (!box || !dutyPartsDraft) return;
+  const opts = dutyPartsMemberOptions();
+  const n = dutyPartsDraft.parts.length;
+  dutyPartsDraft.parts.forEach((p, i) => { if (!p.colorSet) p.color = DB_COLOR_ORDER[i % DB_COLOR_ORDER.length]; });
+  box.innerHTML = dutyPartsDraft.parts.map((p, i) => {
+    const c = DB_PART_COLORS[p.color] || DB_PART_COLORS.gray;
+    const cnt = duties.filter(d => dutyMembersOf(d.id, 'primary').includes(p.member)).length;
+    return `<div class="db-parts-row" style="--pc:${c.accent};--pc-head:${c.head}">
+      <span class="db-parts-bar"></span>
+      <input class="form-input db-parts-name" value="${escHtml(p.name)}" placeholder="파트 이름 (예: 보상파트)" maxlength="30" oninput="dutyPartsDraft.parts[${i}].name=this.value">
+      <select class="form-select db-parts-member" onchange="dutyPartsDraft.parts[${i}].member=this.value;renderDutyPartsList()">
+        <option value="">담당자 선택</option>
+        ${[...new Set([p.member, ...opts])].filter(Boolean).map(m => `<option value="${escHtml(m)}" ${m === p.member ? 'selected' : ''}>${escHtml(m)}</option>`).join('')}
+      </select>
+      <span class="db-parts-cnt">${p.member ? `업무 ${cnt}` : ''}</span>
+      <span class="db-parts-colors">${DB_COLOR_ORDER.map(k => `<button type="button" class="db-parts-sw ${p.color === k ? 'on' : ''}" style="background:${DB_PART_COLORS[k].head};--sw:${DB_PART_COLORS[k].accent}" title="${DB_PART_COLORS[k].label}" onclick="dutyPartsDraft.parts[${i}].color='${k}';dutyPartsDraft.parts[${i}].colorSet=true;renderDutyPartsList()"></button>`).join('')}</span>
+      <span class="db-parts-tools">
+        <button type="button" title="위로" onclick="dutyPartsMove(${i},-1)" ${i === 0 ? 'disabled' : ''}>▲</button>
+        <button type="button" title="아래로" onclick="dutyPartsMove(${i},1)" ${i === n - 1 ? 'disabled' : ''}>▼</button>
+        <button type="button" title="파트 삭제" class="del" onclick="dutyPartsDraft.parts.splice(${i},1);renderDutyPartsList()">✕</button>
+      </span>
+    </div>`;
+  }).join('') || '<div class="ho-sub" style="padding:8px 2px">파트가 없습니다. 아래에서 추가하거나 \'담당자별로 자동 채우기\'를 누르세요.</div>';
+}
+function dutyPartsAdd() {
+  dutyPartsDraft.parts.push({ id: 'p' + Date.now().toString(36), name: '', member: '', color: DB_COLOR_ORDER[dutyPartsDraft.parts.length % DB_COLOR_ORDER.length] });
+  renderDutyPartsList();
+  const names = document.querySelectorAll('#dutyPartsList .db-parts-name');
+  names[names.length - 1]?.focus();
+}
+function dutyPartsMove(i, dir) {
+  const a = dutyPartsDraft.parts, j = i + dir;
+  if (j < 0 || j >= a.length) return;
+  [a[i], a[j]] = [a[j], a[i]];
+  renderDutyPartsList();
+}
+// 정 담당 업무가 있는 사람(팀장 제외) 중 아직 파트가 없는 사람을 업무 많은 순으로 추가
+function dutyPartsAutoFill(silent) {
+  const have = new Set(dutyPartsDraft.parts.map(p => p.member));
+  const count = {};
+  dutyAssignees.filter(a => a.role === 'primary' && !isHiddenMember(a.member)).forEach(a => { count[a.member] = (count[a.member] || 0) + 1; });
+  // 팀원 목록 순서를 따르고, 목록에 없는 사람은 업무 많은 순으로 뒤에
+  const rank = m => { const i = MEMBERS.indexOf(m); return i < 0 ? 1000 - count[m] / 1000 : i; };
+  const add = Object.keys(count).filter(m => m !== LEADER && !have.has(m)).sort((x, y) => rank(x) - rank(y));
+  add.forEach(m => dutyPartsDraft.parts.push({ id: 'p' + Date.now().toString(36) + m.length + dutyPartsDraft.parts.length, name: '', member: m, color: DB_COLOR_ORDER[dutyPartsDraft.parts.length % DB_COLOR_ORDER.length] }));
+  if (!silent) { renderDutyPartsList(); if (!add.length) showToast('새로 추가할 담당자가 없습니다.'); }
+}
+async function closeDutyParts(save) {
+  const modal = document.getElementById('dutyPartsModal');
+  if (save && dutyPartsDraft) {
+    dutyPartsDraft.head = document.getElementById('dutyPartsHead').value.trim() || '인사팀장 · 업무총괄';
+    dutyPartsDraft.parts = dutyPartsDraft.parts.filter(p => p.member || p.name.trim()).map(p => ({ ...p, name: p.name.trim() }));
+    if (dutyPartsDraft.parts.some(p => !p.member)) { showToast('담당자를 고르지 않은 파트가 있습니다.', 'error'); return; }
+    const ok = await dutyPartsSave(dutyPartsDraft);
+    if (ok) showToast('파트 설정을 저장했습니다.');
+    await dutyLog('분장표 파트 설정', dutyPartsCfg.parts.map(p => `${p.name || '(이름 없음)'}-${p.member}`).join(', ') || '파트 없음');
+  }
+  modal.classList.remove('open');
+  dutyPartsDraft = null;
+  renderDutyTab();
+}
+
+// ── 인쇄·PDF: 분장표만 새 창에 담아 인쇄(브라우저 인쇄 창에서 PDF로 저장 가능) ──
+function printDutyBoard() {
+  const w = window.open('', '_blank');
+  if (!w) { showToast('팝업이 막혀 있습니다. 브라우저에서 이 사이트의 팝업을 허용해 주세요.', 'error'); return; }
+  const styles = [...document.querySelectorAll('style')].map(st => st.outerHTML).join('\n');
+  const fonts = [...document.querySelectorAll('link[rel="stylesheet"]')].map(l => l.outerHTML).join('\n');
+  const html = document.documentElement;
+  const attrs = ['data-theme', 'data-color'].filter(a => html.hasAttribute(a)).map(a => `${a}="${escHtml(html.getAttribute(a))}"`).join(' ');
+  const today = new Date();
+  w.document.write(`<!DOCTYPE html><html lang="ko" ${attrs}><head><meta charset="UTF-8"><title>업무분장표</title>${fonts}${styles}
+    <style>
+      body{background:#fff !important;padding:24px;} body::before{display:none !important;}
+      .db-print-title{font-size:20px;font-weight:700;color:var(--primary);margin:0 0 4px;}
+      .db-print-date{font-size:12px;color:var(--gray-500);margin-bottom:16px;}
+      .db-part,.db-head-card{break-inside:avoid;box-shadow:none !important;}
+      @page{size:A4 landscape;margin:12mm;}
+      @media print{body{padding:0;} *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+    </style></head><body>
+    <div class="db-print-title">업무분장표</div>
+    <div class="db-print-date">${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')} 기준</div>
+    ${dutyBoardHtml(true)}
+    <script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
 function isEditingOpen() {
   const tm = document.getElementById('taskModal');
   const em = document.getElementById('execEventModal');
@@ -12533,6 +12902,7 @@ function isEditingOpen() {
       || dutyMemoEditId !== null
       || document.getElementById('hoCompleteModal')?.classList.contains('open')
       || document.getElementById('hoTplModal')?.classList.contains('open')
+      || document.getElementById('dutyPartsModal')?.classList.contains('open')
       || dutyLinkEditId !== null
       || !!document.activeElement?.closest?.('#dutyHandoverView input, #dutyHandoverView select, #dutyHandoverView textarea')
       || document.getElementById('dutyPasteModal')?.classList.contains('open')
