@@ -1,5 +1,5 @@
 {
-"updatedAt": "2027-01-01T11:00+09:00",
+"updatedAt": "2027-01-02T11:08+09:00",
 "sources": [
 {
 "key": "revision",
@@ -7,7 +7,7 @@
 "name": "고용노동부 제·개정 법령",
 "url": "https://www.moel.go.kr/info/lawinfo/revision/list.do",
 "ok": true,
-"lastOk": "2027-01-01"
+"lastOk": "2027-01-02"
 },
 {
 "key": "lawmaking",
@@ -15,7 +15,7 @@
 "name": "고용노동부 입법·행정예고",
 "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/list.do",
 "ok": true,
-"lastOk": "2027-01-01"
+"lastOk": "2027-01-02"
 },
 {
 "key": "rule",
@@ -23,7 +23,7 @@
 "name": "고용노동부 훈령·예규·고시",
 "url": "https://www.moel.go.kr/info/lawinfo/instruction/list.do",
 "ok": true,
-"lastOk": "2027-01-01"
+"lastOk": "2027-01-02"
 },
 {
 "key": "precedent",
@@ -31,7 +31,7 @@
 "name": "국가법령정보센터 판례",
 "url": "https://www.law.go.kr/LSW/precSc.do?menuId=7&subMenuId=47&tabMenuId=213",
 "ok": true,
-"lastOk": "2027-01-01"
+"lastOk": "2027-01-02"
 },
 {
 "key": "nlrc",
@@ -39,7 +39,7 @@
 "name": "중앙노동위원회 주요판정",
 "url": "https://nlrc.go.kr/nlrc/mainCase/judgment/index.do",
 "ok": true,
-"lastOk": "2027-01-01"
+"lastOk": "2027-01-02"
 },
 {
 "key": "interpretation",
@@ -47,7 +47,7 @@
 "name": "국가법령정보센터 부처 해석",
 "url": "https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=11&subMenuId=817&tabMenuId=829",
 "ok": true,
-"lastOk": "2027-01-01"
+"lastOk": "2027-01-02"
 },
 {
 "key": "moelnews",
@@ -55,7 +55,7 @@
 "name": "고용노동부 보도자료",
 "url": "https://www.moel.go.kr/news/enews/report/enewsList.do",
 "ok": true,
-"lastOk": "2027-01-01"
+"lastOk": "2027-01-02"
 },
 {
 "key": "us_eeoc",
@@ -63,7 +63,7 @@
 "name": "미국 EEOC",
 "url": "https://www.eeoc.gov/newsroom",
 "ok": true,
-"lastOk": "2027-01-01"
+"lastOk": "2027-01-02"
 },
 {
 "key": "us_rules",
@@ -71,7 +71,7 @@
 "name": "미국 연방관보(노동부)",
 "url": "https://www.federalregister.gov/agencies/labor-department",
 "ok": true,
-"lastOk": "2027-01-01"
+"lastOk": "2027-01-02"
 },
 {
 "key": "uk",
@@ -79,7 +79,7 @@
 "name": "영국 기업통상부",
 "url": "https://www.gov.uk/search/news-and-communications",
 "ok": true,
-"lastOk": "2027-01-01"
+"lastOk": "2027-01-02"
 },
 {
 "key": "eu",
@@ -87,7 +87,7 @@
 "name": "EU 고용총국",
 "url": "https://employment-social-affairs.ec.europa.eu/news_en",
 "ok": true,
-"lastOk": "2027-01-01"
+"lastOk": "2027-01-02"
 }
 ],
 "items": [
@@ -4143,6 +4143,21 @@
 "src": "interpretation"
 },
 {
+"id": "exp18570",
+"title": "파견근로자에 대한 취업규칙 게시 의무 여부",
+"date": "2023-03-28",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=18570&ofiClsCd=350101",
+"summary": "「파견근로자 보호 등에 관한 법률」에 따른 근로자파견계약 당사자가 근로자파 견계약에 ‘본 계약에서 정하지 않은 사항은 사용사업주의 취업규칙을 따른다’고 정하는 경우,...",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"채용·고용형태"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
 "id": "exp16654",
 "title": "연차유급휴가를 이월한 경우, 평균임금 산입방법",
 "date": "2023-03-28",
@@ -4154,6 +4169,38 @@
 "topics": [
 "임금",
 "휴가·육아"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp16710",
+"title": "임금인상 소급분 반납시 근로자 동의 방법",
+"date": "2023-03-17",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16710&ofiClsCd=350101",
+"summary": "임금협상에 따라 기본급이 소급 인상되었으나, 아직 소급분의 지급시기가 도래하지 않았을 때, 장래에 지급할 소급분의 반납을 단체협약이나 취업규칙 변경 등으로 결정할 수 있는지",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"임금",
+"노사관계"
+],
+"cat": "interp",
+"src": "interpretation"
+},
+{
+"id": "exp16692",
+"title": "교대제 근로자의 통상임금 산정 기준시간 수",
+"date": "2023-03-13",
+"url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16692&ofiClsCd=350101",
+"summary": "교대제 근로자의 통상임금 산정 기준시간 수는 매월 실근로시간수에따라 달라지는지",
+"ref": "",
+"badge": "고용노동부",
+"country": "KR",
+"topics": [
+"임금",
+"근로시간"
 ],
 "cat": "interp",
 "src": "interpretation"
